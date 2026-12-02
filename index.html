@@ -643,7 +643,7 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
 .odet { display: grid; gap: 16px; align-content: center; }
 .odet h3 { font: 700 40px/1.05 Outfit, sans-serif; letter-spacing: -.02em; color: #1d1d1f; }
 .odet .price { font: 700 56px/1 Outfit, sans-serif; letter-spacing: -.02em; color: #0e4420; }
-.odet .price small { margin-left: 12px; font: 500 20px/1 Outfit, sans-serif; letter-spacing: 0; color: #86868b; }
+.odet .price small { margin-left: 12px; font: 400 26px/1 "Gochi Hand", cursive; letter-spacing: 0; color: #86868b; }
 .odet ul { list-style: none; margin-top: 8px; }
 .odet li { padding: 12px 0; color: #1d1d1f; }
 .odet li + li { border-top: 1px solid rgba(0, 0, 0, .08); }
@@ -806,7 +806,7 @@ nav .wrap > .btn { margin-top: -9px; }
     .pricing .odet { position: absolute; left: 68.17cqw; top: 24cqw; width: 31.8cqw; gap: 0; }
     .pricing .odet h3 { font: 700 3.33cqw/1.05 Outfit, sans-serif; letter-spacing: -.02em; color: #0e4420; }
     .pricing .odet .price { margin-top: .4cqw; font: 700 9.17cqw/1 Outfit, sans-serif; letter-spacing: -.02em; color: #fff; }
-    .pricing .odet .price small { margin-left: .3cqw; font: 500 3.27cqw/1 Outfit, sans-serif; letter-spacing: -.02em; color: #0feb31; }
+    .pricing .odet .price small { margin-left: .3cqw; font: 400 4.1cqw/1 "Gochi Hand", cursive; letter-spacing: 0; display: inline-block; rotate: -3deg; /* Gochi Hand (Rahul 2 Dec) */ color: #0feb31; }
     .pricing .odet ul { margin-top: 2.6cqw; }
     .pricing .odet li { position: relative; padding: 2px 0 2px 15px; border: 0; font: 500 16px/25px Outfit, sans-serif; color: #1d1d1f; }
     .pricing .odet li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: #0e4420; }
@@ -1659,86 +1659,119 @@ readingBook(document.querySelector('.offer .vis'), false);
         e.style.background = 'radial-gradient(closest-side, ' + color + ' 0%, ' + color + ' ' + Math.round(core * 100) + '%, ' + color + '00 100%)';
         e.style.marginLeft = (x - w / 2) + 'px'; e.style.marginTop = (y - h / 2) + 'px'; bx.appendChild(e); return e;
     }
+    /* Everything is painted into two canvases instead of dozens of moving layers (Rahul 2 Dec: "its super glitchy
+       now"): the soft greens into a quarter-size one that the browser stretches over the screen (a blur loses
+       nothing when stretched), and the white rings and stars into a full-size one above it. Two layers in all, and
+       nothing screen-sized for the graphics card to carry, so the splash runs smooth even on a modest laptop. */
+    function bez(x1, y1, x2, y2) { /* the CSS cubic-bezier curve */
+        function c(a, b, t) { return ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t; }
+        return function (x) { if (x <= 0) return 0; if (x >= 1) return 1; var lo = 0, hi = 1, t = x;
+            for (var n = 0; n < 22; n++) { t = (lo + hi) / 2; if (c(x1, x2, t) < x) lo = t; else hi = t; } return c(y1, y2, t); };
+    }
+    /* the value at eased progress e along keyframes [[offset, value], ...] */
+    function kf(fr, e) { for (var n = 1; n < fr.length; n++) if (e <= fr[n][0]) { var a = fr[n - 1], b = fr[n]; return a[1] + (b[1] - a[1]) * ((e - a[0]) / (b[0] - a[0] || 1)); } return fr[fr.length - 1][1]; }
+    function run(bx, items, lo, hi, done) {
+        var t0 = performance.now(), Q = lo.width / innerWidth, lx = lo.getContext('2d'), hx = hi && hi.getContext('2d'), D = hi ? hi.width / innerWidth : 1, end = 0;
+        items.forEach(function (it) { end = Math.max(end, it.t + it.d); });
+        (function frame(now) {
+            if (box !== bx) return;
+            var t = now - t0;
+            lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lo.width, lo.height); lx.setTransform(Q, 0, 0, Q, 0, 0);
+            if (hx) { hx.setTransform(1, 0, 0, 1, 0, 0); hx.clearRect(0, 0, hi.width, hi.height); hx.setTransform(D, 0, 0, D, 0, 0); }
+            items.forEach(function (it) { var p = (t - it.t) / it.d; if (p < 0 && !it.pre) return; it.f(it.hi ? hx : lx, it.e(Math.max(0, Math.min(1, p)))); });
+            if (t < end) requestAnimationFrame(frame); else if (done) done();
+        })(t0);
+    }
+    function canvas(bx, q) { var cv = document.createElement('canvas'); cv.width = Math.ceil(innerWidth * q); cv.height = Math.ceil(innerHeight * q);
+        cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%'; bx.appendChild(cv); return cv; }
+    /* a soft round blot of colour, solid to `core` of its radius and fading to nothing at the rim */
+    function blot(x, color, core) {
+        var gr = x.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, color); gr.addColorStop(core, color); gr.addColorStop(1, color + '00');
+        return gr;
+    }
+    function disc(x, gr, cx, cy, rot, sx, sy, alpha) {
+        if (alpha <= .002 || sx <= 0) return; x.save(); x.globalAlpha = Math.min(1, alpha); x.translate(cx, cy); x.rotate(rot); x.scale(sx, sy);
+        x.fillStyle = gr; x.beginPath(); x.arc(0, 0, 1, 0, 6.2832); x.fill(); x.restore();
+    }
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function splash() {
         if (green) return; green = true; clear();
         var r = stage.getBoundingClientRect(), c = centre(), W = innerWidth, H = innerHeight,
-            R = Math.hypot(Math.max(c[0], W - c[0]), Math.max(c[1], H - c[1])), bx = layer();
-        /* the clouds: many greens, from pale lime to deep forest, a touch of yellow-green and of mint */
-        var greens = ['#c9f7b0', '#8eea6f', '#4fd16a', '#1fbf5a', '#0e9f3a', '#5ee0a0', '#a8e63d', '#2fc244', '#b4f08c', '#0b8a33'];
-        for (var i = 0; i < 16; i++) {
-            var x = c[0] + rnd(-.5, .5) * r.width, y = c[1] + rnd(-.4, .4) * r.height, s = R * rnd(.7, 1.5), k = rnd(.7, 1.3),
-                a = rnd(0, Math.PI * 2), d = R * rnd(.25, .7), rot = rnd(-40, 40),
-                e = cloud(bx, s * k, s / k, greens[i % greens.length], x, y, rnd(.2, .45));
-            e.animate([
-                { transform: 'translate(0,0) rotate(' + rot + 'deg) scale(.08)', opacity: 0 },
-                { opacity: rnd(.85, 1), offset: .3 },
-                { transform: 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d + 'px) rotate(' + (rot + rnd(-25, 25)) + 'deg) scale(1)', opacity: rnd(.7, .95) }
-            ], { duration: rnd(1300, 2100), delay: rnd(0, 500), easing: 'cubic-bezier(.22, .9, .3, 1)', fill: 'both' });
-        }
+            R = Math.hypot(Math.max(c[0], W - c[0]), Math.max(c[1], H - c[1])), bx = layer(),
+            lo = canvas(bx, .25), hi = canvas(bx, Math.min(devicePixelRatio || 1, 1.5)), lx = lo.getContext('2d'), hx = hi.getContext('2d'), items = [];
+        /* the clouds: many greens, from pale lime to deep forest, a touch of yellow-green and of mint, each blooming from
+           a random spot near the book and drifting off its own way */
+        var greens = ['#c9f7b0', '#8eea6f', '#4fd16a', '#1fbf5a', '#0e9f3a', '#5ee0a0', '#a8e63d', '#2fc244', '#b4f08c', '#0b8a33'],
+            cE = bez(.22, .9, .3, 1);
+        for (var i = 0; i < 14; i++) (function (i) {
+            var x = c[0] + rnd(-.5, .5) * r.width, y = c[1] + rnd(-.4, .4) * r.height, s = R * rnd(.7, 1.3) / 2, k = rnd(.7, 1.3),
+                a = rnd(0, Math.PI * 2), d = R * rnd(.25, .7), rot = rnd(-.7, .7), rot2 = rot + rnd(-.45, .45),
+                gr = blot(lx, greens[i % greens.length], rnd(.2, .45)), o1 = rnd(.85, 1), o2 = rnd(.7, .95);
+            items.push({ t: rnd(0, 500), d: rnd(1300, 2100), e: cE, f: function (x, e) {
+                var sc = .08 + .92 * e; disc(x, gr, x0(e), y0(e), rot + (rot2 - rot) * e, s * k * sc, s / k * sc, kf([[0, 0], [.3, o1], [1, o2]], e)); } });
+            function x0(e) { return x + Math.cos(a) * d * e; } function y0(e) { return y + Math.sin(a) * d * e; }
+        })(i);
         /* the mist: small glowing specks flung far, in all the greens and a little white light, fading as they go */
-        for (var j = 0; j < 22; j++) {
-            var sz = rnd(24, 90), aa = rnd(0, Math.PI * 2), dd = R * rnd(.3, .95),
-                f = cloud(bx, sz, sz, j % 5 ? greens[j % greens.length] : '#f4ffe9', c[0] + rnd(-.3, .3) * r.width, c[1] + rnd(-.25, .25) * r.height, .1);
-            f.animate([{ transform: 'translate(0,0) scale(.3)', opacity: 0 }, { opacity: .9, offset: .15 },
-                { transform: 'translate(' + Math.cos(aa) * dd + 'px,' + Math.sin(aa) * dd + 'px) scale(1.4)', opacity: 0 }],
-                { duration: rnd(1100, 2000), delay: rnd(0, 350), easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
-        }
+        var mE = bez(.2, .7, .3, 1);
+        for (var j = 0; j < 20; j++) (function (j) {
+            var sz = rnd(12, 45), aa = rnd(0, Math.PI * 2), dd = R * rnd(.3, .95), x = c[0] + rnd(-.3, .3) * r.width, y = c[1] + rnd(-.25, .25) * r.height,
+                gr = blot(lx, j % 5 ? greens[j % greens.length] : '#f4ffe9', .1);
+            items.push({ t: rnd(0, 350), d: rnd(1100, 2000), e: mE, f: function (q, e) {
+                var sc = sz * (.3 + 1.1 * e); disc(q, gr, x + Math.cos(aa) * dd * e, y + Math.sin(aa) * dd * e, 0, sc, sc, kf([[0, 0], [.15, .9], [1, 0]], e)); } });
+        })(j);
+        /* the tide: the page green rises softly through everything and settles; its solid core reaches every corner */
+        var tg = blot(lx, PAGE, .62), tE = bez(.45, 0, .2, 1);
+        items.push({ t: 400, d: 1800, e: tE, f: function (q, e) { var sc = R * 1.7 * (.15 + .85 * e); disc(q, tg, c[0], c[1], 0, sc, sc, e); } });
+        /* the ripples (Rahul 2 Dec: the wavy white lines from his reference): hand-drawn-looking rings round the book,
+           each a little lumpy in its own way, that open outwards one after another with the glow and fade as it settles */
+        var base = Math.max(r.width, r.height) * .42, sw = Math.max(6, Math.min(W, H) * .012), rE = bez(.22, .8, .3, 1);
+        for (var g = 0; g < 11; g++) (function (g) {
+            var rad = base + g * R * .095, p1 = rnd(0, 6.3), p2 = rnd(0, 6.3), p3 = rnd(0, 6.3), a1 = rnd(.025, .045), a2 = rnd(.015, .03), a3 = rnd(.008, .018),
+                spin = rnd(-.07, .07), path = new Path2D();
+            for (var k = 0; k <= 96; k++) {
+                var th = k / 96 * Math.PI * 2, rr = rad * 1.08 * (1 + a1 * Math.sin(3 * th + p1) + a2 * Math.sin(5 * th + p2) + a3 * Math.sin(9 * th + p3));
+                path[k ? 'lineTo' : 'moveTo'](Math.cos(th) * rr * 1.18, Math.sin(th) * rr * .9);
+            }
+            path.closePath();
+            items.push({ t: 120 + g * 90, d: 2800, e: rE, hi: true, f: function (q, e) {
+                var al = kf([[0, 0], [.25, .9], [.75, .75], [1, 0]], e); if (al <= .002) return;
+                var sc = .86 + .14 * e; q.save(); q.globalAlpha = al; q.translate(c[0], c[1]); q.rotate(spin * e); q.scale(sc, sc);
+                q.lineWidth = sw / sc; q.lineJoin = 'round'; q.strokeStyle = '#fff'; q.stroke(path); q.restore(); } });
+        })(g);
         /* the stars (Rahul 2 Dec: "add few stars along with the animation"): four-point sparkles round the book, each
            grows in with a slow turn, glows, and shrinks away, one after another; never on the book itself */
-        var svg = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#fffdf2" d="M20 0C21.2 12.4 27.6 18.8 40 20 27.6 21.2 21.2 27.6 20 40 18.8 27.6 12.4 21.2 0 20 12.4 18.8 18.8 12.4 20 0Z"/></svg>') + "\")";
-        for (var q = 0; q < 14; q++) {
+        var star = new Path2D('M0 -1C.06 -.38 .38 -.06 1 0 .38 .06 .06 .38 0 1 -.06 .38 -.38 .06 -1 0 -.38 -.06 -.06 -.38 0 -1Z'),
+            glow = hx.createRadialGradient(0, 0, 0, 0, 0, 1); glow.addColorStop(0, 'rgba(255,255,220,.75)'); glow.addColorStop(1, 'rgba(255,255,220,0)');
+        var sE = bez(.45, 0, .25, 1);
+        for (var q = 0; q < 14; q++) (function (q) {
             var side = q % 4, sx, sy, m = Math.min(W, H) * .06;
             if (side === 0) { sx = rnd(r.left - m * 2, r.right + m * 2); sy = rnd(Math.max(m, r.top - m * 3), r.top - m * .5); }
             else if (side === 1) { sx = rnd(r.right + m * .6, Math.min(W - m, r.right + m * 4)); sy = rnd(r.top, r.bottom); }
             else if (side === 2) { sx = rnd(Math.max(m, r.left - m * 4), r.left - m * .6); sy = rnd(r.top, r.bottom); }
             else { sx = Math.random() < .5 ? rnd(r.left - m * 2, r.left + r.width * .25) : rnd(r.right - r.width * .25, r.right + m * 2); sy = rnd(r.bottom + m * 1.4, Math.min(H - m * .5, r.bottom + m * 3.5)); } /* not under the middle, where the size line comes in */
-            var ss = rnd(22, 52), st = document.createElement('i');
-            st.style.cssText = 'width:' + ss + 'px;height:' + ss + 'px;margin-left:' + (sx - ss / 2) + 'px;margin-top:' + (sy - ss / 2) + 'px;border-radius:0;background:' + svg + ' center/contain no-repeat;filter:drop-shadow(0 0 ' + ss * .35 + 'px rgba(255,255,220,.9));z-index:2';
-            bx.appendChild(st);
-            var rr = rnd(-30, 30);
-            st.animate([{ transform: 'rotate(' + rr + 'deg) scale(0)', opacity: 0 }, { transform: 'rotate(' + (rr + 45) + 'deg) scale(1)', opacity: 1, offset: .4 },
-                { transform: 'rotate(' + (rr + 90) + 'deg) scale(0)', opacity: 0 }],
-                { duration: rnd(800, 1150), delay: 320 + q * 80 + rnd(0, 180), easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'both' });
-        }
-        /* the ripples (Rahul 2 Dec: the wavy white lines from his reference): hand-drawn-looking rings round the book,
-           each a little lumpy in its own way, that open outwards one after another with the glow and fade as it settles */
-        var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg');
-        sv.setAttribute('width', W); sv.setAttribute('height', H); sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-        sv.style.cssText = 'position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none';
-        bx.appendChild(sv);
-        var base = Math.max(r.width, r.height) * .42;
-        for (var g = 0; g < 11; g++) {
-            var rad = base + g * R * .095, p1 = rnd(0, 6.3), p2 = rnd(0, 6.3), p3 = rnd(0, 6.3), a1 = rnd(.025, .045), a2 = rnd(.015, .03), a3 = rnd(.008, .018), d = '';
-            for (var k = 0; k <= 120; k++) {
-                var th = k / 120 * Math.PI * 2, rr = rad * (1 + a1 * Math.sin(3 * th + p1) + a2 * Math.sin(5 * th + p2) + a3 * Math.sin(9 * th + p3));
-                d += (k ? 'L' : 'M') + (c[0] + Math.cos(th) * rr * 1.18).toFixed(1) + ' ' + (c[1] + Math.sin(th) * rr * .9).toFixed(1);
-            }
-            var pa = document.createElementNS(NS, 'path');
-            pa.setAttribute('d', d + 'Z'); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', '#fff'); pa.setAttribute('stroke-width', Math.max(6, Math.min(W, H) * .012));
-            pa.setAttribute('stroke-linejoin', 'round'); pa.setAttribute('vector-effect', 'non-scaling-stroke');
-            pa.style.transformOrigin = c[0] + 'px ' + c[1] + 'px'; pa.style.opacity = 0; sv.appendChild(pa);
-            pa.animate([{ transform: 'scale(.55) rotate(0deg)', opacity: 0 }, { opacity: .9, offset: .25 }, { opacity: .75, offset: .75 },
-                { transform: 'scale(1) rotate(' + rnd(-6, 6) + 'deg)', opacity: 0 }],
-                { duration: 2800, delay: 120 + g * 90, easing: 'cubic-bezier(.22, .8, .3, 1)', fill: 'both' });
-        }
-        /* the tide: the page green rises softly through everything and settles; its solid core reaches every corner */
-        var t = cloud(bx, R * 3.4, R * 3.4, PAGE, c[0], c[1], .62); t.style.zIndex = 1;
-        var settle = t.animate([{ transform: 'scale(.15)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
-            { duration: 1800, delay: 400, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'both' });
+            var ss = rnd(11, 26), r0 = rnd(-.5, .5);
+            items.push({ t: 320 + q * 80 + rnd(0, 180), d: rnd(800, 1150), e: sE, hi: true, f: function (x, e) {
+                var sc = e < .4 ? e / .4 : (1 - e) / .6; if (sc <= .002) return;
+                x.save(); x.globalAlpha = sc; x.translate(sx, sy); x.rotate(r0 + e * 1.5708); x.scale(ss * sc, ss * sc);
+                x.save(); x.scale(2, 2); x.fillStyle = glow; x.beginPath(); x.arc(0, 0, 1, 0, 6.2832); x.fill(); x.restore();
+                x.fillStyle = '#fffdf2'; x.fill(star); x.restore(); } });
+        })(q);
         /* the words and the nav turn white once the colour is behind them */
         timer = setTimeout(function () { B.classList.add('splashed'); }, 850);
-        settle.onfinish = function () { B.classList.add('greened'); bx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = function () { if (box === bx) box = null; bx.remove(); }; };
+        /* once the tide has filled the screen the background turns green underneath it and the colour canvas goes; the
+           rings play out above, then their canvas goes too */
+        var swap = setTimeout(function () { if (box !== bx) return; B.classList.add('greened'); lo.remove(); }, 2250);
+        run(bx, items, lo, hi, function () { clearTimeout(swap); B.classList.add('greened'); if (box === bx) box = null; bx.remove(); });
     }
     /* scrolling back up (Rahul 2 Dec: "on scroll back make it white again"): the green draws back into the book the
        moment a print lifts off, the page underneath is off-white again, and the words turn dark as it goes */
     function unsplash() {
         if (!green) return; green = false; clear();
         var c = centre(), W = innerWidth, H = innerHeight, R = Math.hypot(Math.max(c[0], W - c[0]), Math.max(c[1], H - c[1])),
-            bx = layer(), e = cloud(bx, R * 3.4, R * 3.4, PAGE, c[0], c[1], .62);
+            bx = layer(), lo = canvas(bx, .25), tg = blot(lo.getContext('2d'), PAGE, .62);
         B.classList.remove('greened'); timer = setTimeout(function () { B.classList.remove('splashed'); }, 300);
-        e.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.1)', opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'both' })
-            .onfinish = function () { if (box === bx) box = null; bx.remove(); };
+        run(bx, [{ t: 0, d: 800, pre: true, e: bez(.65, 0, .35, 1), f: function (q, e) { var sc = R * 1.7 * (1 - .9 * e); disc(q, tg, c[0], c[1], 0, sc, sc, 1 - e); } }], lo, null,
+            function () { if (box === bx) box = null; bx.remove(); });
     }
     function check() { if (stage.classList.contains('full')) splash(); else unsplash(); }
     new MutationObserver(check).observe(stage, { attributes: true, attributeFilter: ['class'] }); check();
