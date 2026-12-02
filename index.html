@@ -808,6 +808,8 @@ nav .brand span, nav.on-green .brand span { color: #e6ff79; }
 nav .wrap { align-items: flex-start; padding-top: 25px; }
 nav .wrap > .btn { margin-top: -9px; }
 nav .brand { transform-origin: 0 0; transition: transform .3s var(--out); }
+nav.on-foot { background: transparent !important; } /* over the dark footer the bar goes clear */
+@media (max-width: 900px) { nav.on-foot { background: #2c2c2c !important; } } /* on phones the footer scrolls under it, so the bar takes the footer colour */
 nav.on-foot .brand { transform: translateY(-9px) scale(.72); } /* the stacked logo runs past the 72px bar; over the dark footer it was cut off */
 .youw { position: relative; display: inline-block; }
 .youw svg { position: absolute; left: 2%; width: 96%; bottom: -.04em; height: .16em; overflow: visible; }
@@ -1288,8 +1290,9 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 
 <footer class="efoot" id="footer">
     <div class="efoot-in">
-        <a class="efoot-logo" href="https://ente.com/"><img src="img/ente-branding.svg" alt="Ente"></a>
-        <div class="efoot-nav" role="navigation" aria-label="Footer"><a href="https://ente.com/contact/">Contact</a><a href="https://ente.com/privacy">Privacy</a><a href="https://ente.com/terms">Terms</a></div>
+        <p class="efoot-head">Privacy looks good on you. <span class="emoji-pop" aria-hidden="true">😉</span></p>
+        <div class="efoot-nav" role="navigation" aria-label="Footer"><a href="https://ente.com/">Products</a><a href="https://ente.com/features/">Features</a><a href="https://ente.com/architecture/">Technology</a><a href="https://ente.com/compare/">Compare</a><a href="https://ente.com/articles/">Articles</a><a href="https://shop.ente.com/">Shops</a><a href="https://ente.com/help">FAQ</a><a href="https://ente.com/contact/">Contact</a><a href="https://ente.com/#pricing">Pricing</a><a href="https://ente.com/blog/">Blog</a></div>
+        <div class="efoot-comm"><h2>community.</h2><p>Turns out privacy people<br>are pretty social.</p><strong>6k members</strong><a class="efoot-btn" href="https://discord.gg/z2YVKkycX3">Join Discord</a></div>
         <img class="efoot-art" src="img/footer/ducky-and-team.svg" alt="Ente community ducks" width="1026" height="628" loading="lazy" decoding="async">
     </div>
 </footer>
@@ -1320,7 +1323,10 @@ function paperLeaf(host, front, back, n) {
 }
 function bendTurn(strips, from, to, D, E, P, B) {
     var K = 30, dir = to > from ? 1 : -1, last, NS = strips.length; B = B || BEND; /* B: how deep this book's pages bend */
-    function at(p, k) { var d = dir * B * Math.sin(2 * Math.PI * p) / NS; return { th: from + (to - from) * p, d: d, phi: from + (to - from) * p + (k + 1) * d }; }
+    /* the curve: up to upright the free edge leads; past it a lighter trailing curl that has eased out flat well before the
+       page lands, so the page lies still as it settles instead of rippling to a stop (Rahul 2 Dec: "pages are still jittering") */
+    function bend(p) { if (p < .5) return Math.sin(2 * Math.PI * p); if (p < .82) { var s = Math.sin(Math.PI * (p - .5) / .32); return -.6 * s * s; } return 0; }
+    function at(p, k) { var d = dir * B * bend(p) / NS; return { th: from + (to - from) * p, d: d, phi: from + (to - from) * p + (k + 1) * d }; }
     strips.forEach(function (s, k) {
         var tf = [], sf = [], sb = [];
         for (var i = 0; i <= K; i++) {
