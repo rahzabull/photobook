@@ -1347,8 +1347,10 @@ readingBook(document.querySelector('.offer .vis'), false);
         var lockAt = function () { return (from + span) * (window.ZF || 1); }; /* where the scroll progress reaches 1 */
         var settled = function () {
             var now = performance.now();
-            return data.length > 0 && data.every(function (d) { return d.in && (!d.hit || now - d.hit > 1200); });
+            return data.length > 0 && data.every(function (d) { return d.in && (!d.hit || now - d.hit > 1200); }) &&
+                (!colo || +getComputedStyle(colo).opacity > .98); /* and the size line under the book has fully faded in (Rahul 2 Dec: "only let them scroll after this shows") */
         };
+        var colo = document.querySelector('.opener .colophon');
         var held = function () { return started && scrollY >= lockAt() - 2 && !settled(); };
         var stop = function (e) { if (held()) e.preventDefault(); };
         addEventListener('wheel', function (e) { if (e.deltaY > 0) stop(e); }, { passive: false });
