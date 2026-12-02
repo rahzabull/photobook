@@ -261,7 +261,7 @@ html:not(.anim) .bookpin { position: relative; top: 0; height: auto; }
 .opener .bookstage { margin-top: calc(var(--pg) * .14); }
 .opener .colophon { margin-top: calc(48px + var(--pg) * .23); }
 .opener .pg, .opener .pg.r { background: none; }
-.opener .slot { background: rgba(120, 100, 70, .06); }
+.opener .slot { background: none; } /* no flat placeholder frames: the landed prints lean with the photo's pages, these could not */
 .slot.pre { overflow: hidden; }
 .slot.pre img { width: 100%; height: 100%; object-fit: cover; }
 /* nav over the green: clear, white logo, a plain white pill */
@@ -1153,7 +1153,7 @@ readingBook(document.querySelector('.offer .vis'), false);
     var hero = box.querySelector('.hero'), run = box.querySelector('.bookrun'), pin = box.querySelector('.bookpin'), stage = box.querySelector('.bookstage');
     var anim = document.documentElement.classList.contains('anim');
     var prints = [].slice.call(stage.querySelectorAll('.print'));
-    var data = [], target = 0, p = 0, raf = 0, tilt = 26, from = 0, span = 1, DRIFT = .5;
+    var bake = 0, midY = 0, data = [], target = 0, p = 0, raf = 0, tilt = 26, from = 0, span = 1, DRIFT = .5;
 
     function num(c, name) { return parseFloat(c.getPropertyValue(name)); }
     var probe = document.createElement('i');
@@ -1171,6 +1171,9 @@ readingBook(document.querySelector('.offer .vis'), false);
         span = Math.max(1, stick + (run.offsetHeight - pin.offsetHeight) * .85 - from);
         var phone = matchMedia('(max-width: 900px)').matches;
         var sw = stage.offsetWidth, sh = stage.offsetHeight;
+        /* the green book is a photo taken from a little in front, so its pages narrow towards the top. A landed print gets the same lean:
+           an extra tilt about the middle of the page, sized so the print's width changes by the photo's 7% from page foot to page head */
+        bake = Math.asin(Math.min(.3, .07 * 1600 / (1.168 * sh))) * 180 / Math.PI; midY = sh / 2;
         data = prints.map(function (el) {
             var c = getComputedStyle(el);
             var w = el.offsetWidth, h = el.offsetHeight, l = el.offsetLeft, t = el.offsetTop;
@@ -1181,7 +1184,7 @@ readingBook(document.querySelector('.offer .vis'), false);
                 stk.insertAdjacentHTML('beforeend', '<i class="gl" aria-hidden="true"><i></i></i>');
             }
             return { ky: el.classList.contains('sel') ? 3.2 : 1, l: l, sw: sw, sh: sh, minY: 12 + Math.hypot(w, h) * dw / w / 2,
-                     el: el, gl: el.querySelector('.gl i'), stk: el.querySelector('.stk'), w: w, h: h, ox: sw / 2 - l, oy: sh - t, s: dw / w, r: num(c, '--r') || 0, order: +el.dataset.order,
+                     el: el, gl: el.querySelector('.gl i'), stk: el.querySelector('.stk'), w: w, h: h, ox: sw / 2 - l, oy: sh - t, s: dw / w, r: num(c, '--r') || 0, order: +el.dataset.order, kb3d: 0,
                      dx: hr.left + x * hr.width - (sr.left + l + w / 2), deskY: heroTop + y * hr.height, t: t };
         });
     }
@@ -1198,7 +1201,7 @@ readingBook(document.querySelector('.offer .vis'), false);
         var mx = d.dx * (1 - e), my = d.dy * Math.pow(1 - e, d.ky) + db * 5;
         var tl = d.order % 2 ? 1 : -1;
         d.el.style.transform =
-            'translate3d(' + d.ox.toFixed(1) + 'px,' + d.oy.toFixed(1) + 'px,0) rotateX(' + a.toFixed(2) + 'deg) translate3d(' + (-d.ox).toFixed(1) + 'px,' + (-d.oy).toFixed(1) + 'px,' + z.toFixed(1) + 'px) ' +
+            'translate3d(' + d.ox.toFixed(1) + 'px,' + d.oy.toFixed(1) + 'px,0) rotateX(' + a.toFixed(2) + 'deg) translate3d(0,' + (-midY).toFixed(1) + 'px,0) rotateX(' + (bake * e).toFixed(2) + 'deg) translate3d(0,' + midY.toFixed(1) + 'px,0) translate3d(' + (-d.ox).toFixed(1) + 'px,' + (-d.oy).toFixed(1) + 'px,' + z.toFixed(1) + 'px) ' +
             'translate(' + (cx + mx).toFixed(1) + 'px,' + (cy + my).toFixed(1) + 'px) rotate(' + r.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ') ' +
             'rotateX(' + (h * 16).toFixed(2) + 'deg) rotateY(' + (h * tl * 10).toFixed(2) + 'deg) translate(' + (-cx).toFixed(1) + 'px,' + (-cy).toFixed(1) + 'px)'; /* curled a little while up */
         d.el.style.willChange = e >= 1 && h <= 0 ? 'auto' : 'transform';
