@@ -1149,6 +1149,12 @@ html:not(.anim) .opener .colophon.hcta { display: none; }
     nav.on-green .brand { align-items: center; }
     nav.on-green .brand span { margin-left: 0; }
 }
+
+/* "free shipping!" under the price, not beside it (Rahul 2 Dec: "can we keep this below the price"), in Pricing and on the finished hero */
+.pricing .odet .price small { display: block; width: fit-content; margin: .9cqw 0 0 .4cqw; }
+@media (max-width: 900px) { .pricing .odet .price small { margin: 8px 0 0 4px; } }
+.opener .hprice { flex-direction: column; align-items: flex-start; }
+.opener .hprice small { margin: 4px 0 0 4px; }
 </style>
 </head>
 <body>
