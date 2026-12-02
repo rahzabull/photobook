@@ -1027,6 +1027,14 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
     .efoot-comm { grid-area: auto; }
     .efoot-art { grid-area: auto; width: calc(100% + 24px); max-width: none; height: auto; margin: 24px -12px 0; justify-self: center; }
 }
+
+/* closing a card: the answer fades out as the card folds and the question eases from ink back to white, together
+   with the card going from white to glass, so nothing snaps (Rahul 2 Dec: "the copy fading very abruptly") */
+.faq summary { transition: padding-bottom .35s var(--out), color .35s var(--out); }
+.faq details p { opacity: 0; translate: 0 -4px; transition: opacity .22s ease, translate .35s var(--out); }
+.faq details[open] p { opacity: 1; translate: 0 0; transition: opacity .35s ease .08s, translate .45s var(--out) .05s; }
+.faq details::details-content { transition: height .4s var(--out), content-visibility .4s allow-discrete; }
+@media (prefers-reduced-motion: reduce) { .faq summary, .faq details p { transition: none; } }
 </style>
 </head>
 <body>
