@@ -1701,6 +1701,27 @@ readingBook(document.querySelector('.offer .vis'), false);
                 { transform: 'rotate(' + (rr + 90) + 'deg) scale(0)', opacity: 0 }],
                 { duration: rnd(800, 1150), delay: 320 + q * 80 + rnd(0, 180), easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'both' });
         }
+        /* the ripples (Rahul 2 Dec: the wavy white lines from his reference): hand-drawn-looking rings round the book,
+           each a little lumpy in its own way, that open outwards one after another with the glow and fade as it settles */
+        var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg');
+        sv.setAttribute('width', W); sv.setAttribute('height', H); sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        sv.style.cssText = 'position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none';
+        bx.appendChild(sv);
+        var base = Math.max(r.width, r.height) * .42;
+        for (var g = 0; g < 11; g++) {
+            var rad = base + g * R * .095, p1 = rnd(0, 6.3), p2 = rnd(0, 6.3), p3 = rnd(0, 6.3), a1 = rnd(.025, .045), a2 = rnd(.015, .03), a3 = rnd(.008, .018), d = '';
+            for (var k = 0; k <= 120; k++) {
+                var th = k / 120 * Math.PI * 2, rr = rad * (1 + a1 * Math.sin(3 * th + p1) + a2 * Math.sin(5 * th + p2) + a3 * Math.sin(9 * th + p3));
+                d += (k ? 'L' : 'M') + (c[0] + Math.cos(th) * rr * 1.18).toFixed(1) + ' ' + (c[1] + Math.sin(th) * rr * .9).toFixed(1);
+            }
+            var pa = document.createElementNS(NS, 'path');
+            pa.setAttribute('d', d + 'Z'); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', '#fff'); pa.setAttribute('stroke-width', Math.max(6, Math.min(W, H) * .012));
+            pa.setAttribute('stroke-linejoin', 'round'); pa.setAttribute('vector-effect', 'non-scaling-stroke');
+            pa.style.transformOrigin = c[0] + 'px ' + c[1] + 'px'; pa.style.opacity = 0; sv.appendChild(pa);
+            pa.animate([{ transform: 'scale(.55) rotate(0deg)', opacity: 0 }, { opacity: .9, offset: .25 }, { opacity: .75, offset: .75 },
+                { transform: 'scale(1) rotate(' + rnd(-6, 6) + 'deg)', opacity: 0 }],
+                { duration: 2800, delay: 120 + g * 90, easing: 'cubic-bezier(.22, .8, .3, 1)', fill: 'both' });
+        }
         /* the tide: the page green rises softly through everything and settles; its solid core reaches every corner */
         var t = cloud(bx, R * 3.4, R * 3.4, PAGE, c[0], c[1], .62); t.style.zIndex = 1;
         var settle = t.animate([{ transform: 'scale(.15)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
