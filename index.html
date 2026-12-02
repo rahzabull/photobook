@@ -987,6 +987,16 @@ nav .wrap > .btn { margin-top: -9px; }
     .faq details:not([open]) summary:hover::after { background-color: #fff; color: #17b02f; rotate: 90deg; }
 }
 @media (prefers-reduced-motion: reduce) { .faq details, .faq-help.note { transition: none; } }
+
+/* the dots wake under the cursor (Rahul 2 Dec: "on hover or in mouse movement can add some sort effect on these dots"):
+   a second, brighter and larger dot grid exactly on top of the first, shown only in a soft circle that trails the
+   pointer. One fixed layer; only its mask moves. */
+.dotlamp { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s ease;
+    background: radial-gradient(circle, rgba(255, 255, 255, .7) 1.5px, transparent 2.3px) 50% 50% / 24px 24px;
+    -webkit-mask-image: radial-gradient(var(--lr, 170px) circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0, 0, 0, .35) 45%, transparent 100%);
+    mask-image: radial-gradient(var(--lr, 170px) circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0, 0, 0, .35) 45%, transparent 100%); }
+.dotlamp.on { opacity: 1; }
+body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23, 176, 47, .55) 1.5px, transparent 2.3px); }
 </style>
 </head>
 <body>
@@ -2036,6 +2046,26 @@ readingBook(document.querySelector('.offer .vis'), false);
     }
     function tick() { if (!raf) raf = requestAnimationFrame(draw); }
     addEventListener('scroll', tick, { passive: true }); addEventListener('resize', size); size();
+})();
+</script>
+<script>
+/* the dot lamp: trails the pointer with a little lag, grows while the pointer moves fast and settles when it rests */
+(function () {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var L = document.createElement('div'); L.className = 'dotlamp'; L.setAttribute('aria-hidden', 'true'); document.body.prepend(L);
+    var tx = -999, ty = -999, x = -999, y = -999, r = 150, raf = 0, z = function () { return window.ZF || 1; };
+    function step() {
+        var dx = tx - x, dy = ty - y, v = Math.hypot(dx, dy);
+        x += dx * .18; y += dy * .18; r += (Math.min(260, 150 + v * .9) - r) * .12;
+        L.style.setProperty('--mx', x.toFixed(1) + 'px'); L.style.setProperty('--my', y.toFixed(1) + 'px'); L.style.setProperty('--lr', r.toFixed(0) + 'px');
+        raf = (v > .3 || Math.abs(r - 150) > .5) ? requestAnimationFrame(step) : 0;
+    }
+    addEventListener('pointermove', function (e) {
+        tx = e.clientX / z(); ty = e.clientY / z();
+        if (x < -900) { x = tx; y = ty; }
+        L.classList.add('on'); if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { L.classList.remove('on'); });
 })();
 </script>
 </body>
