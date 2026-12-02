@@ -938,6 +938,7 @@ nav .wrap > .btn { margin-top: -9px; }
 .jpage img { position: absolute; width: 37.87%; height: 37.87%; object-fit: cover; opacity: 0; }
 .journey.landed1 .jpage .q1, .journey.landed1 .jpage .q2, .journey.landed1 .jpage .q3, .journey.landed1 .jpage .q4, .journey.landed1 .jpage .q5,
 .journey.landed2 .jpage .q6, .journey.landed2 .jpage .q7, .journey.landed2 .jpage .q8 { opacity: 1; }
+.jhalf .jpage img { transition: opacity .18s linear; } /* no hard swap from the flying print (Rahul 2 Dec: "settles in very jittery") */
 /* the turning page (Rahul 2 Dec: "flip the pages and fit these photos also"): it lives in the cover's frame and pivots on
    the spine, so when the cover shuts it is carried over with it */
 .jturn { position: absolute; inset: 0; transform-origin: 100% 50%; transform-style: preserve-3d; }
@@ -2114,7 +2115,7 @@ readingBook(document.querySelector('.offer .vis'), false);
         var li = q < .52 ? 0 : q < .58 ? 2 : q < .68 ? 3 : 1; lays.forEach(function (e, i) { e.classList.toggle('on', i === li); });
         ph.forEach(function (e, i) {
             var w = slot[i][2], hh = slot[i][3], L = loose[i], b = back(seg(q, .28 + i * .012, .38 + i * .012)),
-                f0 = i < 5 ? .45 + i * .024 : .69 + (i - 5) * .026, f = io(seg(q, f0, f0 + .08)),
+                f0 = i < 5 ? .45 + i * .024 : .685 + (i - 5) * .02, f = io(seg(q, f0, f0 + (i < 5 ? .08 : .065))), /* the last one is down by .79, before the page takes over at .8 */
                 gx = 50 - w / 2, gy = 7.5 - hh / 2, lx = L[0] - w / 2, ly = L[1] - hh / 2, ls = PR / Math.max(w, hh),
                 x = mix(mix(gx, lx, b), slot[i][0], f), y = mix(mix(gy, ly, b), slot[i][1], f),
                 sc = mix(mix(.06, ls, b), 1, f), rot = mix(L[2] * b, 0, f),
@@ -2123,7 +2124,7 @@ readingBook(document.querySelector('.offer .vis'), false);
             /* the last three wait round the foot of the book while the first spread fills, rather than on the pages */
             if (i > 4) { var pk = io(seg(q, .38, .47)), W = [[24, 69, -9], [48, 71, 5], [72, 69, -6]][i - 5], pw = 11 / Math.max(w, hh);
                 x = mix(x, W[0] - w / 2, pk * (1 - f)); y = mix(y, W[1] - hh / 2, pk * (1 - f)); rot = mix(rot, W[2], pk * (1 - f)); sc = mix(sc, pw, pk * (1 - f)); }
-            var op = seg(q, .28 + i * .012, .31 + i * .012) * (q >= (i < 5 ? .63 : .8) ? 0 : 1);
+            var op = seg(q, .28 + i * .012, .31 + i * .012) * (q >= (i < 5 ? .63 : .812) ? 0 : 1); /* the last three stay a moment while their page copies fade in under them */
             e.style.opacity = op;
             e.style.transform = 'translate(' + x * u + 'px,' + y * u + 'px) rotate(' + rot + 'deg) scale(' + sc + ')';
             var bw = (1 - f) * .9 * u / sc; /* a white print border while loose, none on the page */
