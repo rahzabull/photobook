@@ -714,6 +714,8 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
     html:not(.anim) .opener .hero { padding: 40px 0 0; }
     html:not(.anim) .opener .hero h1 { font-size: 15vw; line-height: .9; letter-spacing: -.03em; }
     html:not(.anim) .opener .chip { width: 1.36em; height: .96em; border-radius: 10px; rotate: 3deg; vertical-align: -.12em; margin-left: .06em; }
+    html:not(.anim) .opener .hero h1 .ln:first-child > .w:last-child,
+    html:not(.anim) .opener .hero h1 .ln:last-child > .w:first-child { display: block; } /* "memories" and "deserve" each on their own line */
     html:not(.anim) .opener .hero .start { width: calc(100% - 24px); margin: 44px auto 0; gap: 0; }
     html:not(.anim) .opener .hero .album .btn { height: 40px; } /* the input text stays 16 px so iPhones don't zoom in on it */
     html:not(.anim) .opener .hero .linkbtn { font-size: 15px; }
@@ -780,7 +782,7 @@ nav .btn:hover, .closing .btn:hover, .faq-intro .btn:hover { background: #fff8e6
 .splash { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .splash i { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform, opacity; }
 /* ── Figma pass (Rahul 2 Dec, "implement the design from figma", the For My Ai buddy frame) ──────────────────
-   Nav: "photobook" sits under the ente logo, in lime. Hero: four lines, "Your" and "book" hand-lettered, "book" big.
+   Nav: "photobook" sits under the ente logo, in lime. Hero: kept as before (Rahul 2 Dec: "this we can keep as the old").
    What you get: no card; a hand-lettered heading with "you" underlined, the open book tipped and bleeding off the left
    edge, the facts on the right (dark green title, a big white price). How it works: one light panel, three centred columns. */
 .brand { flex-direction: column; align-items: flex-start; gap: 0; }
@@ -789,10 +791,6 @@ nav .brand span, nav.on-green .brand span { color: #e6ff79; }
 .anim body:not(.splashed) nav .brand span { color: #17b02f; } /* lime is unreadable on the off-white */
 nav .wrap { align-items: flex-start; padding-top: 25px; }
 nav .wrap > .btn { margin-top: -9px; }
-.opener .hero h1 { line-height: .89; }
-.opener .hero h1 .yourw { font: 400 1.162em/1 "Gochi Hand", cursive; letter-spacing: 0; margin-bottom: -.15em; }
-.opener .hero h1 .bookw { font-size: 1.9em; line-height: 1; rotate: -4.6deg; margin: -.08em 0 0; }
-.opener .hero h1 .bookw svg { left: 22%; width: 62%; bottom: -.05em; height: .2em; }
 .youw { position: relative; display: inline-block; }
 .youw svg { position: absolute; left: 2%; width: 96%; bottom: -.04em; height: .16em; overflow: visible; }
 .youw path { fill: none; stroke: var(--yellow); stroke-width: 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -836,10 +834,8 @@ nav .wrap > .btn { margin-top: -9px; }
 <header class="hero" id="start">
     <div class="copy">
         <h1>
-            <span class="ln"><span class="w yourw">Your</span></span>
-            <span class="ln"><span class="w">memories</span></span>
-            <span class="ln"><span class="w">deserve</span> <span class="w">a</span></span>
-            <span class="ln"><span class="w bookw">book<svg viewBox="0 0 160 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 6, 96 3, 156 9"/></svg></span></span>
+            <span class="ln"><span class="w">Your</span> <span class="w">memories</span></span>
+            <span class="ln"><span class="w">deserve</span> <span class="w">a</span> <span class="w bookw">book<svg viewBox="0 0 160 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 6, 96 3, 156 9"/></svg></span></span>
         </h1>
         <div class="start">
             <form class="album" onsubmit="return false"><input placeholder="Paste an Ente album link" aria-label="Ente album link"><button class="btn">Import</button></form>
