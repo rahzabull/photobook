@@ -259,9 +259,14 @@ html:not(.anim) .bookpin { position: relative; top: 0; height: auto; }
 /* the photo is taller than the drawn book (about 1.37 pages, 0.14 above the frames and 0.23 below), so make room for it */
 .opener { --pinh: calc(var(--pg) * 1.37 + 96px); }
 .opener .bookstage { margin-top: calc(var(--pg) * .14); }
+@media (min-width: 901px) { .anim .opener .bookstage { translate: 0 calc(var(--pg) * .1); } } /* the book a little lower in the first screen (Rahul 2 Dec) */
 .opener .colophon { margin-top: calc(48px + var(--pg) * .23); }
 .opener .pg, .opener .pg.r { background: none; }
-.opener .slot { background: none; } /* no flat placeholder frames: the landed prints lean with the photo's pages, these could not */
+.opener .slot { background: none; }
+/* while the pages wait for their prints, each frame is drawn in as a soft dashed outline, so the open book reads as
+   "your photos go here" and not as blank paper (Rahul 2 Dec: "empty pages looks wierd"); the prints land on top */
+.anim .opener .slot { border: 2px dashed rgba(23, 176, 47, .32); border-radius: 3px; background: rgba(23, 176, 47, .05); box-sizing: border-box; transition: opacity .6s var(--out); }
+.anim .opener .bookstage.full .slot { opacity: 0; }
 .slot.pre { overflow: hidden; }
 .slot.pre img { width: 100%; height: 100%; object-fit: cover; }
 /* nav over the green: clear, white logo, a plain white pill */
@@ -626,11 +631,12 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
    paper (.pa, a page-sized sheet under the photos) stops half a pixel past each strip's hinge: in that sliver the
    strip underneath shows instead, and it carries the same photo. The shade (.sh) darkens a strip as it tips away
    and covers exactly its own width, so the joins are never shaded twice. */
-.sk { position: absolute; top: 0; left: 0; width: calc(100% / 6); height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
+.sk { position: absolute; top: 0; left: 0; width: calc(100% / var(--ns, 6)); height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
 .sk .sk { left: 100%; width: 100%; }
 .sf, .sb { position: absolute; top: 0; bottom: 0; left: -1px; width: calc(100% + 3px); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .sb { transform: rotateY(180deg); visibility: hidden; } /* a still page shows its front; WebKit drew the back over it (each turn sets this itself) */
-.pp, .pa { position: absolute; top: 0; height: 100%; width: calc((100% - 3px) * 6); } /* (100% - 3px) is one strip */
+.pp, .pa { position: absolute; top: 0; height: 100%; width: calc((100% - 3px) * var(--ns, 6)); }
+.offer .flipbook { --ns: 12; } /* twice the strips here, so the deeper bend is a smooth curve, not facets (Rahul 2 Dec: "make this smooth") */ /* (100% - 3px) is one strip */
 .pp { container-type: inline-size; }
 .flipbook .pa { background: linear-gradient(155deg, #fff 38%, #fbfaf6 75%, #f6f4ef); }
 .pp.f::after, .pp.b::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: 12%; pointer-events: none; }
@@ -638,7 +644,7 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
 .pp.f::after { left: 0; background: linear-gradient(270deg, rgba(30, 24, 16, 0), rgba(30, 24, 16, .03) 55%, rgba(30, 24, 16, .09) 88%, rgba(30, 24, 16, .16)); box-shadow: inset 1px 0 0 rgba(255, 255, 255, .28); }
 .sh { position: absolute; top: 0; bottom: 0; left: 1px; right: 2px; z-index: 3; pointer-events: none; opacity: 0; background: rgba(20, 20, 20, .2); }
 .sb .sh { left: 2px; right: 1px; }
-.offer .sh { background: rgba(20, 20, 20, .28); } /* a little more shading across the deeper bend */
+.offer .sh { background: rgba(20, 20, 20, .2); } /* a little more shading across the deeper bend */
 /* closed, the front board is the cover: as big as the board under it, so nothing of the back board peeks out */
 .flipbook .turn .face.cover { top: -4px; bottom: calc(-1px * 7 - 5px); right: calc(-1px * 7 - 5px); }
 .odet { display: grid; gap: 16px; align-content: center; }
@@ -1087,6 +1093,31 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 .faq details.folding p { opacity: 0; translate: 0 -4px; transition: opacity .18s ease, translate .35s var(--out); }
 .faq details.folding summary::after { background-color: rgba(255, 255, 255, .16); background-size: 12px 2px, 2px 12px; rotate: 0deg; }
 @media (prefers-reduced-motion: reduce) { .faq summary, .faq details p { transition: none; } }
+
+/* ── Phones (Rahul 2 Dec: "optimise everything for mobile as well, repostion if you have to, but should look nice") ──
+   The desktop look carried down: hand-lettered headings with the yellow underline, Pricing straight on the green with
+   the tipped book (no grey card), tighter gaps between sections, and a logo whose two lines no longer overlap. */
+@media (max-width: 900px) {
+    nav .wrap { padding-top: 16px; }
+    nav .brand span { margin-top: 3px; line-height: 1; }
+    nav.on-foot .brand { transform: none; } /* the small phone logo already fits the bar */
+    section { padding: 64px 0; }
+    .pricing > .wrap > h2, .steps > .wrap > h2 { display: inline-block; font: 400 clamp(44px, 12vw, 60px)/1 "Gochi Hand", cursive; letter-spacing: 0; rotate: -3deg; transform-origin: 0 100%; }
+    .pricing { padding-top: 40px; }
+    .pricing .offer { margin-top: 40px; padding: 0; gap: 52px; background: none; border-radius: 0; }
+    .pricing .offer .vis { width: calc(100% + 40px); margin: 0 -20px 0 -36px; rotate: -6deg; }
+    .pricing .odet { gap: 0; }
+    .pricing .odet h3 { font: 700 30px/1.05 Outfit, sans-serif; letter-spacing: -.02em; color: #0e4420; }
+    .pricing .odet .price { margin-top: 6px; font: 700 64px/1 Outfit, sans-serif; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
+    .pricing .odet .price small { margin-left: 10px; font: 400 26px/1 "Gochi Hand", cursive; letter-spacing: 0; display: inline-block; rotate: -3deg; color: #e6ff79; }
+    .pricing .odet ul { margin-top: 16px; }
+    .pricing .odet li { position: relative; padding: 3px 0 3px 16px; border: 0; font: 500 16px/24px Outfit, sans-serif; color: #1d1d1f; }
+    .pricing .odet li::before { content: ""; position: absolute; left: 0; top: 12px; width: 5px; height: 5px; border-radius: 50%; background: #0e4420; }
+    .pricing .odet .btn { margin-top: 24px; height: 56px; padding: 0 30px; font-size: 18px; background: #0e4420; color: #fff; }
+    .pricing .odet .btn .heart { width: 18px; height: 18px; margin-left: 9px; fill: var(--yellow); }
+    .steps > .wrap > h2 + .sgrid { margin-top: 32px; }
+    .voices .vsub { font-size: 16px; }
+}
 </style>
 </head>
 <body>
@@ -1130,10 +1161,10 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
             </div>
             <!-- Loose prints. --sx/--sy/--sw/--sh: the print's frame on its page (--pp:1 = right page).
                  Desk spot as a share of the first screen: --x/--y on desktop, --qx/--qy on a phone. --dw / --dwm: width on the desk. -->
-            <figure class="print" data-order="1" style="--pp:0;--sx:.11905;--sy:.11905;--sw:.3787;--sh:.7619;--x:.1062;--y:.3769;--qx:.16;--qy:.86;--dw:clamp(96px,min(calc(9.9vw / var(--zf, 1)),calc(14.8svh / var(--zf, 1))),168px);--dwm:16vw;--r:-12.5"><img src="img/delhi-minar.jpg" alt=""></figure>
-            <figure class="print sel" data-order="0" style="--pp:0;--sx:.50226;--sy:.50226;--sw:.3787;--sh:.3787;--x:.7416;--y:.7103;--qx:.6;--qy:.88;--dw:clamp(92px,min(calc(9.5vw / var(--zf, 1)),calc(14.3svh / var(--zf, 1))),160px);--dwm:16vw;--r:-12"><img src="img/delhi-selfie.jpg" alt=""></figure>
-            <figure class="print" data-order="2" style="--pp:0;--sx:.50226;--sy:.11905;--sw:.3787;--sh:.3787;--x:.2486;--y:.7616;--qx:.38;--qy:.9;--dw:clamp(92px,min(calc(9.5vw / var(--zf, 1)),calc(14.3svh / var(--zf, 1))),160px);--dwm:16vw;--r:9"><img src="img/delhi-trip.jpg" alt=""></figure>
-            <figure class="print" data-order="3" style="--pp:1;--sx:.11905;--sy:.11905;--sw:.7619;--sh:.7619;--x:.8874;--y:.2553;--qx:.84;--qy:.87;--dw:clamp(140px,min(calc(14.5vw / var(--zf, 1)),calc(21.7svh / var(--zf, 1))),248px);--dwm:26vw;--r:8"><img src="img/delhi-momos.jpg" alt=""></figure>
+            <figure class="print" data-order="1" style="--pp:0;--sx:.11905;--sy:.11905;--sw:.3787;--sh:.7619;--x:.1062;--y:.3769;--qx:.16;--qy:.86;--dw:clamp(125px,min(calc(12.9vw / var(--zf, 1)),calc(19.2svh / var(--zf, 1))),218px);--dwm:16vw;--r:-12.5"><img src="img/delhi-minar.jpg" alt=""></figure>
+            <figure class="print sel" data-order="0" style="--pp:0;--sx:.50226;--sy:.50226;--sw:.3787;--sh:.3787;--x:.7416;--y:.7103;--qx:.6;--qy:.88;--dw:clamp(120px,min(calc(12.3vw / var(--zf, 1)),calc(18.6svh / var(--zf, 1))),208px);--dwm:16vw;--r:-12"><img src="img/delhi-selfie.jpg" alt=""></figure>
+            <figure class="print" data-order="2" style="--pp:0;--sx:.50226;--sy:.11905;--sw:.3787;--sh:.3787;--x:.2486;--y:.7616;--qx:.38;--qy:.9;--dw:clamp(120px,min(calc(12.3vw / var(--zf, 1)),calc(18.6svh / var(--zf, 1))),208px);--dwm:16vw;--r:9"><img src="img/delhi-trip.jpg" alt=""></figure>
+            <figure class="print" data-order="3" style="--pp:1;--sx:.11905;--sy:.11905;--sw:.7619;--sh:.7619;--x:.8874;--y:.2553;--qx:.84;--qy:.87;--dw:clamp(182px,min(calc(18.9vw / var(--zf, 1)),calc(28.2svh / var(--zf, 1))),322px);--dwm:26vw;--r:8"><img src="img/delhi-momos.jpg" alt=""></figure>
         </div>
         <div class="hflip flipbook" aria-hidden="true"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt=""></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:37.870"><img src="img/delhi-trip.jpg" alt=""></div><div class="ph" style="--x:50.226;--y:50.226;--w:37.870;--h:37.870"><img src="img/delhi-selfie.jpg" alt=""></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt=""></div><div class="lcap">Paris, day three</div></div></div></div>
         <p class="colophon">210 × 210 mm · Layflat hardcover · Up to 100 pages</p>
@@ -1271,13 +1302,13 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
    side is switched on the timeline at the moment the strip stands edge on, not left to backface-visibility, which
    WebKit gets wrong mid-turn. All strips share one easing, so the keyframe offsets line up. */
 var NS = 6, BEND = 22;
-function paperLeaf(host, front, back) {
-    var h = '', end = '';
+function paperLeaf(host, front, back, n) {
+    var h = '', end = '', NS = n || 6; /* strips; the CSS reads the same count from --ns */
     for (var k = 0; k < NS; k++) {
         /* both sides start 1px before the hinge; the back side is mirrored about the middle of its face box, which runs 1px
            past the strip on one side and 2px on the other, so its picture goes 2px in to land where the page under it is */
         var lf = 'left:calc((100% - 3px) * ' + (-k) + ' + 1px)', lb = 'left:calc((100% - 3px) * ' + (-(NS - 1 - k)) + ' + 2px)',
-            cut = k ? 'calc(100% / 6 * ' + k + ' + .5px)' : '0px';
+            cut = k ? 'calc(100% / ' + NS + ' * ' + k + ' + .5px)' : '0px';
         h += '<div class="sk"><div class="sf"><i class="pa" style="' + lf + ';clip-path:inset(0 0 0 ' + cut + ')"></i><div class="pp f" style="' + lf + '">' + front + '</div><i class="sh"></i></div>' +
              '<div class="sb"><i class="pa" style="' + lb + ';clip-path:inset(0 ' + cut + ' 0 0)"></i><div class="pp b" style="' + lb + '">' + back + '</div><i class="sh"></i></div>';
         end += '</div>';
@@ -1286,7 +1317,7 @@ function paperLeaf(host, front, back) {
     return [].slice.call(host.querySelectorAll('.sk'));
 }
 function bendTurn(strips, from, to, D, E, P, B) {
-    var K = 30, dir = to > from ? 1 : -1, last; B = B || BEND; /* B: how deep this book's pages bend */
+    var K = 30, dir = to > from ? 1 : -1, last, NS = strips.length; B = B || BEND; /* B: how deep this book's pages bend */
     function at(p, k) { var d = dir * B * Math.sin(2 * Math.PI * p) / NS; return { th: from + (to - from) * p, d: d, phi: from + (to - from) * p + (k + 1) * d }; }
     strips.forEach(function (s, k) {
         var tf = [], sf = [], sb = [];
@@ -1476,12 +1507,12 @@ function readingBook(vis, atLoad) {
     function leaf(from, to, D, k) {
         var fwd = to > from, t = document.createElement('div');
         t.className = 'turn'; t.setAttribute('aria-hidden', 'true');
-        var strips = paperLeaf(t, fwd ? S[from].r : S[to].r, fwd ? S[to].l : S[from].l); /* a paper page that bends, not a rigid card */
+        var strips = paperLeaf(t, fwd ? S[from].r : S[to].r, fwd ? S[to].l : S[from].l, parseInt(getComputedStyle(vis).getPropertyValue('--ns')) || 6); /* a paper page that bends, not a rigid card */
         t.style.zIndex = 50 - k; sp.appendChild(t);
         /* decode the photos on the hidden side now, while it is still hidden, so it never shows up blank */
         t.querySelectorAll('img').forEach(function (i) { if (i.decode) i.decode().catch(function () {}); });
         if (fwd) R.innerHTML = S[to].r; else L.innerHTML = S[to].l;
-        var a = { finished: bendTurn(strips, fwd ? 0 : -180, fwd ? -180 : 0, D, E, P, 58) }; /* a deeper bend here, more like paper (Rahul 2 Dec: "more paper flip effect") */ /* each strip darkens as it tips up away from the light */
+        var a = { finished: bendTurn(strips, fwd ? 0 : -180, fwd ? -180 : 0, D, E, P, 46) }; /* a deeper bend here, more like paper (Rahul 2 Dec: "more paper flip effect") */ /* each strip darkens as it tips up away from the light */
         /* the shadow it throws: on the page it leaves while it lifts, on the page it lands on as it comes down */
         var off = fwd ? castR : castL, on = fwd ? castL : castR;
         off.animate([{ opacity: 0 }, { opacity: 1, offset: .18 }, { opacity: 0, offset: .5 }, { opacity: 0 }], { duration: D, easing: 'linear' });
