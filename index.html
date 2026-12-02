@@ -1148,6 +1148,7 @@ html:not(.anim) .opener .colophon.hcta { display: none; }
     nav.on-green .wrap { justify-content: center; }
     nav.on-green .brand { align-items: center; }
     nav.on-green .brand span { margin-left: 0; }
+    nav.on-green .brand { translate: 0 36px; } /* lowered (Rahul 2 Dec: "pull this down by 30%", read as 30% of the gap down to the headline) */
 }
 
 /* "free shipping!" under the price, not beside it (Rahul 2 Dec: "can we keep this below the price"), in Pricing and on the finished hero */
@@ -1811,6 +1812,10 @@ readingBook(document.querySelector('.offer .vis'), false);
         var white = ['how', 'pricing'].some(function (id) { var e = document.getElementById(id), r = e && e.getBoundingClientRect(); return !!r && r.top / z <= n.offsetHeight && r.bottom / z > n.offsetHeight; });
         n.classList.toggle('on-white', white); /* both white sections; What you get sits on its own right after the hero now */
         var fq = document.getElementById('faq'); n.classList.toggle('on-foot', !!fq && fq.getBoundingClientRect().bottom / z < n.offsetHeight + 8); /* the footer is coming up under the nav: the logo shrinks to fit inside the bar (Rahul 2 Dec) */
+        if (green && matchMedia('(min-width: 901px)').matches) { /* on desktop the first-fold logo is part of the page: it scrolls off with it, it doesn't follow (Rahul 2 Dec) */
+            n.classList.remove('away'); n.style.transition = 'none'; n.style.transform = 'translateY(' + -Math.min(y, 200) + 'px)'; last = y; return;
+        }
+        n.style.transform = ''; n.style.transition = '';
         if (Math.abs(y - last) > 4) { n.classList.toggle('away', green && y > last && y > n.offsetHeight); last = y; }
     } f(); addEventListener('scroll', f, { passive: true }); })();
 </script>
