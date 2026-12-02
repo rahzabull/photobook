@@ -811,7 +811,8 @@ nav .wrap > .btn { margin-top: -9px; }
     .pricing .odet { position: absolute; left: 68.17cqw; top: 24cqw; width: 31.8cqw; gap: 0; }
     .pricing .odet h3 { font: 700 3.33cqw/1.05 Outfit, sans-serif; letter-spacing: -.02em; color: #0e4420; }
     .pricing .odet .price { margin-top: .4cqw; font: 700 9.17cqw/1 Outfit, sans-serif; letter-spacing: -.02em; color: #fff; }
-    .pricing .odet .price small { margin-left: .3cqw; font: 400 4.1cqw/1 "Gochi Hand", cursive; letter-spacing: 0; display: inline-block; rotate: -3deg; /* Gochi Hand (Rahul 2 Dec) */ color: #0feb31; }
+    .pricing .odet .price { white-space: nowrap; }
+    .pricing .odet .price small { margin-left: .6cqw; font: 400 3.3cqw/1 "Gochi Hand", cursive; letter-spacing: 0; display: inline-block; rotate: -3deg; /* Gochi Hand (Rahul 2 Dec) */ color: #0feb31; }
     .pricing .odet ul { margin-top: 2.6cqw; }
     .pricing .odet li { position: relative; padding: 2px 0 2px 15px; border: 0; font: 500 16px/25px Outfit, sans-serif; color: #1d1d1f; }
     .pricing .odet li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: #0e4420; }
@@ -1027,10 +1028,29 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 @media (min-width: 901px) {
     .anim .voices, .anim .faq { min-height: calc(100vh / var(--zf, 1)); box-sizing: border-box; padding: 72px 0; display: flex; flex-direction: column; justify-content: center; }
     .anim .faq > .wrap { width: min(1200px, calc(100% - 48px)); }
-    .anim .voices > .wrap { width: min(1200px, calc(100% - 48px), calc((100vh / var(--zf, 1) - 220px) / .63)); } /* the reviews are about .63 as tall as wide: narrower on short screens so they keep room above and below */
+    .anim .voices > .wrap { width: min(1200px, calc(100% - 48px), calc((100vh / var(--zf, 1) - 290px) / .63)); } /* the reviews (and the line under the heading) are about .63 as tall as wide: narrower on short screens so they keep room above and below */
     .anim .closing { padding-top: 0; }
     .anim .closing > .wrap { min-height: calc(100vh / var(--zf, 1)); box-sizing: border-box; padding: 72px 0; display: flex; flex-direction: column; justify-content: center; }
 }
+/* The next book (Rahul 2 Dec: "this feels weak, think of something interesting"): one more spine, in Ente's deep
+   green, slides onto the end of the shelf when the section comes in, and its label keeps changing, Goa '24, Mom's
+   60th, Our first year..., because a shelf like this fills up over the years. It stands on the shelf's right end;
+   its box is measured off shelf-cut.webp (1232 x 816): x 1036-1112, y 46-592. Hover pulls it up a little. */
+.closing-art { container-type: inline-size; }
+.nextbook { position: absolute; left: 84.09%; top: 5.64%; width: 6.17%; height: 66.91%; border-radius: .55cqw .55cqw .2cqw .2cqw; overflow: hidden;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg, rgba(0, 0, 0, .05) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, #0a3318 0%, #145c2b 22%, #1a6b33 50%, #145c2b 78%, #0a3318 100%);
+    box-shadow: inset 0 .4cqw .5cqw rgba(255, 255, 255, .08), .3cqw .4cqw 1.2cqw rgba(0, 30, 8, .35);
+    transition: translate .6s var(--out); }
+.nextbook::after { content: ""; position: absolute; left: 0; right: 0; bottom: 9%; height: .35cqw; background: rgba(230, 255, 121, .55); } /* a thin band near the foot, like a printed spine */
+.nb-l { position: absolute; left: 50%; top: 36%; writing-mode: vertical-rl; text-orientation: sideways; translate: -50% 0; font: 600 1.95cqw/1 Inter, sans-serif; letter-spacing: -.01em; color: #e6ff79; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .nextbook:hover { translate: 0 -3.5%; } }
+.rv-js .closing-art:not(.in) .nextbook { opacity: 0; translate: 140% 0; }
+.rv-js .closing-art .nextbook { transition: opacity .9s var(--out) .55s, translate 1.1s var(--out) .55s; }
+.rv-js .closing-art.in .nextbook:hover { transition: translate .6s var(--out); }
+.vsub { max-width: 46ch; margin: 18px 0 0; font: 500 clamp(17px, 1.35vw, 20px)/1.45 Outfit, sans-serif; color: rgba(255, 255, 255, .92); text-wrap: pretty; } /* Rahul's copy, 2 Dec */
+.efoot-logo { grid-area: 1 / 1; align-self: start; display: inline-block; width: fit-content; }
+.efoot-logo img { display: block; height: clamp(34px, 3vw, 46px); width: auto; filter: brightness(0) invert(1); }
 .efoot-comm { grid-area: 2 / 1; align-self: start; position: relative; z-index: 2; }
 .efoot-comm h2 { margin: 0; font-size: clamp(48px, 5vw, 74px); font-weight: 700; line-height: .9; letter-spacing: -.06em; color: #fff; }
 .efoot-comm p { margin: 16px 0 0; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.2; letter-spacing: -.04em; color: #fff; }
@@ -1078,8 +1098,8 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 <header class="hero" id="start">
     <div class="copy">
         <h1>
-            <span class="ln"><span class="w">Your</span> <span class="w">memories</span></span>
-            <span class="ln"><span class="w">deserve</span> <span class="w">a</span> <span class="w bookw">book<svg viewBox="0 0 160 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 6, 96 3, 156 9"/></svg></span></span>
+            <span class="ln"><span class="w">Your</span> <span class="w">favorite</span> <span class="w">moments,</span></span>
+            <span class="ln"><span class="w">in</span> <span class="w">a</span> <span class="w bookw">photobook<svg viewBox="0 0 160 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 6, 96 3, 156 9"/></svg></span></span>
         </h1>
         <div class="start">
             <form class="album" onsubmit="return false"><input placeholder="Paste an Ente album link" aria-label="Ente album link"><button class="btn">Import</button></form>
@@ -1111,7 +1131,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
             <figure class="print" data-order="3" style="--pp:1;--sx:.11905;--sy:.11905;--sw:.7619;--sh:.7619;--x:.8874;--y:.2553;--qx:.84;--qy:.87;--dw:clamp(140px,min(calc(14.5vw / var(--zf, 1)),calc(21.7svh / var(--zf, 1))),248px);--dwm:26vw;--r:8"><img src="img/delhi-momos.jpg" alt=""></figure>
         </div>
         <div class="hflip flipbook" aria-hidden="true"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt=""></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:37.870"><img src="img/delhi-trip.jpg" alt=""></div><div class="ph" style="--x:50.226;--y:50.226;--w:37.870;--h:37.870"><img src="img/delhi-selfie.jpg" alt=""></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt=""></div><div class="lcap">Paris, day three</div></div></div></div>
-        <p class="colophon">21 × 21 cm · Hardcover layflat · Up to 100 pages</p>
+        <p class="colophon">210 × 210 mm · Layflat hardcover · Up to 100 pages</p>
     </div>
 </div>
 </div>
@@ -1119,13 +1139,13 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 <!-- Pricing -->
 <section class="pricing" id="pricing">
     <div class="wrap">
-        <h2>What <span class="youw">you<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span> get</h2>
+        <h2><span class="youw">Pricing<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span></h2>
         <div class="offer">
             <div class="vis flipbook"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt="" loading="lazy"></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-selfie.jpg" alt="" loading="lazy"></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt="" loading="lazy"></div><div class="lcap">Paris, day three</div></div></div></div>
             <div class="odet">
-                <h3>Hardcover layflat</h3>
-                <p class="price">$99<small>per book</small></p>
-                <ul><li>21 × 21 cm</li><li>Up to 100 pages</li><li>Pages open completely flat</li><li>Free shipping</li></ul>
+                <h3>Layflat photobook</h3>
+                <p class="price">$99<small>free shipping!</small></p>
+                <ul><li>8.3 × 8.3” (210 × 210 mm)</li><li>Up to 100 pages</li><li>Matte-laminate hardcover</li><li>Gloss-coated E-Photo Lustre paper (190 gsm)</li></ul>
                 <a class="btn" href="#start">Make your book<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
             </div>
         </div>
@@ -1140,14 +1160,14 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
                 <div class="field"><span class="typed">albums.ente.io/paris-trip</span><span class="go">Import</span></div>
                 <div class="tiles"><span class="tile" style="--i:0"><img src="img/s/lake.jpg" alt="" loading="lazy"></span><span class="tile" style="--i:1"><img src="img/s/cat-face.jpg" alt="" loading="lazy"></span><span class="tile" style="--i:2"><img src="img/s/coffee.jpg" alt="" loading="lazy"></span><span class="tile" style="--i:3"><img src="img/s/ducks.jpg" alt="" loading="lazy"></span><span class="tile" style="--i:4"><img src="img/s/pizza.jpg" alt="" loading="lazy"></span><span class="tile" style="--i:5"><img src="img/s/park.jpg" alt="" loading="lazy"></span></div>
                 <div class="cur"><svg viewBox="0 0 24 24"><path d="M3.6 3.6 20.6 9.7 13.9 13 9.8 20.2z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path class="ink" d="M3.6 3.6 20.6 9.7 13.9 13 9.8 20.2z" stroke-width="2.8" stroke-linejoin="round"/></svg><b>You</b></div>
-            </div><p class="lead"><strong>Bring your photos.</strong> Paste a shared Ente album link, or add photos from your device.</p></li>
+            </div><p class="lead"><strong>Add your photos.</strong> Choose photos from your device or paste an Ente album link.</p></li>
             <li class="step s2"><div class="vis" aria-hidden="true">
                 <div class="book2"><div class="pg2 l"><div class="sl l1"><img src="img/s/path.jpg" alt="" loading="lazy"></div></div><div class="pg2 r"><div class="hole"></div><div class="sl r1"><img src="img/s/pond.jpg" alt="" loading="lazy"></div><div class="sl r2"><img src="img/s/ducks.jpg" alt="" loading="lazy"></div><div class="sl r3"><img src="img/s/cat-window.jpg" alt="" loading="lazy"></div><div class="sl r4"><img src="img/s/lake.jpg" alt="" loading="lazy"></div></div></div>
                 <div class="bar"><i class="ic one"><svg viewBox="0 0 24 18"><rect x="2" y="2" width="20" height="14" rx="1.2"/></svg></i><i class="ic two"><svg viewBox="0 0 24 18"><rect x="2" y="2" width="9.4" height="14" rx="1.2"/><rect x="12.6" y="2" width="9.4" height="14" rx="1.2"/></svg></i><i class="ic mix"><svg viewBox="0 0 24 18"><rect x="2" y="2" width="11" height="14" rx="1.2"/><rect x="14.2" y="2" width="7.8" height="6.4" rx="1.2"/><rect x="14.2" y="9.6" width="7.8" height="6.4" rx="1.2"/></svg></i><i class="ic grid"><svg viewBox="0 0 24 18"><rect x="2" y="2" width="9.4" height="6.4" rx="1.2"/><rect x="12.6" y="2" width="9.4" height="6.4" rx="1.2"/><rect x="2" y="9.6" width="9.4" height="6.4" rx="1.2"/><rect x="12.6" y="9.6" width="9.4" height="6.4" rx="1.2"/></svg></i></div>
                 <div class="drag"><img src="img/s/lake.jpg" alt=""></div><!-- not lazy: it waits outside the card, where lazy loading would never fetch it -->
                 <div class="cur"><svg viewBox="0 0 24 24"><path d="M3.6 3.6 20.6 9.7 13.9 13 9.8 20.2z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path class="ink" d="M3.6 3.6 20.6 9.7 13.9 13 9.8 20.2z" stroke-width="2.8" stroke-linejoin="round"/></svg><b>You</b></div>
-            </div><p class="lead"><strong>We lay out every page.</strong> Photos go in order, each page gets a layout that fits them. Change anything you like.</p></li>
-            <li class="step s3"><div class="vis" aria-hidden="true"><div class="stage3"><div class="book3"><div class="pg3 l"></div><div class="pg3 r"></div><div class="leaf3"></div></div></div></div><p class="lead"><strong>Order your book.</strong> Hardcover layflat, 21 × 21 cm, up to 100 pages.</p></li>
+            </div><p class="lead"><strong>Make it yours.</strong> We auto arrange your photos into pages. Adjust the layouts and add your own words using our desktop editor.</p></li>
+            <li class="step s3"><div class="vis" aria-hidden="true"><div class="stage3"><div class="book3"><div class="pg3 l"></div><div class="pg3 r"></div><div class="leaf3"></div></div></div></div><p class="lead"><strong>Preview and order.</strong> Look through your finished photobook, then place your order for delivery.</p></li>
         </ol>
         <!-- How it works as one story (Rahul 2 Dec: "think of something cool and interesting"): the section holds
              still while you scroll and the same photos travel through all three steps. The link types itself and the
@@ -1157,9 +1177,9 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
             <div class="jcopy">
                 <h2 class="jh">How it <span class="youw">works<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span></h2>
                 <ol class="jsteps">
-                    <li class="on"><b>1</b><p><strong>Bring your photos.</strong> Paste a shared Ente album link, or add photos from your device.</p></li>
-                    <li><b>2</b><p><strong>We lay out every page.</strong> Photos go in order, each page gets a layout that fits them. Change anything you like.</p></li>
-                    <li><b>3</b><p><strong>Order your book.</strong> Hardcover layflat, 21 × 21 cm, up to 100 pages.</p></li>
+                    <li class="on"><b>1</b><p><strong>Add your photos.</strong> Choose photos from your device or paste an Ente album link.</p></li>
+                    <li><b>2</b><p><strong>Make it yours.</strong> We auto arrange your photos into pages. Adjust the layouts and add your own words using our desktop editor.</p></li>
+                    <li><b>3</b><p><strong>Preview and order.</strong> Look through your finished photobook, then place your order for delivery.</p></li>
                 </ol>
                 <div class="jbar"><i></i></div>
             </div>
@@ -1194,6 +1214,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 <section class="voices" id="stories">
     <div class="wrap vbox">
         <h2 class="hand" data-rv>Books <span class="youw">people<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span> made</h2>
+        <p class="vsub" data-rv style="--d:.05s">Because some memories, like that trip you still talk about, your wedding day, and your baby’s first year, deserve a book of their own.</p>
         <div class="vgrid">
             <div class="vt big" data-rv style="--d:.05s"><img src="img/reviews/r2.jpg" width="1600" height="1000" loading="lazy" alt="An open layflat book: a trekking group on a Himalayan summit at sunrise, holding up a DONE! Deoriatal Chandrashila sign"></div>
             <figure class="vq" data-rv style="--d:.15s"><blockquote>“Quote from a customer about their book goes here, in their own words.”</blockquote><figcaption><b>Customer name</b>Their book, layflat</figcaption></figure>
@@ -1209,17 +1230,16 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
     <div class="wrap">
         <div class="faq-row">
             <div class="faq-intro" data-rv>
-                <h2 class="fh">Good to <span class="youw">know<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span></h2>
-                <p class="sub">Short answers before you start.</p>
+                <h2 class="fh"><span class="youw">Questions?<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span></h2>
+                <p class="sub">We’ve got you covered.</p>
                 <a class="btn" href="#start">Make your book</a>
-                <p class="faq-help note"><b>Still stuck?</b> <a href="mailto:support@ente.io">support@ente.io</a></p>
+                <p class="faq-help note"><b>Still have questions?</b> Email us at <a href="mailto:support@ente.com">support@ente.com</a>. We’re happy to help!</p>
             </div>
             <div class="list" data-rv style="--d:.12s">
-                <details name="faq" open><summary>How many photos do I need?</summary><p>A book holds up to 100 pages, and you can add or remove pages any time.</p></details>
-                <details name="faq"><summary>How much does it cost?</summary><p>Designing your book is free. A printed book is $99.</p></details>
-                <details name="faq"><summary>Can I come back and edit later?</summary><p>Yes, your book is saved in this browser, so you can pick up where you left off.</p></details>
-                <details name="faq"><summary>Do I need an Ente account?</summary><p>No, paste a shared Ente album link or add photos from your device.</p></details>
-                <details name="faq"><summary>What do I get at the end?</summary><p>A printed 21 × 21 cm hardcover layflat book.</p></details>
+                <details name="faq" open><summary>How much does a photobook cost?</summary><p>$99 USD, with free standard shipping. Customs duties and import taxes, if any, aren’t included.</p></details>
+                <details name="faq"><summary>Can I customize my photobook?</summary><p>Yes! Rearrange photos, change layouts and edit text on desktop. Your draft is saved in the same browser on the same device, so you can finish it later.</p></details>
+                <details name="faq"><summary>When will my photobook arrive?</summary><p>Printing usually takes 4–6 days, plus shipping time, which varies by destination. We’ll email you when your book ships.</p></details>
+                <details name="faq"><summary>How long do you keep my photobook files?</summary><p>We delete your book’s PDF after dispatch, or after seven days if you don’t complete payment. Our printing partner deletes its copy 45 days after dispatch.</p></details>
             </div>
         </div>
     </div>
@@ -1229,21 +1249,20 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
     <div class="wrap">
         <div class="closing-row">
             <div class="closing-copy" data-rv>
-                <h2>Made to be picked up, again and again</h2>
-                <p class="sub">A 21 × 21 cm book for your shelf, or for someone you love.</p>
-                <a class="btn" href="#start">Make your book</a>
+                <h2>Something to look back on together</h2>
+                <p class="sub">Choose your favorite photos and make a book to share with the people you love.</p>
+                <a class="btn" href="#start">Make your photobook</a>
             </div>
             <div class="closing-art" data-rv style="--d:.12s">
-                <svg class="shelf-shadow" viewBox="0 0 902 597" aria-hidden="true"><defs><filter id="shs" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="12.5"/></filter><linearGradient id="shg" x1="0" y1="528" x2="0" y2="416" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#15972a" stop-opacity="0"/><stop offset="1" stop-color="#07310d"/></linearGradient></defs><path d="M84 514 126 457.5 772 460.5 825.5 514Z" fill="url(#shg)" filter="url(#shs)"/></svg><img class="shelf" src="img/book/shelf-cut.webp" width="1232" height="816" loading="lazy" decoding="async" alt="Finished photobooks on a wall shelf: Paris '26 and Delhi '25 standing spine out, and one leaning beside them with its photo cover facing out">
+                <svg class="shelf-shadow" viewBox="0 0 902 597" aria-hidden="true"><defs><filter id="shs" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="12.5"/></filter><linearGradient id="shg" x1="0" y1="528" x2="0" y2="416" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#15972a" stop-opacity="0"/><stop offset="1" stop-color="#07310d"/></linearGradient></defs><path d="M84 514 126 457.5 772 460.5 825.5 514Z" fill="url(#shg)" filter="url(#shs)"/></svg><img class="shelf" src="img/book/shelf-cut.webp" width="1232" height="816" loading="lazy" decoding="async" alt="Finished photobooks on a wall shelf: Paris '26 and Delhi '25 standing spine out, and one leaning beside them with its photo cover facing out"><div class="nextbook" aria-hidden="true"><span class="nb-l">Goa ’24</span></div>
             </div>
         </div>
     </div>
     <!-- the footer from the new Ente landing (Rahul 2 Dec: "pull ente-new-landing and only get the footer, replace with ours") -->
     <div class="efoot" id="footer">
         <div class="efoot-in">
-            <p class="efoot-head">Privacy looks good on you. <span class="emoji-pop" aria-hidden="true">😉</span></p>
-            <div class="efoot-nav" role="navigation" aria-label="Footer"><a href="https://ente.com/">Products</a><a href="https://ente.com/features/">Features</a><a href="https://ente.com/architecture/">Technology</a><a href="https://ente.com/compare/">Compare</a><a href="https://ente.com/articles/">Articles</a><a href="https://shop.ente.com/">Shops</a><a href="https://ente.com/help">FAQ</a><a href="https://ente.com/contact/">Contact</a><a href="https://ente.com/#pricing">Pricing</a><a href="https://ente.com/blog/">Blog</a></div>
-            <div class="efoot-comm"><h2>community.</h2><p>Turns out privacy people<br>are pretty social.</p><strong>6k members</strong><a class="efoot-btn" href="https://discord.gg/z2YVKkycX3">Join Discord</a></div>
+            <a class="efoot-logo" href="https://ente.com/"><img src="img/ente-branding.svg" alt="Ente"></a>
+            <div class="efoot-nav" role="navigation" aria-label="Footer"><a href="https://ente.com/contact/">Contact</a><a href="https://ente.com/privacy">Privacy</a><a href="https://ente.com/terms">Terms</a></div>
             <img class="efoot-art" src="img/footer/ducky-and-team.svg" alt="Ente community ducks" width="1026" height="628" loading="lazy" decoding="async">
         </div>
     </div>
@@ -2279,15 +2298,29 @@ readingBook(document.querySelector('.offer .vis'), false);
     function inZone(y, dir) {
         return zones().some(function (r) { return dir > 0 ? y >= r[0] - 2 && y < r[1] - 2 : !r[2] && y > r[0] + 2 && y <= r[1] + 2; });
     }
-    function glide(to) {
+    function glide(to, done) {
         busy = true;
         var y0 = scrollY, d = to - y0, t0 = performance.now(), D = Math.min(1100, Math.max(700, 500 + Math.abs(d) / vh() * 400));
         window.foldQuiet = t0 + D + 300; /* the story's autoplay ignores the wheel until this glide and its flick are over */
         (function step(now) {
             var k = Math.min(1, (now - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
             scrollTo({ top: y0 + d * e, behavior: 'instant' });
-            if (k < 1) requestAnimationFrame(step); else { busy = false; draining = true; endedAt = performance.now(); dispatchEvent(new Event('foldstop')); }
+            if (k < 1) requestAnimationFrame(step); else if (done) done(); else { busy = false; draining = true; endedAt = performance.now(); dispatchEvent(new Event('foldstop')); }
         })(t0);
+    }
+    function jump(to, last) {
+        var stage = document.querySelector('.jstick');
+        if (!stage || !stage.animate) { glide(to); return; }
+        glide(Math.round(last), function () { /* one fold up onto the finished book, as usual, then the swap */
+        window.foldQuiet = performance.now() + 1200;
+        stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }).onfinish = function () {
+            scrollTo({ top: to, behavior: 'instant' });
+            requestAnimationFrame(function () {
+                stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
+                busy = false; draining = true; endedAt = performance.now(); dispatchEvent(new Event('foldstop'));
+            });
+        };
+        });
     }
     function move(dir, e) {
         var y = scrollY;
@@ -2307,7 +2340,12 @@ readingBook(document.querySelector('.offer .vis'), false);
             to = list.filter(function (s) { return s < lim - 40; }).pop();
         }
         if (to === undefined) return false;
-        e.preventDefault(); glide(to); return true;
+        e.preventDefault();
+        /* coming up into the story from below: no fast rewind through it (Rahul 2 Dec: "I can see this animation
+           rewinding very fast"); it fades out, the page is put at its start, and it fades back in and plays */
+        var sz = dir < 0 && zones().filter(function (r) { return r[2]; })[0];
+        if (sz && Math.abs(to - sz[0]) < 3 && y > sz[1] + 2) jump(to, sz[1]); else glide(to);
+        return true;
     }
     addEventListener('wheel', function (e) {
         if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
@@ -2326,6 +2364,21 @@ readingBook(document.querySelector('.offer .vis'), false);
         if (busy) { e.preventDefault(); return; }
         move(dir, e);
     });
+})();
+</script>
+<script>
+/* the next book's label keeps changing: the old name rises out, the next one rises in */
+(function () {
+    var l = document.querySelector('.nb-l');
+    if (!l || matchMedia('(prefers-reduced-motion: reduce)').matches || !l.animate) return;
+    var names = ['Goa ’24', 'Mom’s 60th', 'Our first year', 'Ladakh ’25', 'Grandpa’s stories', 'Baby’s first', 'Yours next'], k = 0;
+    setInterval(function () {
+        if (document.hidden || l.getBoundingClientRect().bottom < 0 || l.getBoundingClientRect().top > innerHeight) return;
+        l.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-30%)' }], { duration: 380, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }).onfinish = function () {
+            k = (k + 1) % names.length; l.textContent = names[k];
+            l.animate([{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 520, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
+        };
+    }, 2600);
 })();
 </script>
 </body>
