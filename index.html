@@ -1323,6 +1323,25 @@ readingBook(document.querySelector('.offer .vis'), false);
     setTimeout(start, 1500);
     addEventListener('resize', function () { measure(); onScroll(); p = target; tick(); }); /* progress from the new position, not the old one */
     if (anim) addEventListener('scroll', onScroll, { passive: true });
+    /* Hold the page at the end of the book's runway until every photo is down and its white edge has melted
+       (Rahul 2 Dec: "dont let scroll until this animation finishes"). Only scrolling down is held; up always works. */
+    if (anim) {
+        var lockAt = function () { return (from + span) * (window.ZF || 1); }; /* where the scroll progress reaches 1 */
+        var settled = function () {
+            var now = performance.now();
+            return data.length > 0 && data.every(function (d) { return d.in && (!d.hit || now - d.hit > 1200); });
+        };
+        var held = function () { return started && scrollY >= lockAt() - 2 && !settled(); };
+        var stop = function (e) { if (held()) e.preventDefault(); };
+        addEventListener('wheel', function (e) { if (e.deltaY > 0) stop(e); }, { passive: false });
+        var ty = 0;
+        addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
+        addEventListener('touchmove', function (e) { if (e.touches[0].clientY < ty) stop(e); }, { passive: false });
+        addEventListener('keydown', function (e) { if (/^( |PageDown|ArrowDown|End)$/.test(e.key) && !e.shiftKey) stop(e); });
+        addEventListener('scroll', function () { /* a scrollbar drag or a fling that got past: put it back */
+            if (started && !settled() && scrollY > lockAt() + 2) scrollTo({ top: lockAt(), behavior: 'instant' });
+        }, { passive: true });
+    }
 })();
 </script>
 <script>
