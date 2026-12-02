@@ -1137,6 +1137,13 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 .opener .hcta .btn:hover { background: #fff8e6; }
 .opener .hcta .heart { width: 18px; height: 18px; margin-left: 9px; fill: var(--yellow); }
 html:not(.anim) .opener .colophon.hcta { display: none; }
+
+/* the logo sits in the middle over the first fold, as in the Figma frame (Rahul 2 Dec: "center the logo in first fold") */
+@media (min-width: 901px) {
+    nav.on-green .wrap { justify-content: center; }
+    nav.on-green .brand { align-items: center; }
+    nav.on-green .brand span { margin-left: 0; }
+}
 </style>
 </head>
 <body>
