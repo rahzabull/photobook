@@ -1132,7 +1132,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
                 <div class="jph" style="--i:5"><img src="img/s/pizza.jpg" alt="" loading="lazy"></div>
                 <div class="jph" style="--i:6"><img src="img/s/coffee.jpg" alt="" loading="lazy"></div>
                 <div class="jph" style="--i:7"><img src="img/s/park.jpg" alt="" loading="lazy"></div>
-                <svg class="jdim" viewBox="0 0 100 75"><path pathLength="1" d="M25.9 70H75.6"/><path pathLength="1" d="M80 15.3V66.3"/><path pathLength="1" d="M25.9 68.6V71.4M75.6 68.6V71.4M78.6 15.3H81.4M78.6 66.3H81.4"/><path pathLength="1" d="M18 10C21 13.5 24 15 27.5 15.6"/><path pathLength="1" d="M25 13.6 27.5 15.6 24.6 16.8"/></svg>
+                <svg class="jdim" viewBox="0 0 100 75"><path pathLength="1" d="M25.9 70H75.6"/><path pathLength="1" d="M80 15.3V66.3"/><path pathLength="1" d="M25.9 68.6V71.4M75.6 68.6V71.4M78.6 15.3H81.4M78.6 66.3H81.4"/><path pathLength="1" d="M16 9C19 12 21.5 13.4 24.4 13.9"/><path pathLength="1" d="M22.7 12.5 24.4 13.9 22.34 14.66"/></svg>
                 <span class="jlab l1">21 cm</span><span class="jlab l2">21 cm</span><span class="jlab l3">hardcover, lies flat</span>
             </div>
         </div></div>
@@ -2046,6 +2046,28 @@ readingBook(document.querySelector('.offer .vis'), false);
     }
     function tick() { if (!raf) raf = requestAnimationFrame(draw); }
     addEventListener('scroll', tick, { passive: true }); addEventListener('resize', size); size();
+    /* it plays on by itself (Rahul 2 Dec: "let this animate automatically after 3sec"): once the story is on screen
+       and the reader has not scrolled for 3 s, the page glides on through the rest of it at an easy pace (about 12 s
+       for the whole story). Any wheel, touch, key or drag hands control straight back, and the wait starts again. */
+    var idle = 0, auto = 0, autoT = 0;
+    function span() { var r = J.getBoundingClientRect(); return { top: r.top + scrollY, len: r.height - innerHeight }; }
+    function inStory() { var r = J.getBoundingClientRect(); return r.top <= 2 && r.bottom > innerHeight + 4; }
+    function stopAuto() { if (auto) { cancelAnimationFrame(auto); auto = 0; } }
+    function arm() { clearTimeout(idle); idle = setTimeout(go, 3000); }
+    function go() {
+        if (!inStory() || document.hidden) return arm();
+        var sp = span(), last = performance.now(), pos = scrollY;
+        (function glide(now) {
+            var dt = Math.min(50, now - last); last = now;
+            pos += sp.len / 12000 * dt; /* the whole story in ~12 s */
+            if (pos >= sp.top + sp.len) { scrollTo({ top: sp.top + sp.len, behavior: 'instant' }); auto = 0; return; }
+            scrollTo({ top: pos, behavior: 'instant' }); auto = requestAnimationFrame(glide);
+        })(last);
+    }
+    function user() { stopAuto(); arm(); }
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { addEventListener(t, user, { passive: true }); });
+    addEventListener('scroll', function () { if (!auto) arm(); }, { passive: true });
+    arm();
 })();
 </script>
 <script>
