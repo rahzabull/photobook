@@ -874,9 +874,14 @@ nav .wrap > .btn { margin-top: -9px; }
     clip-path: inset(-30% 101% -30% -4%); transition: clip-path 1.2s cubic-bezier(.55, .1, .35, 1) .1s; }
 .rv-js .voices > .wrap > h2.hand[data-rv].in, .pricing.rv-on.in > .wrap > h2 { clip-path: inset(-30% -4% -30% -4%); }
 .rv-js .voices > .wrap > h2.hand[data-rv]:not(.in) { rotate: -3deg; }
-.youw path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.rv-js .voices h2.hand .youw path, .pricing.rv-on h2 .youw path { stroke-dashoffset: 1; transition: stroke-dashoffset .6s var(--out); }
-.rv-js .voices h2.hand.in .youw path, .pricing.rv-on.in h2 .youw path { stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--out) 1.15s; }
+/* every yellow underline draws the same way (Rahul 2 Dec: "make sure all the strokes are behaving same way"): the whole
+   stroke is there, and a wipe uncovers it left to right. A dash trick on these stretched lines drew only part of them. */
+.youw svg { clip-path: inset(-200% -6% -200% -6%); }
+.rv-js .voices h2.hand .youw svg, .pricing.rv-on h2 .youw svg, .rv-js .faq-intro .youw svg { transition: clip-path .6s var(--out); }
+.rv-js .voices h2.hand:not(.in) .youw svg, .pricing.rv-on:not(.in) h2 .youw svg, .rv-js .faq-intro:not(.in) .youw svg { clip-path: inset(-200% 106% -200% -6%); }
+.rv-js .voices h2.hand.in .youw svg, .pricing.rv-on.in h2 .youw svg { transition: clip-path .7s var(--out) 1.15s; }
+.rv-js .faq-intro.in .youw svg { transition: clip-path .7s var(--out) .5s; }
+.jh .youw svg { clip-path: inset(-200% calc(var(--uw, 1) * 112% - 6%) -200% -6%); }
 .opener .album .btn { background: #17b02f; color: #fff; } /* green Import (Rahul 2 Dec) */
 .opener .album .btn:hover { background: #139a28; }
 /* How it works as one scroll story (Rahul 2 Dec). Desktop with motion only; otherwise the three cards stay. */
@@ -888,9 +893,6 @@ nav .wrap > .btn { margin-top: -9px; }
 }
 .jstick { position: sticky; top: 0; height: calc(100vh / var(--zf, 1)); display: grid; grid-template-columns: minmax(0, 33fr) minmax(0, 67fr); gap: 40px; align-items: center; padding-top: 70px; box-sizing: border-box; }
 .jh { margin: 0 0 40px; font: 400 clamp(48px, 4.6vw, 68px)/1 "Gochi Hand", cursive; letter-spacing: 0; color: #fff; rotate: -3deg; transform-origin: 0 100%; }
-.jh span { position: relative; display: inline-block; }
-.jh svg { position: absolute; left: 0; bottom: -.08em; width: 100%; height: .22em; overflow: visible; }
-.jh path { fill: none; stroke: var(--yellow); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: var(--uw, 1); }
 .jsteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
 .jsteps li { display: grid; grid-template-columns: 52px 1fr; align-items: start; opacity: .4; transition: opacity .5s var(--out), translate .5s var(--out); }
 .jsteps li.on { opacity: 1; translate: 6px 0; }
@@ -961,7 +963,6 @@ nav .wrap > .btn { margin-top: -9px; }
    line as a taped lime note, and each question its own soft glass card that tips a little and lifts on hover and turns
    solid white when open. The padding stays on the summary, so the whole card is the tap target. */
 .faq .fh { margin: 0; display: inline-block; font: 400 clamp(48px, 4.6vw, 68px)/1 "Gochi Hand", cursive; letter-spacing: 0; rotate: -3deg; transform-origin: 0 100%; }
-.faq .fh .youw path { stroke-dasharray: none; }
 .faq-intro .sub { margin-top: 18px; font-size: 19px; }
 .faq-help.note { position: relative; display: block; width: fit-content; margin-top: 44px; padding: 16px 20px 14px; background: #e6ff79; border-radius: 4px; rotate: -2.5deg;
     box-shadow: 0 14px 24px -14px rgba(0, 40, 10, .55); font: 400 22px/1.2 "Gochi Hand", cursive; color: #0e4420; transition: rotate .45s var(--out), translate .45s var(--out); }
@@ -1093,7 +1094,7 @@ nav .wrap > .btn { margin-top: -9px; }
              shuts and is a hardcover. Drawn for the eye only; the list above carries the words for screen readers. -->
         <div class="journey" aria-hidden="true"><div class="jstick">
             <div class="jcopy">
-                <h2 class="jh">How it <span>works<svg viewBox="0 0 120 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9C30 4 70 3 117 7"/></svg></span></h2>
+                <h2 class="jh">How it <span class="youw">works<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span></h2>
                 <ol class="jsteps">
                     <li class="on"><b>1</b><p><strong>Bring your photos.</strong> Paste a shared Ente album link, or add photos from your device.</p></li>
                     <li><b>2</b><p><strong>We lay out every page.</strong> Photos go in order, each page gets a layout that fits them. Change anything you like.</p></li>
