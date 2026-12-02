@@ -817,7 +817,7 @@ nav .wrap > .btn { margin-top: -9px; }
     .pricing .odet li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: #0e4420; }
     .pricing .odet .btn { margin-top: 2.4cqw; height: 60px; padding: 0 36px; font-size: 19px; background: #0e4420; color: #fff; } /* bigger (Rahul 2 Dec) */
     .pricing .odet .btn:hover { background: #0a3318; }
-    .pricing .odet .btn .heart { width: 20px; height: 20px; margin-left: 10px; fill: #fff; transition: transform .3s var(--out); } /* a white heart at the end (Rahul 2 Dec) */
+    .pricing .odet .btn .heart { width: 20px; height: 20px; margin-left: 10px; fill: var(--yellow); transition: transform .3s var(--out); } /* a heart at the end, in the underline yellow (Rahul 2 Dec) */
     .pricing .odet .btn:hover .heart { transform: scale(1.18); }
     .voices { padding-top: 88px; padding-bottom: 104px; }
     /* The group, heading + tipped book + facts, sits in the middle of one screen, top to bottom (Rahul 2 Dec: "center
@@ -963,8 +963,8 @@ nav .wrap > .btn { margin-top: -9px; }
 .jdim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .jdim path { fill: none; stroke: #fff; stroke-width: .32; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: var(--dd, 1); opacity: min(1, calc((1 - var(--dd, 1)) * 20)); }
 .jlab { position: absolute; font: 400 3.4cqw/1 "Gochi Hand", cursive; color: #fff; white-space: nowrap; opacity: var(--lo, 0); translate: 0 calc((1 - var(--lo, 0)) * 1cqw); }
-.jlab.l1 { left: 50.75%; top: 71.6cqw; transform: translateX(-50%); }
-.jlab.l2 { left: 85cqw; top: 36.3cqw; rotate: 90deg; transform-origin: 0 0; }
+.jlab.l1 { left: 53.35%; top: 70.8cqw; transform: translateX(-50%); } /* lines and labels measured off the shut book as drawn (28.5-78.2 across, 15.25-66 down) with the same 3.2-unit gap at the side as below (Rahul 2 Dec) */
+.jlab.l2 { left: 86.4cqw; top: 36.9cqw; rotate: 90deg; transform-origin: 0 0; }
 .jlab.l3 { left: 3cqw; top: 3.6cqw; rotate: -6deg; color: #e6ff79; font-size: 3.8cqw; }
 
 /* Good to know, redesigned (Rahul 2 Dec: "redesign this also"): a hand-lettered heading like the other sections, the help
@@ -1183,7 +1183,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
                 <div class="jph" style="--i:5"><img src="img/s/pizza.jpg" alt="" loading="lazy"></div>
                 <div class="jph" style="--i:6"><img src="img/s/coffee.jpg" alt="" loading="lazy"></div>
                 <div class="jph" style="--i:7"><img src="img/s/park.jpg" alt="" loading="lazy"></div>
-                <svg class="jdim" viewBox="0 0 100 75"><path pathLength="1" d="M25.9 70H75.6"/><path pathLength="1" d="M80 15.3V66.3"/><path pathLength="1" d="M25.9 68.6V71.4M75.6 68.6V71.4M78.6 15.3H81.4M78.6 66.3H81.4"/><path pathLength="1" d="M16 9C19 12 21.5 13.4 24.4 13.9"/><path pathLength="1" d="M22.7 12.5 24.4 13.9 22.34 14.66"/></svg>
+                <svg class="jdim" viewBox="0 0 100 75"><path pathLength="1" d="M28.5 69.2H78.2"/><path pathLength="1" d="M81.4 15.25V66"/><path pathLength="1" d="M28.5 67.8V70.6M78.2 67.8V70.6M80 15.25H82.8M80 66H82.8"/><path pathLength="1" d="M17 10C20 13.2 23.2 15 27 15.4"/><path pathLength="1" d="M25.64 14.22 27 15.4 25.43 16.27"/></svg>
                 <span class="jlab l1">21 cm</span><span class="jlab l2">21 cm</span><span class="jlab l3">hardcover, lies flat</span>
             </div>
         </div></div>
@@ -2154,7 +2154,11 @@ readingBook(document.querySelector('.offer .vis'), false);
             scrollTo({ top: pos, behavior: 'instant' }); auto = requestAnimationFrame(glide);
         })(last);
     }
-    function user() { lastUser = performance.now(); stopAuto(); arm(); }
+    function user(e) {
+        if (e && e.type === 'wheel' && performance.now() < (window.foldQuiet || 0)) return; /* the tail of a flick the fold scroller has swallowed */
+        lastUser = performance.now(); stopAuto(); arm();
+    }
+    addEventListener('foldstop', function () { lastUser = 0; stopAuto(); clearTimeout(idle); if (inStory()) go(); }); /* arrived by a fold glide: play at once */
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { addEventListener(t, user, { passive: true }); });
     addEventListener('scroll', function () { if (!auto && inStory()) arm(); }, { passive: true });
     arm();
@@ -2243,13 +2247,13 @@ readingBook(document.querySelector('.offer .vis'), false);
 (function () {
     var de = document.documentElement;
     if (!de.classList.contains('anim')) return;
-    var busy = false, draining = false, lastWheel = 0;
+    var busy = false, draining = false, lastWheel = 0, endedAt = 0, lastAbs = 0;
     function vh() { return innerHeight; }
     function top(el) { return el.getBoundingClientRect().top + scrollY; }
     function zones() {
         var z = [], j = de.classList.contains('jon') && document.querySelector('.journey');
         if (window.heroEnd) z.push([0, window.heroEnd()]);
-        if (j) { var t = top(j); z.push([t, t + j.getBoundingClientRect().height - vh()]); }
+        if (j) { var t = top(j); z.push([t, t + j.getBoundingClientRect().height - vh(), 'story']); }
         return z;
     }
     function stops() {
@@ -2271,16 +2275,18 @@ readingBook(document.querySelector('.offer .vis'), false);
         });
         return out;
     }
+    /* going up, the How it works story is not scrolled back through by hand: it is skipped or rewound (below) */
     function inZone(y, dir) {
-        return zones().some(function (r) { return dir > 0 ? y >= r[0] - 2 && y < r[1] - 2 : y > r[0] + 2 && y <= r[1] + 2; });
+        return zones().some(function (r) { return dir > 0 ? y >= r[0] - 2 && y < r[1] - 2 : !r[2] && y > r[0] + 2 && y <= r[1] + 2; });
     }
     function glide(to) {
         busy = true;
         var y0 = scrollY, d = to - y0, t0 = performance.now(), D = Math.min(1100, Math.max(700, 500 + Math.abs(d) / vh() * 400));
+        window.foldQuiet = t0 + D + 300; /* the story's autoplay ignores the wheel until this glide and its flick are over */
         (function step(now) {
             var k = Math.min(1, (now - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
             scrollTo({ top: y0 + d * e, behavior: 'instant' });
-            if (k < 1) requestAnimationFrame(step); else { busy = false; draining = true; }
+            if (k < 1) requestAnimationFrame(step); else { busy = false; draining = true; endedAt = performance.now(); dispatchEvent(new Event('foldstop')); }
         })(t0);
     }
     function move(dir, e) {
@@ -2288,17 +2294,28 @@ readingBook(document.querySelector('.offer .vis'), false);
         if (inZone(y, dir)) return false;
         var list = stops(), to;
         if (dir > 0) to = list.filter(function (s) { return s > y + 40; })[0];
-        else to = list.filter(function (s) { return s < y - 40; }).pop();
+        else {
+            /* the story plays again each time you come to it (Rahul 2 Dec: "animation should lead up each time you come
+               here"): coming up from below lands on its start, not its finished end, and it plays on from there; going
+               up from inside it goes on to What you get */
+            var st = zones().filter(function (r) { return r[2]; })[0];
+            if (st) list = list.filter(function (s) { return Math.abs(s - Math.round(st[1])) > 40; });
+            var lim = st && y > st[0] + 2 && y <= st[1] + 2 ? st[0] : y;
+            /* and the hero's finished book is only for the way down (Rahul 2 Dec: "when scrolling back up we dont need
+               to show this"): up from What you get goes straight to the top of the page */
+            if (window.heroEnd) { var he = Math.round(window.heroEnd()); list = [0].concat(list.filter(function (s) { return Math.abs(s - he) > 40; })); }
+            to = list.filter(function (s) { return s < lim - 40; }).pop();
+        }
         if (to === undefined) return false;
         e.preventDefault(); glide(to); return true;
     }
     addEventListener('wheel', function (e) {
         if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
-        var now = performance.now(), gap = now - lastWheel; lastWheel = now;
+        var now = performance.now(), gap = now - lastWheel, abs = Math.abs(e.deltaY), fading = abs < lastAbs || (abs <= lastAbs && abs < 12); lastWheel = now; lastAbs = abs;
         if (busy) { e.preventDefault(); return; }
         /* the tail of a flick (a trackpad keeps sending smaller and smaller deltas for a second or more) is swallowed
            until the wheel goes quiet for a moment; the next flick after that is a new one */
-        if (draining && gap < 300) { e.preventDefault(); return; }
+        if (draining && (gap < 300 || now - endedAt < 500 || fading)) { /* a tail only ever gets smaller; a new flick or wheel notch is as big or bigger */ /* and always for half a second after a glide, in case a busy frame spaced the tail out */ e.preventDefault(); window.foldQuiet = now + 300; return; }
         draining = false;
         move(e.deltaY > 0 ? 1 : -1, e);
     }, { passive: false });
