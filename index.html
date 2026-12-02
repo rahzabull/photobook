@@ -257,7 +257,7 @@ nav.on-green { background: transparent; }
    while you scroll down and comes back when you scroll up, so it never sits on the headline. */
 nav { transition: transform .32s var(--out); }
 nav.on-green.away { transform: translateY(-100%); }
-nav.on-white { background: #fff; } /* over the white How it works section, so there is no cream band */
+nav.on-white { background: #fff; } /* over the white How it works and What you get sections, so there is no cream band */
 nav.on-green .brand img { filter: brightness(0) invert(1); }
 nav.on-green .brand span { color: var(--yellow); } /* the same yellow as the swash under "book" (boss 1 Dec); on the paper nav it stays green, yellow on paper is unreadable */
 nav.on-green .btn { background: #fff; color: #17130F; }
@@ -773,6 +773,22 @@ body, nav:not(.on-green), .steps, .pricing { background-image: url(img/paper-lin
 </div>
 </div>
 
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+    <div class="wrap">
+        <h2>What you get</h2>
+        <div class="offer">
+            <div class="vis flipbook"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt="" loading="lazy"></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-selfie.jpg" alt="" loading="lazy"></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt="" loading="lazy"></div><div class="lcap">Paris, day three</div></div></div></div>
+            <div class="odet">
+                <h3>Hardcover layflat</h3>
+                <p class="price">$99<small>per book</small></p>
+                <ul><li>21 × 21 cm</li><li>Up to 100 pages</li><li>Pages open completely flat</li></ul>
+                <a class="btn" href="#start">Make your book</a>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- Testimonials -->
 <section class="voices" id="stories">
     <div class="wrap vbox">
@@ -804,22 +820,6 @@ body, nav:not(.on-green), .steps, .pricing { background-image: url(img/paper-lin
             </div><p class="lead"><strong>We lay out every page.</strong> Photos go in order, each page gets a layout that fits them. Change anything you like.</p></li>
             <li class="step s3"><div class="vis" aria-hidden="true"><div class="stage3"><div class="book3"><div class="pg3 l"></div><div class="pg3 r"></div><div class="leaf3"></div></div></div></div><p class="lead"><strong>Order your book.</strong> Hardcover layflat, 21 × 21 cm, up to 100 pages.</p></li>
         </ol>
-    </div>
-</section>
-
-<!-- Pricing -->
-<section class="pricing" id="pricing">
-    <div class="wrap">
-        <h2>What you get</h2>
-        <div class="offer">
-            <div class="vis flipbook"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt="" loading="lazy"></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-selfie.jpg" alt="" loading="lazy"></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt="" loading="lazy"></div><div class="lcap">Paris, day three</div></div></div></div>
-            <div class="odet">
-                <h3>Hardcover layflat</h3>
-                <p class="price">$99<small>per book</small></p>
-                <ul><li>21 × 21 cm</li><li>Up to 100 pages</li><li>Pages open completely flat</li></ul>
-                <a class="btn" href="#start">Make your book</a>
-            </div>
-        </div>
     </div>
 </section>
 
@@ -1286,8 +1286,8 @@ readingBook(document.querySelector('.offer .vis'), false);
     function f() {
         var z = window.ZF || 1, y = scrollY / z, green = !!o && o.getBoundingClientRect().bottom / z > n.offsetHeight;
         n.classList.toggle('on-green', green);
-        var hw = document.getElementById('how'), hr = hw && hw.getBoundingClientRect();
-        n.classList.toggle('on-white', !!hr && hr.top / z <= n.offsetHeight && hr.bottom / z > n.offsetHeight);
+        var white = ['how', 'pricing'].some(function (id) { var e = document.getElementById(id), r = e && e.getBoundingClientRect(); return !!r && r.top / z <= n.offsetHeight && r.bottom / z > n.offsetHeight; });
+        n.classList.toggle('on-white', white); /* both white sections; What you get sits on its own right after the hero now */
         if (Math.abs(y - last) > 4) { n.classList.toggle('away', green && y > last && y > n.offsetHeight); last = y; }
     } f(); addEventListener('scroll', f, { passive: true }); })();
 </script>
