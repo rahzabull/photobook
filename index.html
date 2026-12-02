@@ -1945,21 +1945,24 @@ readingBook(document.querySelector('.offer .vis'), false);
         steps.forEach(function (li, i) { li.classList.toggle('on', i === st); });
         h.style.setProperty('--uw', (1 - io(seg(q, 0, .06))).toFixed(3));
         /* 1: type, press, burst */
-        pill.style.setProperty('--ty', seg(q, .03, .18).toFixed(3));
-        var press = seg(q, .19, .23); pill.style.setProperty('--gs', (1 - Math.sin(press * Math.PI) * .1).toFixed(3));
-        var po = seg(q, .38, .44); pill.style.opacity = 1 - po; pill.style.transform = 'translateY(' + (-po * 3 * u) + 'px) scale(' + (1 - po * .06) + ')';
+        /* the bar waits in the middle of the stage, types, is pressed, then rises to the top and the photos come out
+           (Rahul 2 Dec: "move the search bar to center later on scroll pull it up and show the images") */
+        pill.style.setProperty('--ty', seg(q, .02, .15).toFixed(3));
+        var press = seg(q, .16, .19); pill.style.setProperty('--gs', (1 - Math.sin(press * Math.PI) * .1).toFixed(3));
+        var up = io(seg(q, .2, .28)), po = seg(q, .38, .44); pill.style.opacity = 1 - po;
+        pill.style.transform = 'translateY(' + ((1 - up) * 30.3 - po * 3) * u + 'px) scale(' + ((1 + (1 - up) * .14) * (1 - po * .06)) + ')';
         /* 2: the book comes in, the bar picks layouts while the prints land */
         var bi = io(seg(q, .37, .47)), lo = io(seg(q, .43, .49)) * (1 - io(seg(q, .7, .74)));
         lay.style.opacity = lo; lay.style.transform = 'translateY(' + ((1 - lo) * 2 * u) + 'px)';
         var li = q < .5 ? 0 : q < .56 ? 1 : q < .62 ? 2 : 3; lays.forEach(function (e, i) { e.classList.toggle('on', i === li); });
         ph.forEach(function (e, i) {
-            var s = slot[i][2], L = loose[i], b = back(seg(q, .22 + i * .016, .34 + i * .016)), f = io(seg(q, .46 + i * .028, .56 + i * .028)),
+            var s = slot[i][2], L = loose[i], b = back(seg(q, .28 + i * .012, .38 + i * .012)), f = io(seg(q, .46 + i * .028, .56 + i * .028)),
                 gx = 50 - s / 2, gy = 7.5 - s / 2, lx = L[0] - s / 2, ly = L[1] - s / 2, ls = PR / s,
                 x = mix(mix(gx, lx, b), slot[i][0], f), y = mix(mix(gy, ly, b), slot[i][1], f),
                 sc = mix(mix(.06, ls, b), i > 4 ? .2 : 1, f), rot = mix(L[2] * b, 0, f),
                 lift = Math.sin(f * Math.PI); /* rises a little on the way over */
             sc *= 1 + lift * .12;
-            var op = Math.min(1, seg(q, .22 + i * .016, .25 + i * .016) * 1) * (i > 4 ? 1 - seg(q, .52 + i * .028, .56 + i * .028) : 1);
+            var op = Math.min(1, seg(q, .28 + i * .012, .31 + i * .012) * 1) * (i > 4 ? 1 - seg(q, .52 + i * .028, .56 + i * .028) : 1);
             e.style.opacity = op;
             e.style.transform = 'translate(' + x * u + 'px,' + y * u + 'px) rotate(' + rot + 'deg) scale(' + sc + ')';
             var bw = (1 - f) * .9 * u / sc; /* a white print border while loose, none on the page */
