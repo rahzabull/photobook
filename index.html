@@ -934,10 +934,10 @@ nav .wrap > .btn { margin-top: -9px; }
 .jph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .journey.landed .jph { visibility: hidden; }
 .jdim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.jdim path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: var(--dd, 1); }
+.jdim path { fill: none; stroke: #fff; stroke-width: .32; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: var(--dd, 1); opacity: min(1, calc((1 - var(--dd, 1)) * 20)); }
 .jlab { position: absolute; font: 400 3.4cqw/1 "Gochi Hand", cursive; color: #fff; white-space: nowrap; opacity: var(--lo, 0); translate: 0 calc((1 - var(--lo, 0)) * 1cqw); }
 .jlab.l1 { left: 50%; top: 71cqw; transform: translateX(-50%); }
-.jlab.l2 { left: 81cqw; top: 38cqw; rotate: 90deg; transform-origin: 0 0; }
+.jlab.l2 { left: 84cqw; top: 36.5cqw; rotate: 90deg; transform-origin: 0 0; }
 .jlab.l3 { left: 3cqw; top: 3.6cqw; rotate: -6deg; color: #e6ff79; font-size: 3.8cqw; }
 </style>
 </head>
@@ -1072,7 +1072,7 @@ nav .wrap > .btn { margin-top: -9px; }
                 <div class="jph" style="--i:5"><img src="img/s/pizza.jpg" alt="" loading="lazy"></div>
                 <div class="jph" style="--i:6"><img src="img/s/coffee.jpg" alt="" loading="lazy"></div>
                 <div class="jph" style="--i:7"><img src="img/s/park.jpg" alt="" loading="lazy"></div>
-                <svg class="jdim" viewBox="0 0 100 75" preserveAspectRatio="none"><path pathLength="1" d="M26 69.5H74M26 68V71M74 68V71"/><path pathLength="1" d="M79 16.5V64.5M77.5 16.5H80.5M77.5 64.5H80.5"/><path pathLength="1" d="M18 10C21 15 25 17 31 18.5M28.6 16.4 31 18.5 28 19.4"/></svg>
+                <svg class="jdim" viewBox="0 0 100 75"><path pathLength="1" d="M26 69.5H74"/><path pathLength="1" d="M79 16.5V64.5"/><path pathLength="1" d="M26 68V71M74 68V71M77.5 16.5H80.5M77.5 64.5H80.5"/><path pathLength="1" d="M18 10C21 15 25 17 31 18.5"/><path pathLength="1" d="M28.4 16.2 31 18.5 27.8 19.6"/></svg>
                 <span class="jlab l1">21 cm</span><span class="jlab l2">21 cm</span><span class="jlab l3">hardcover, lies flat</span>
             </div>
         </div></div>
@@ -1907,6 +1907,74 @@ readingBook(document.querySelector('.offer .vis'), false);
         });
         el.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
     });
+})();
+</script>
+<script>
+/* How it works as one scroll story (Rahul 2 Dec: "think of something cool and interesting"). The stage holds still
+   while the section scrolls by and the scroll drives every move, so it plays forward and back with the reader:
+   1 the link types itself, Import is pressed and the album bursts out as loose prints;
+   2 an open book arrives and the prints fly into it one by one while the layout bar picks layouts;
+   3 the book shuts, turns hardcover side up and comes to the middle, measured at 21 x 21 cm.
+   All moves are transforms and opacity; positions are in stage-width units (u). */
+(function () {
+    var J = document.querySelector('.journey'), html = document.documentElement;
+    if (!J || !html.classList.contains('anim') || !matchMedia('(min-width: 901px)').matches) return;
+    html.classList.add('jon');
+    var stage = J.querySelector('.jstage'), steps = J.querySelectorAll('.jsteps li'), ph = J.querySelectorAll('.jph'),
+        pill = J.querySelector('.jpill'), lay = J.querySelector('.jlay'), lays = lay.querySelectorAll('i'), book = J.querySelector('.jbook'),
+        leaf = J.querySelector('.jleaf'), dims = J.querySelectorAll('.jdim path'), labs = J.querySelectorAll('.jlab'), h = J.querySelector('.jh');
+    function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function seg(p, a, b) { return cl((p - a) / (b - a)); }
+    function io(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function out(t) { return 1 - Math.pow(1 - t, 3); }
+    function back(t) { var c = 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+    function mix(a, b, t) { return a + (b - a) * t; }
+    var P = 5.12, S = 16.28, B = 32.76; /* page margin, small and big slot, in u */
+    /* where each photo ends up: [x, y, size] of its slot (top left), or tucked into the fore-edge (later pages) */
+    var slot = [[12.12, 24.12, B], [55.12, 24.12, S], [71.6, 24.12, S], [55.12, 40.6, S], [71.6, 40.6, S], [86, 38, S], [86, 36, S], [86, 40, S]],
+        loose = [[21, 31, -8], [41, 25, 6], [63, 28, -4], [82, 35, 9], [17, 55, 7], [38, 52, -6], [60, 56, 5], [81, 60, -9]], PR = 15;
+    var u = 1, p = -1, raf = 0;
+    function size() { u = stage.offsetWidth / 100; ph.forEach(function (e, i) { var s = slot[i][2] * u; e.style.width = e.style.height = s + 'px'; }); p = -1; draw(); }
+    function draw() {
+        raf = 0;
+        var r = J.getBoundingClientRect(), span = r.height - innerHeight, q = cl(-r.top / (span || 1));
+        if (Math.abs(q - p) < .0004) return; p = q;
+        J.style.setProperty('--jp', q.toFixed(4));
+        var st = q < .4 ? 0 : q < .72 ? 1 : 2;
+        steps.forEach(function (li, i) { li.classList.toggle('on', i === st); });
+        h.style.setProperty('--uw', (1 - io(seg(q, 0, .06))).toFixed(3));
+        /* 1: type, press, burst */
+        pill.style.setProperty('--ty', seg(q, .03, .18).toFixed(3));
+        var press = seg(q, .19, .23); pill.style.setProperty('--gs', (1 - Math.sin(press * Math.PI) * .1).toFixed(3));
+        var po = seg(q, .38, .44); pill.style.opacity = 1 - po; pill.style.transform = 'translateY(' + (-po * 3 * u) + 'px) scale(' + (1 - po * .06) + ')';
+        /* 2: the book comes in, the bar picks layouts while the prints land */
+        var bi = io(seg(q, .37, .47)), lo = io(seg(q, .43, .49)) * (1 - io(seg(q, .7, .74)));
+        lay.style.opacity = lo; lay.style.transform = 'translateY(' + ((1 - lo) * 2 * u) + 'px)';
+        var li = q < .5 ? 0 : q < .56 ? 1 : q < .62 ? 2 : 3; lays.forEach(function (e, i) { e.classList.toggle('on', i === li); });
+        ph.forEach(function (e, i) {
+            var s = slot[i][2], L = loose[i], b = back(seg(q, .22 + i * .016, .34 + i * .016)), f = io(seg(q, .46 + i * .028, .56 + i * .028)),
+                gx = 50 - s / 2, gy = 7.5 - s / 2, lx = L[0] - s / 2, ly = L[1] - s / 2, ls = PR / s,
+                x = mix(mix(gx, lx, b), slot[i][0], f), y = mix(mix(gy, ly, b), slot[i][1], f),
+                sc = mix(mix(.06, ls, b), i > 4 ? .2 : 1, f), rot = mix(L[2] * b, 0, f),
+                lift = Math.sin(f * Math.PI); /* rises a little on the way over */
+            sc *= 1 + lift * .12;
+            var op = Math.min(1, seg(q, .22 + i * .016, .25 + i * .016) * 1) * (i > 4 ? 1 - seg(q, .52 + i * .028, .56 + i * .028) : 1);
+            e.style.opacity = op;
+            e.style.transform = 'translate(' + x * u + 'px,' + y * u + 'px) rotate(' + rot + 'deg) scale(' + sc + ')';
+            var bw = (1 - f) * .9 * u / sc; /* a white print border while loose, none on the page */
+            e.style.boxShadow = '0 0 0 ' + bw.toFixed(2) + 'px #fff, 0 ' + ((1 - f) * 1.4 + lift) * u / sc + 'px ' + ((1 - f) * 2.6 + lift * 2) * u / sc + 'px rgba(0,30,8,' + (.35 * (1 - f) + .2 * lift) + ')';
+        });
+        J.classList.toggle('landed', q >= .73);
+        /* 3: the cover swings shut, the book comes to the middle, and it is measured */
+        var sh = io(seg(q, .74, .86)), mv = io(seg(q, .85, .95));
+        leaf.style.transform = 'translateZ(1px) rotateY(' + (180 * sh) + 'deg)';
+        book.style.opacity = bi;
+        book.style.transform = 'translate(' + (-21.5 * u * mv) + 'px,' + ((1 - bi) * 4 * u) + 'px) rotate(' + (-3 * mv) + 'deg) scale(' + (mix(.94, 1, bi) * mix(1, 1.12, mv)) + ')';
+        var d = io(seg(q, .9, .98)); dims.forEach(function (e, i) { e.style.setProperty('--dd', (1 - io(seg(q, .9 + i * .02, .97 + i * .02))).toFixed(3)); });
+        labs.forEach(function (e, i) { e.style.setProperty('--lo', out(seg(q, .93 + i * .015, .98 + i * .01)).toFixed(3)); });
+    }
+    function tick() { if (!raf) raf = requestAnimationFrame(draw); }
+    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', size); size();
 })();
 </script>
 </body>
