@@ -259,7 +259,7 @@ html:not(.anim) .bookpin { position: relative; top: 0; height: auto; }
 /* the photo is taller than the drawn book (about 1.37 pages, 0.14 above the frames and 0.23 below), so make room for it */
 .opener { --pinh: calc(var(--pg) * 1.37 + 96px); }
 .opener .bookstage { margin-top: calc(var(--pg) * .14); }
-@media (min-width: 901px) { .anim .opener .bookstage { translate: 0 calc(var(--pg) * .1); } } /* the book a little lower in the first screen (Rahul 2 Dec) */
+@media (min-width: 901px) { .anim .opener .bookstage { translate: 0 calc(var(--pg) * .2); } } /* the book lower in the first screen (Rahul 2 Dec) */
 .opener .colophon { margin-top: calc(48px + var(--pg) * .23); }
 .opener .pg, .opener .pg.r { background: none; }
 .opener .slot { background: none; }
