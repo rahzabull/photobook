@@ -874,6 +874,71 @@ nav .wrap > .btn { margin-top: -9px; }
 .rv-js .voices h2.hand.in .youw path, .pricing.rv-on.in h2 .youw path { stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--out) 1.15s; }
 .opener .album .btn { background: #17b02f; color: #fff; } /* green Import (Rahul 2 Dec) */
 .opener .album .btn:hover { background: #139a28; }
+/* How it works as one scroll story (Rahul 2 Dec). Desktop with motion only; otherwise the three cards stay. */
+.journey { display: none; }
+@media (min-width: 901px) {
+    .jon .steps .sgrid, .jon .steps > .wrap > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .jon .journey { display: block; position: relative; height: calc(300vh / var(--zf, 1)); }
+    .jon .steps { padding-top: 0; padding-bottom: 0; }
+}
+.jstick { position: sticky; top: 0; height: calc(100vh / var(--zf, 1)); display: grid; grid-template-columns: minmax(0, 33fr) minmax(0, 67fr); gap: 40px; align-items: center; padding-top: 70px; box-sizing: border-box; }
+.jh { margin: 0 0 40px; font: 400 clamp(48px, 4.6vw, 68px)/1 "Gochi Hand", cursive; letter-spacing: 0; color: #fff; rotate: -3deg; transform-origin: 0 100%; }
+.jh span { position: relative; display: inline-block; }
+.jh svg { position: absolute; left: 0; bottom: -.08em; width: 100%; height: .22em; overflow: visible; }
+.jh path { fill: none; stroke: var(--yellow); stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: var(--uw, 1); }
+.jsteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+.jsteps li { display: grid; grid-template-columns: 52px 1fr; align-items: start; opacity: .4; transition: opacity .5s var(--out), translate .5s var(--out); }
+.jsteps li.on { opacity: 1; translate: 6px 0; }
+.jsteps b { font: 400 50px/.8 "Gochi Hand", cursive; color: #fff; transition: color .4s; }
+.jsteps li.on b { color: #e6ff79; }
+.jsteps p { margin: 0; font: 500 19px/1.35 Outfit, sans-serif; color: rgba(255, 255, 255, .82); text-wrap: pretty; }
+.jsteps strong { font-weight: 700; color: #fff; }
+.jbar { margin-top: 34px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+.jbar i { display: block; height: 100%; background: #e6ff79; transform-origin: 0 50%; transform: scaleX(var(--jp, 0)); }
+.jstage { position: relative; width: min(100%, (100vh / var(--zf, 1) - 150px) * 4 / 3); aspect-ratio: 4 / 3; justify-self: center; container-type: inline-size; perspective: 160cqw; perspective-origin: 50% 40%; }
+.jpill { position: absolute; left: 22cqw; top: 3cqw; width: 56cqw; height: 8.4cqw; box-sizing: border-box; display: flex; align-items: center; gap: 1cqw; padding: 0 1cqw 0 3.4cqw;
+    background: #fff; border-radius: 99px; box-shadow: 0 1.6cqw 3cqw -1.6cqw rgba(0, 40, 10, .45); font: 500 2.5cqw/1 Inter, sans-serif; color: #1d1d1f; }
+.jt { flex: 1; overflow: hidden; white-space: nowrap; clip-path: inset(-20% calc(100% - var(--ty, 0) * 100%) -20% 0); }
+.jt::after { content: ""; display: inline-block; width: .12em; height: 1.1em; margin-left: .05em; vertical-align: -.2em; background: #17b02f; }
+.jgo { display: grid; place-items: center; height: 6.4cqw; padding: 0 3cqw; border-radius: 99px; background: #17b02f; color: #fff; font-weight: 600; transform: scale(var(--gs, 1)); }
+.jlay { position: absolute; left: 50%; top: 4.6cqw; display: flex; gap: .8cqw; padding: .9cqw; background: #fff; border-radius: 99px; translate: -50% 0; box-shadow: 0 1.2cqw 2.4cqw -1.4cqw rgba(0, 40, 10, .4); }
+.jlay i { display: grid; place-items: center; width: 6.6cqw; height: 4.8cqw; border-radius: 99px; color: #8e8e93; transition: color .3s, background-color .3s; }
+.jlay i.on { color: #17b02f; background: rgba(23, 176, 47, .12); }
+.jlay svg { width: 3.8cqw; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.jbook { position: absolute; left: 7cqw; top: 19cqw; width: 86cqw; height: 43cqw; transform-style: preserve-3d; }
+.jhalf, .jleaf { position: absolute; top: 0; width: 50%; height: 100%; }
+.jhalf { left: 50%; }
+.jleaf { left: 0; transform-origin: 100% 50%; transform-style: preserve-3d; z-index: 2; }
+.jface { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.jhalf::before, .jface.f::before { content: ""; position: absolute; top: -2.4%; bottom: -3.6%; border-radius: 3px; background: linear-gradient(180deg, #fbf6ea, #ebe2cf);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0, 0, 0, .06), 0 3cqw 4cqw -2.4cqw rgba(0, 30, 8, .45); }
+.jhalf::before { left: 0; right: -3.2%; }
+.jface.f::before { left: -3.2%; right: 0; }
+.jpage { position: absolute; inset: 0; background: #fff; overflow: hidden; }
+.jhalf .jpage { box-shadow: 1px 1px 0 #f1f0ec, 2px 2px 0 #e2e0db, 3px 3px 0 #f1f0ec, 4px 4px 0 #dcd9d3; overflow: visible; }
+.jhalf .jpage::after, .jface.f .jpage::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12%; pointer-events: none; }
+.jhalf .jpage::after { left: 0; background: linear-gradient(270deg, rgba(30, 24, 16, 0), rgba(30, 24, 16, .05) 60%, rgba(30, 24, 16, .14)); }
+.jface.f .jpage::after { right: 0; background: linear-gradient(90deg, rgba(30, 24, 16, 0), rgba(30, 24, 16, .05) 60%, rgba(30, 24, 16, .14)); }
+.jpage img { position: absolute; width: 37.87%; height: 37.87%; object-fit: cover; opacity: 0; }
+.journey.landed .jpage img { opacity: 1; }
+.jpage .q1 { left: 11.905%; top: 11.905%; width: 76.19%; height: 76.19%; }
+.jpage .q2 { left: 11.905%; top: 11.905%; } .jpage .q3 { left: 50.226%; top: 11.905%; }
+.jpage .q4 { left: 11.905%; top: 50.226%; } .jpage .q5 { left: 50.226%; top: 50.226%; }
+.jface.b { transform: rotateY(180deg); }
+.jface.b { left: -3.2%; top: -2.4%; bottom: -3.6%; right: 0; border-radius: 3px 5px 5px 3px; background: radial-gradient(120% 90% at 30% 20%, #145c2b, #0c3d1b 70%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset -6px 0 8px -4px rgba(0, 0, 0, .35), 0 3cqw 4cqw -2.4cqw rgba(0, 30, 8, .5); }
+.jtitle { position: absolute; left: 0; right: 9%; top: 34%; text-align: center; font: 400 6.6cqw/1 "Gochi Hand", cursive; color: #e6ff79; rotate: -4deg; }
+.jmark { position: absolute; left: 0; right: 9%; bottom: 9%; text-align: center; font: 800 1.9cqw/.95 Outfit, sans-serif; color: #fff; }
+.jmark em { font: 400 2.1cqw/1 "Gochi Hand", cursive; color: #e6ff79; }
+.jph { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; opacity: 0; z-index: 3; background: #fff; }
+.jph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.journey.landed .jph { visibility: hidden; }
+.jdim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.jdim path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: var(--dd, 1); }
+.jlab { position: absolute; font: 400 3.4cqw/1 "Gochi Hand", cursive; color: #fff; white-space: nowrap; opacity: var(--lo, 0); translate: 0 calc((1 - var(--lo, 0)) * 1cqw); }
+.jlab.l1 { left: 50%; top: 71cqw; transform: translateX(-50%); }
+.jlab.l2 { left: 81cqw; top: 38cqw; rotate: 90deg; transform-origin: 0 0; }
+.jlab.l3 { left: 3cqw; top: 3.6cqw; rotate: -6deg; color: #e6ff79; font-size: 3.8cqw; }
 </style>
 </head>
 <body>
@@ -975,6 +1040,42 @@ nav .wrap > .btn { margin-top: -9px; }
             </div><p class="lead"><strong>We lay out every page.</strong> Photos go in order, each page gets a layout that fits them. Change anything you like.</p></li>
             <li class="step s3"><div class="vis" aria-hidden="true"><div class="stage3"><div class="book3"><div class="pg3 l"></div><div class="pg3 r"></div><div class="leaf3"></div></div></div></div><p class="lead"><strong>Order your book.</strong> Hardcover layflat, 21 × 21 cm, up to 100 pages.</p></li>
         </ol>
+        <!-- How it works as one story (Rahul 2 Dec: "think of something cool and interesting"): the section holds
+             still while you scroll and the same photos travel through all three steps. The link types itself and the
+             album bursts out as loose prints; the prints fly into an open book and the page lays itself out; the book
+             shuts and is a hardcover. Drawn for the eye only; the list above carries the words for screen readers. -->
+        <div class="journey" aria-hidden="true"><div class="jstick">
+            <div class="jcopy">
+                <h2 class="jh">How it <span>works<svg viewBox="0 0 120 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9C30 4 70 3 117 7"/></svg></span></h2>
+                <ol class="jsteps">
+                    <li class="on"><b>1</b><p><strong>Bring your photos.</strong> Paste a shared Ente album link, or add photos from your device.</p></li>
+                    <li><b>2</b><p><strong>We lay out every page.</strong> Photos go in order, each page gets a layout that fits them. Change anything you like.</p></li>
+                    <li><b>3</b><p><strong>Order your book.</strong> Hardcover layflat, 21 × 21 cm, up to 100 pages.</p></li>
+                </ol>
+                <div class="jbar"><i></i></div>
+            </div>
+            <div class="jstage">
+                <div class="jpill"><span class="jt">albums.ente.io/paris-trip</span><span class="jgo">Import</span></div>
+                <div class="jlay"><i><svg viewBox="0 0 24 18"><rect x="2" y="2" width="20" height="14" rx="1.2"/></svg></i><i><svg viewBox="0 0 24 18"><rect x="2" y="2" width="9.4" height="14" rx="1.2"/><rect x="12.6" y="2" width="9.4" height="14" rx="1.2"/></svg></i><i><svg viewBox="0 0 24 18"><rect x="2" y="2" width="11" height="14" rx="1.2"/><rect x="14.2" y="2" width="7.8" height="6.4" rx="1.2"/><rect x="14.2" y="9.6" width="7.8" height="6.4" rx="1.2"/></svg></i><i><svg viewBox="0 0 24 18"><rect x="2" y="2" width="9.4" height="6.4" rx="1.2"/><rect x="12.6" y="2" width="9.4" height="6.4" rx="1.2"/><rect x="2" y="9.6" width="9.4" height="6.4" rx="1.2"/><rect x="12.6" y="9.6" width="9.4" height="6.4" rx="1.2"/></svg></i></div>
+                <div class="jbook">
+                    <div class="jhalf"><div class="jpage"><img class="q2" src="img/s/pond.jpg" alt="" loading="lazy"><img class="q3" src="img/s/ducks.jpg" alt="" loading="lazy"><img class="q4" src="img/s/cat-window.jpg" alt="" loading="lazy"><img class="q5" src="img/s/lake.jpg" alt="" loading="lazy"></div></div>
+                    <div class="jleaf">
+                        <div class="jface f"><div class="jpage"><img class="q1" src="img/s/path.jpg" alt="" loading="lazy"></div></div>
+                        <div class="jface b"><span class="jtitle">Paris trip</span><span class="jmark">ente<br><em>photobook</em></span></div>
+                    </div>
+                </div>
+                <div class="jph" style="--i:0"><img src="img/s/path.jpg" alt="" loading="lazy"></div>
+                <div class="jph" style="--i:1"><img src="img/s/pond.jpg" alt="" loading="lazy"></div>
+                <div class="jph" style="--i:2"><img src="img/s/ducks.jpg" alt="" loading="lazy"></div>
+                <div class="jph" style="--i:3"><img src="img/s/cat-window.jpg" alt="" loading="lazy"></div>
+                <div class="jph" style="--i:4"><img src="img/s/lake.jpg" alt="" loading="lazy"></div>
+                <div class="jph" style="--i:5"><img src="img/s/pizza.jpg" alt="" loading="lazy"></div>
+                <div class="jph" style="--i:6"><img src="img/s/coffee.jpg" alt="" loading="lazy"></div>
+                <div class="jph" style="--i:7"><img src="img/s/park.jpg" alt="" loading="lazy"></div>
+                <svg class="jdim" viewBox="0 0 100 75" preserveAspectRatio="none"><path pathLength="1" d="M26 69.5H74M26 68V71M74 68V71"/><path pathLength="1" d="M79 16.5V64.5M77.5 16.5H80.5M77.5 64.5H80.5"/><path pathLength="1" d="M18 10C21 15 25 17 31 18.5M28.6 16.4 31 18.5 28 19.4"/></svg>
+                <span class="jlab l1">21 cm</span><span class="jlab l2">21 cm</span><span class="jlab l3">hardcover, lies flat</span>
+            </div>
+        </div></div>
     </div>
 </section>
 
@@ -1724,7 +1825,10 @@ readingBook(document.querySelector('.offer .vis'), false);
         items.push({ t: 400, d: 1800, e: tE, f: function (q, e) { var sc = R * 1.7 * (.15 + .85 * e); disc(q, tg, c[0], c[1], 0, sc, sc, e); } });
         /* the ripples (Rahul 2 Dec: the wavy white lines from his reference): hand-drawn-looking rings round the book,
            each a little lumpy in its own way, that open outwards one after another with the glow and fade as it settles */
-        var base = Math.max(r.width, r.height) * .42, sw = Math.max(6, Math.min(W, H) * .012), rE = bez(.22, .8, .3, 1);
+        var base = Math.max(r.width, r.height) * .42, sw = Math.max(6, Math.min(W, H) * .012), rE = bez(.37, 0, .2, 1);
+        /* fainter toward the corners (Rahul 2 Dec: "reduce the opacity of the stripes more on corners"): a soft round
+           fade over the ring canvas, strong round the book and gone by the corners */
+        hi.style.webkitMaskImage = hi.style.maskImage = 'radial-gradient(' + (R * 1.05).toFixed(0) + 'px ' + (R * .82).toFixed(0) + 'px at ' + c[0].toFixed(0) + 'px ' + c[1].toFixed(0) + 'px, #000 28%, rgba(0,0,0,.45) 62%, transparent 100%)';
         for (var g = 0; g < 11; g++) (function (g) {
             var rad = base + g * R * .095, p1 = rnd(0, 6.3), p2 = rnd(0, 6.3), p3 = rnd(0, 6.3), a1 = rnd(.025, .045), a2 = rnd(.015, .03), a3 = rnd(.008, .018),
                 spin = rnd(-.07, .07), path = new Path2D();
@@ -1733,9 +1837,11 @@ readingBook(document.querySelector('.offer .vis'), false);
                 path[k ? 'lineTo' : 'moveTo'](Math.cos(th) * rr * 1.18, Math.sin(th) * rr * .9);
             }
             path.closePath();
-            items.push({ t: 120 + g * 90, d: 2800, e: rE, hi: true, f: function (q, e) {
-                var al = kf([[0, 0], [.25, .9], [.75, .75], [1, 0]], e); if (al <= .002) return;
-                var sc = .86 + .14 * e; q.save(); q.globalAlpha = al; q.translate(c[0], c[1]); q.rotate(spin * e); q.scale(sc, sc);
+            /* a gentle ease in and a long, soft glide out (Rahul 2 Dec: "nice easy ease ... later very smooth flow, less
+               fade"): each ring keeps opening slowly while it dims, so it drifts away rather than blinking out */
+            items.push({ t: 120 + g * 110, d: 4200, e: rE, hi: true, f: function (q, e) {
+                var al = kf([[0, 0], [.18, .85], [.55, .7], [.8, .4], [1, 0]], e) * (1 - g * .05); if (al <= .002) return;
+                var sc = .82 + .22 * e; q.save(); q.globalAlpha = al; q.translate(c[0], c[1]); q.rotate(spin * e); q.scale(sc, sc);
                 q.lineWidth = sw / sc; q.lineJoin = 'round'; q.strokeStyle = '#fff'; q.stroke(path); q.restore(); } });
         })(g);
         /* the stars (Rahul 2 Dec: "add few stars along with the animation"): four-point sparkles round the book, each
