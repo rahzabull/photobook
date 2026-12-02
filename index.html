@@ -601,15 +601,17 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
    - the page block at the outer edges and the foot, one fine line per few leaves
    - the window light falls across the paper from the top left; a soft valley either side of the gutter
    - a page lifting off throws a shadow on the page under it, strongest at the spine */
-.flipbook .bd { position: absolute; z-index: -1; top: -4px; bottom: calc(-1px * max(var(--nl), var(--nr)) - 5px); border-radius: 3px;
+/* the boards keep one size the whole time (Rahul 2 Dec: the cover looked like it was resizing as pages turned); only the
+   page lines inside them shift from side to side */
+.flipbook .bd { position: absolute; z-index: -1; top: -4px; bottom: calc(-1px * 7 - 5px); border-radius: 3px;
     background: linear-gradient(180deg, #fbf6ea, #ebe2cf); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, .1), 0 0 0 1px rgba(0, 0, 0, .06); }
-.flipbook .bd.l { left: calc(-1px * var(--nl) - 5px); right: 50%; border-radius: 3px 0 0 3px; }
-.flipbook .bd.r { right: calc(-1px * var(--nr) - 5px); left: 50%; border-radius: 0 3px 3px 0; }
+.flipbook .bd.l { left: calc(-1px * 7 - 5px); right: 50%; border-radius: 3px 0 0 3px; }
+.flipbook .bd.r { right: calc(-1px * 7 - 5px); left: 50%; border-radius: 0 3px 3px 0; }
 .flipbook .leaf, .flipbook .turn .face:not(.cover) { background: linear-gradient(155deg, #fff 38%, #fbfaf6 75%, #f6f4ef); }
 .flipbook .leaf.l::after, .flipbook .turn .face.b::after { width: 12%; z-index: 2; pointer-events: none; background: linear-gradient(90deg, rgba(30, 24, 16, 0), rgba(30, 24, 16, .03) 55%, rgba(30, 24, 16, .09) 88%, rgba(30, 24, 16, .16)); box-shadow: inset -1px 0 0 rgba(30, 24, 16, .14); } /* the How it works valley (boss 1 Dec) */
 /* the inside of the front board: it swings over with the cover and lands as the left board, so the board is never
    seen arriving on its own. Same size as the left board, a hair behind the endpaper. */
-.flipbook .turn .face.bb { top: -4px; bottom: calc(-1px * max(var(--nl), var(--nr)) - 5px); right: calc(-1px * var(--nl) - 5px); overflow: visible; border-radius: 3px 0 0 3px;
+.flipbook .turn .face.bb { top: -4px; bottom: calc(-1px * 7 - 5px); right: calc(-1px * 7 - 5px); overflow: visible; border-radius: 3px 0 0 3px;
     background: linear-gradient(180deg, #fbf6ea, #ebe2cf); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, .1), 0 0 0 1px rgba(0, 0, 0, .06); transform: rotateY(180deg) translateZ(-.5px); }
 .flipbook .leaf.r::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 12%; z-index: 2; pointer-events: none; background: linear-gradient(270deg, rgba(30, 24, 16, 0), rgba(30, 24, 16, .03) 55%, rgba(30, 24, 16, .09) 88%, rgba(30, 24, 16, .16)); box-shadow: inset 1px 0 0 rgba(255, 255, 255, .28); }
 .flipbook .cast { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; opacity: 0; pointer-events: none; }
@@ -637,7 +639,7 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
 .sh { position: absolute; top: 0; bottom: 0; left: 1px; right: 2px; z-index: 3; pointer-events: none; opacity: 0; background: rgba(20, 20, 20, .2); }
 .sb .sh { left: 2px; right: 1px; }
 /* closed, the front board is the cover: as big as the board under it, so nothing of the back board peeks out */
-.flipbook .turn .face.cover { top: -4px; bottom: calc(-1px * max(var(--nl), var(--nr)) - 5px); right: calc(-1px * var(--nr) - 5px); }
+.flipbook .turn .face.cover { top: -4px; bottom: calc(-1px * 7 - 5px); right: calc(-1px * 7 - 5px); }
 .odet { display: grid; gap: 16px; align-content: center; }
 .odet h3 { font: 700 40px/1.05 Outfit, sans-serif; letter-spacing: -.02em; color: #1d1d1f; }
 .odet .price { font: 700 56px/1 Outfit, sans-serif; letter-spacing: -.02em; color: #0e4420; }
@@ -1726,10 +1728,17 @@ readingBook(document.querySelector('.offer .vis'), false);
 (function () {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.documentElement.classList.add('rv-js');
+    /* a heading that writes itself in is fully clipped while it waits, and a clipped box never counts as on screen, so
+       its section is watched instead and passes the class on */
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
-        if (e.isIntersecting) e.target.classList.add('in'); else if (e.boundingClientRect.top > 0) e.target.classList.remove('in');
+        var t = e.target.rvFor || e.target;
+        if (e.isIntersecting) t.classList.add('in'); else if (e.boundingClientRect.top > 0) t.classList.remove('in');
     }); }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('[data-rv]').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('[data-rv]').forEach(function (el) {
+        if (el.matches('h2.hand')) { var w = document.createElement('i'); w.style.cssText = 'position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none';
+            el.parentNode.style.position = el.parentNode.style.position || 'relative'; el.parentNode.insertBefore(w, el); w.rvFor = el; io.observe(w); }
+        else io.observe(el);
+    });
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     document.querySelectorAll('.vgrid > *').forEach(function (el) {
         el.addEventListener('pointermove', function (e) {
