@@ -1839,8 +1839,9 @@ readingBook(document.querySelector('.offer .vis'), false);
             path.closePath();
             /* a gentle ease in and a long, soft glide out (Rahul 2 Dec: "nice easy ease ... later very smooth flow, less
                fade"): each ring keeps opening slowly while it dims, so it drifts away rather than blinking out */
-            items.push({ t: 120 + g * 110, d: 4200, e: rE, hi: true, f: function (q, e) {
-                var al = kf([[0, 0], [.18, .85], [.55, .7], [.8, .4], [1, 0]], e) * (1 - g * .05); if (al <= .002) return;
+            /* sooner, quicker and a shorter fade (Rahul 2 Dec: "happens bit too late ... increase the speed and fade it faster") */
+            items.push({ t: g * 55, d: 2100, e: rE, hi: true, f: function (q, e) {
+                var al = kf([[0, 0], [.12, .85], [.4, .6], [.72, .15], [1, 0]], e) * (1 - g * .05); if (al <= .002) return;
                 var sc = .82 + .22 * e; q.save(); q.globalAlpha = al; q.translate(c[0], c[1]); q.rotate(spin * e); q.scale(sc, sc);
                 q.lineWidth = sw / sc; q.lineJoin = 'round'; q.strokeStyle = '#fff'; q.stroke(path); q.restore(); } });
         })(g);
