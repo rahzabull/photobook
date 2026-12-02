@@ -765,7 +765,7 @@ nav .btn:hover, .closing .btn:hover, .faq-intro .btn:hover { background: #fff8e6
 /* the size line comes in once the book is complete (Rahul 2 Dec): a soft fade and rise after the last print's white edge
    has melted; it leaves at once if the prints lift off again */
 .anim .opener .colophon { opacity: 0; translate: 0 10px; transition: opacity .2s ease, translate .2s ease; }
-.anim .opener .bookstage.full ~ .colophon { opacity: 1; translate: 0 0; transition: opacity .8s var(--out) 1s, translate .8s var(--out) 1s; }
+.anim .opener .bookstage.full ~ .colophon { opacity: 1; translate: 0 0; transition: opacity .8s var(--out) 1.8s, translate .8s var(--out) 1.8s; } /* after the green is behind it */
 /* Off-white until the book is complete, then a green splash (Rahul 2 Dec: "when the last photo settles in, I want wow
    effect in bg ... energy splash of green colors, until then ... slightly off whitish"). Only with the scroll animation on;
    phones and reduced motion start on the green. The splash plays each time the book completes and draws back in when a print lifts off again. */
@@ -1513,61 +1513,65 @@ readingBook(document.querySelector('.offer .vis'), false);
 })();
 </script>
 <script>
-/* The green splash: when the last print settles, layered blobs of green burst out from the middle of the book and
-   flood the screen, with a spray of droplets thrown ahead of them. Every move is a plain ease-out, no bounce.
-   The last blob is the page green itself, so the background swaps to green underneath it without a seam. */
+/* The green splash (Rahul 2 Dec: "make it blury and no hard cuts, give random spread, also add multiple greens ...
+   later let it settle in very smoothly, it should feel surreal"): when the last print settles, soft clouds of many greens
+   bloom out of the book, each from a random spot, drifting off in a random direction at its own pace, with a mist of
+   small glowing specks thrown wide. Every shape is a radial fade, so nothing has an edge. Then the page green rises
+   through all of it like a slow tide and the colours melt into one green; the background swaps underneath it unseen. */
 (function () {
     var stage = document.querySelector('.opener .bookstage'), html = document.documentElement;
     if (!stage || !html.classList.contains('anim') || !document.body.animate) { document.body.classList.add('splashed', 'greened'); return; }
-    var green = false, box = null, timer = 0, B = document.body;
+    var green = false, box = null, timer = 0, B = document.body, PAGE = '#17b02f';
     function clear() { clearTimeout(timer); if (box) { box.getAnimations({ subtree: true }).forEach(function (a) { a.onfinish = null; a.cancel(); }); box.remove(); box = null; } }
     function centre() { var r = stage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .45]; }
+    function layer() { var bx = document.createElement('div'); bx.className = 'splash'; bx.setAttribute('aria-hidden', 'true'); B.prepend(bx); box = bx; return bx; }
+    /* a soft cloud: solid in the middle (core, 0..1 of its radius), fading to nothing at its rim */
+    function cloud(bx, w, h, color, x, y, core) {
+        var e = document.createElement('i'); e.style.width = w + 'px'; e.style.height = h + 'px'; e.style.borderRadius = '0';
+        e.style.background = 'radial-gradient(closest-side, ' + color + ' 0%, ' + color + ' ' + Math.round(core * 100) + '%, ' + color + '00 100%)';
+        e.style.marginLeft = (x - w / 2) + 'px'; e.style.marginTop = (y - h / 2) + 'px'; bx.appendChild(e); return e;
+    }
+    function rnd(a, b) { return a + Math.random() * (b - a); }
     function splash() {
         if (green) return; green = true; clear();
-        var r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .45,
-            W = innerWidth, H = innerHeight,
-            R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.15,
-            bx = document.createElement('div'); bx.className = 'splash'; bx.setAttribute('aria-hidden', 'true');
-        B.prepend(bx); box = bx;
-        var out = 'cubic-bezier(.3, .75, .25, 1)', last;
-        function dot(size, color, x, y, extra) {
-            var e = document.createElement('i'); e.style.width = e.style.height = size + 'px'; e.style.background = color;
-            e.style.marginLeft = (x - size / 2) + 'px'; e.style.marginTop = (y - size / 2) + 'px';
-            if (extra) e.style.borderRadius = extra; bx.appendChild(e); return e;
+        var r = stage.getBoundingClientRect(), c = centre(), W = innerWidth, H = innerHeight,
+            R = Math.hypot(Math.max(c[0], W - c[0]), Math.max(c[1], H - c[1])), bx = layer();
+        /* the clouds: many greens, from pale lime to deep forest, a touch of yellow-green and of mint */
+        var greens = ['#c9f7b0', '#8eea6f', '#4fd16a', '#1fbf5a', '#0e9f3a', '#5ee0a0', '#a8e63d', '#2fc244', '#b4f08c', '#0b8a33'];
+        for (var i = 0; i < 16; i++) {
+            var x = c[0] + rnd(-.5, .5) * r.width, y = c[1] + rnd(-.4, .4) * r.height, s = R * rnd(.7, 1.5), k = rnd(.7, 1.3),
+                a = rnd(0, Math.PI * 2), d = R * rnd(.25, .7), rot = rnd(-40, 40),
+                e = cloud(bx, s * k, s / k, greens[i % greens.length], x, y, rnd(.2, .45));
+            e.animate([
+                { transform: 'translate(0,0) rotate(' + rot + 'deg) scale(.08)', opacity: 0 },
+                { opacity: rnd(.85, 1), offset: .3 },
+                { transform: 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d + 'px) rotate(' + (rot + rnd(-25, 25)) + 'deg) scale(1)', opacity: rnd(.7, .95) }
+            ], { duration: rnd(1800, 3000), delay: rnd(0, 700), easing: 'cubic-bezier(.22, .9, .3, 1)', fill: 'both' });
         }
-        /* the waves: bright lime first, then mid, then the page green; slightly lumpy edges so it reads as liquid */
-        [['#b8f5a8', 0, 1500, '47% 53% 51% 49% / 52% 46% 54% 48%'], ['#5fd96c', 200, 1600, '52% 48% 46% 54% / 47% 55% 45% 53%'],
-         ['#2fc244', 400, 1650, '49% 51% 53% 47% / 54% 48% 52% 46%'], ['#17b02f', 620, 1700, '50%']].forEach(function (w) {
-            var e = dot(R * 2, w[0], cx, cy, w[3]);
-            last = e.animate([{ transform: 'scale(0) rotate(0deg)' }, { transform: 'scale(1) rotate(' + (40 + Math.random() * 40) + 'deg)' }],
-                { duration: w[2], delay: w[1], easing: out, fill: 'both' });
-        });
-        /* the spray: droplets of all the greens flung outwards, ahead of the waves, fading as they fly */
-        var greens = ['#b8f5a8', '#7be37f', '#3fcc52', '#17b02f', '#0f8f27', '#d6fbc9'];
-        for (var i = 0; i < 26; i++) {
-            var a = (i / 26) * Math.PI * 2 + Math.random() * .4, d = R * (.35 + Math.random() * .55), s = 10 + Math.random() * 34,
-                e = dot(s, greens[i % greens.length], cx, cy);
-            e.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: 1, offset: .12 },
-                { transform: 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d + 'px) scale(1)', opacity: 0 }],
-                { duration: 900 + Math.random() * 500, delay: Math.random() * 160, easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
+        /* the mist: small glowing specks flung far, in all the greens and a little white light, fading as they go */
+        for (var j = 0; j < 22; j++) {
+            var sz = rnd(24, 90), aa = rnd(0, Math.PI * 2), dd = R * rnd(.3, .95),
+                f = cloud(bx, sz, sz, j % 5 ? greens[j % greens.length] : '#f4ffe9', c[0] + rnd(-.3, .3) * r.width, c[1] + rnd(-.25, .25) * r.height, .1);
+            f.animate([{ transform: 'translate(0,0) scale(.3)', opacity: 0 }, { opacity: .9, offset: .15 },
+                { transform: 'translate(' + Math.cos(aa) * dd + 'px,' + Math.sin(aa) * dd + 'px) scale(1.4)', opacity: 0 }],
+                { duration: rnd(1600, 2800), delay: rnd(0, 500), easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
         }
-        /* a soft light ring that runs out just ahead of the first wave */
-        var ring = dot(R * 2, 'transparent', cx, cy); ring.style.boxShadow = 'inset 0 0 0 ' + Math.max(6, R * .02) + 'px rgba(255, 255, 255, .55)';
-        ring.animate([{ transform: 'scale(0)', opacity: 1 }, { transform: 'scale(1)', opacity: 0 }], { duration: 1400, easing: out, fill: 'both' });
-        /* the words and the nav turn white as the green reaches them */
-        timer = setTimeout(function () { B.classList.add('splashed'); }, 650);
-        last.onfinish = function () { B.classList.add('greened'); bx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = function () { if (box === bx) box = null; bx.remove(); }; };
+        /* the tide: the page green rises softly through everything and settles; its solid core reaches every corner */
+        var t = cloud(bx, R * 3.4, R * 3.4, PAGE, c[0], c[1], .62);
+        var settle = t.animate([{ transform: 'scale(.15)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
+            { duration: 2600, delay: 600, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'both' });
+        /* the words and the nav turn white once the colour is behind them */
+        timer = setTimeout(function () { B.classList.add('splashed'); }, 1200);
+        settle.onfinish = function () { B.classList.add('greened'); bx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = function () { if (box === bx) box = null; bx.remove(); }; };
     }
     /* scrolling back up (Rahul 2 Dec: "on scroll back make it white again"): the green draws back into the book the
        moment a print lifts off, the page underneath is off-white again, and the words turn dark as it goes */
     function unsplash() {
         if (!green) return; green = false; clear();
-        var c = centre(), W = innerWidth, H = innerHeight, R = Math.hypot(Math.max(c[0], W - c[0]), Math.max(c[1], H - c[1])) * 1.15,
-            bx = document.createElement('div'); bx.className = 'splash'; bx.setAttribute('aria-hidden', 'true'); B.prepend(bx); box = bx;
-        var e = document.createElement('i'); e.style.width = e.style.height = R * 2 + 'px'; e.style.background = '#17b02f';
-        e.style.marginLeft = (c[0] - R) + 'px'; e.style.marginTop = (c[1] - R) + 'px'; bx.appendChild(e);
+        var c = centre(), W = innerWidth, H = innerHeight, R = Math.hypot(Math.max(c[0], W - c[0]), Math.max(c[1], H - c[1])),
+            bx = layer(), e = cloud(bx, R * 3.4, R * 3.4, PAGE, c[0], c[1], .62);
         B.classList.remove('greened'); timer = setTimeout(function () { B.classList.remove('splashed'); }, 300);
-        e.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'both' })
+        e.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.1)', opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'both' })
             .onfinish = function () { if (box === bx) box = null; bx.remove(); };
     }
     function check() { if (stage.classList.contains('full')) splash(); else unsplash(); }
