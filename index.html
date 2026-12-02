@@ -249,6 +249,19 @@ html:not(.anim) .bookpin { position: relative; top: 0; height: auto; }
 /* at the foot of the gutter the leaves dip into the binding: a soft shade where the two page blocks meet */
 .opener .book::after { content: ""; position: absolute; left: calc(50% - var(--pg) * .04); width: calc(var(--pg) * .08); bottom: calc(-1 * var(--lt)); height: var(--lt);
     pointer-events: none; background: radial-gradient(50% 100% at 50% 0, rgba(50, 40, 28, .16), rgba(50, 40, 28, 0)); }
+/* Green hardcover (Rahul 2 Dec): the drawn ivory book is replaced by a photo of an open green book. The photo is
+   placed so its top sheets line up with the two page squares, so the prints still land in the same frames; its pages
+   are a little taller than square, so the extra paper shows above and below the frames. The drawn board, page block,
+   gutter and paper are switched off. */
+.opener .bk-img { position: absolute; z-index: 0; left: calc(var(--pg) * -.15228); top: calc(var(--pg) * -.1379); width: calc(var(--pg) * 2.3181); height: auto; max-width: none;
+    pointer-events: none; filter: drop-shadow(0 calc(var(--pg) * .02) calc(var(--pg) * .04) rgba(0, 30, 8, .35)); }
+.opener .book::before, .opener .book::after, .opener .pg::after { display: none; }
+/* the photo is taller than the drawn book (about 1.37 pages, 0.14 above the frames and 0.23 below), so make room for it */
+.opener { --pinh: calc(var(--pg) * 1.37 + 96px); }
+.opener .bookstage { margin-top: calc(var(--pg) * .14); }
+.opener .colophon { margin-top: calc(48px + var(--pg) * .23); }
+.opener .pg, .opener .pg.r { background: none; }
+.opener .slot { background: rgba(120, 100, 70, .06); }
 .slot.pre { overflow: hidden; }
 .slot.pre img { width: 100%; height: 100%; object-fit: cover; }
 /* nav over the green: clear, white logo, a plain white pill */
@@ -720,6 +733,13 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
    at the same strength as the drawing paper before it, multiplied onto each background's own colour. Every background except the hero green and the
    footer; cards and photos stay clean (the shelf picture is multiplied onto the page on purpose, so it takes the paper too). */
 body, nav:not(.on-green), .steps, .pricing { background-image: url(img/paper-linen.jpg); background-size: 512px; background-blend-mode: multiply; }
+/* phones: the green book too, whole and still with the photos in place, instead of the opening flipbook */
+@media (max-width: 900px) {
+    html:not(.anim) .opener .hflip { display: none; }
+    html:not(.anim) .opener .bookstage { display: block; }
+    html:not(.anim) .opener { --pg: min(calc((100vw - 32px) / 2.32), 300px); --tilt: 0; }
+    html:not(.anim) .opener .hflip ~ .colophon, html:not(.anim) .opener .colophon { margin-top: calc(24px + var(--pg) * .23); }
+}
 </style>
 </head>
 <body>
@@ -749,7 +769,7 @@ body, nav:not(.on-green), .steps, .pricing { background-image: url(img/paper-lin
     <div class="bookpin">
         <div class="bookstage">
             <div class="book">
-                <i class="bk-ao" aria-hidden="true"></i><i class="bk-edge l" aria-hidden="true"></i><i class="bk-edge r" aria-hidden="true"></i><i class="bk-foot" aria-hidden="true"></i>
+                <img class="bk-img" src="img/book/green-open.webp" width="1370" height="810" alt="" aria-hidden="true">
                 <!-- Left page: the app's "2-side" layout. Right page: "1-moderate" with a bottom caption. -->
                 <div class="pg l">
                     <div class="slot" style="--sx:.11905;--sy:.11905;--sw:.3787;--sh:.7619"></div>
