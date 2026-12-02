@@ -1210,21 +1210,6 @@ html:not(.anim) .opener .colophon.hcta { display: none; }
 </div>
 </div>
 
-<!-- Pricing -->
-<section class="pricing" id="pricing">
-    <div class="wrap">
-        <h2><span class="youw">Pricing<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span></h2>
-        <div class="offer">
-            <div class="vis flipbook"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt="" loading="lazy"></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-selfie.jpg" alt="" loading="lazy"></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt="" loading="lazy"></div><div class="lcap">Paris, day three</div></div></div></div>
-            <div class="odet">
-                <h3>Layflat photobook</h3>
-                <p class="price">$99<small>free shipping!</small></p>
-                <ul><li>8.3 × 8.3” (210 × 210 mm)</li><li>Up to 100 pages</li><li>Matte-laminate hardcover</li><li>Gloss-coated E-Photo Lustre paper (190 gsm)</li></ul>
-                <a class="btn" href="#start">Make your book<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
-            </div>
-        </div>
-    </div>
-</section>
 
 <section class="steps" id="how">
     <div class="wrap">
@@ -1302,6 +1287,22 @@ html:not(.anim) .opener .colophon.hcta { display: none; }
 
 <!-- the FAQ and the footer share a box so the footer can stick under the FAQ and be uncovered as it slides up
      (the shelf section that sat between them is gone, Rahul 2 Dec: "lets remove this section") -->
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+    <div class="wrap">
+        <h2><span class="youw">Pricing<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span></h2>
+        <div class="offer">
+            <div class="vis flipbook"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt="" loading="lazy"></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-selfie.jpg" alt="" loading="lazy"></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt="" loading="lazy"></div><div class="lcap">Paris, day three</div></div></div></div>
+            <div class="odet">
+                <h3>Layflat photobook</h3>
+                <p class="price">$99<small>free shipping!</small></p>
+                <ul><li>8.3 × 8.3” (210 × 210 mm)</li><li>Up to 100 pages</li><li>Matte-laminate hardcover</li><li>Gloss-coated E-Photo Lustre paper (190 gsm)</li></ul>
+                <a class="btn" href="#start">Make your book<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+            </div>
+        </div>
+    </div>
+</section>
+
 <div class="curtain">
 <section class="faq" id="faq">
     <div class="wrap">
@@ -1769,7 +1770,7 @@ readingBook(document.querySelector('.offer .vis'), false);
         /* Then the first scroll down glides on by itself (Rahul 2 Dec: "sliding up leaving then show the 2nd fold sliding
            up, smooth"): the finished book slides up and away and What you get rises into the middle of the screen in one
            calm move, instead of a long empty stretch of green to scroll through. Scrolling up stays the reader's own. */
-        var next = document.getElementById('pricing'), gliding = false;
+        var next = document.getElementById('how'), gliding = false; /* the section after the hero (Pricing now sits before the FAQ, Rahul 2 Dec) */
         var glideTo = function () {
             return Math.max(0, scrollY + next.getBoundingClientRect().top); /* What you get is one screen tall and centres itself, so its top is the stop */
         };
@@ -2432,7 +2433,7 @@ readingBook(document.querySelector('.offer .vis'), false);
         /* (Rahul 2 Dec: "the scroll is not working at times"): a tail is only swallowed while it is still a tail, events
            close together and not growing, and after 1.4 s only its last tiny deltas; a mouse wheel's notches, a pause, or a
            growing delta are each a new flick */
-        var since = now - endedAt, tail = since < 250 || (abs <= lastAbsPrev + 4 && (abs < 10 || (gap < 300 && since < 1400)));
+        var since = now - endedAt, tail = since < 250 || (abs < lastAbsPrev && gap < 500) || (abs <= lastAbsPrev + 4 && abs < 40 && gap < 300) || (abs < 10 && abs <= lastAbsPrev + 4);
         if (draining && tail) { /* a tail only ever gets smaller; a new flick or wheel notch is as big or bigger */ /* and always for half a second after a glide, in case a busy frame spaced the tail out */ e.preventDefault(); window.foldQuiet = now + 300; return; }
         draining = false;
         move(e.deltaY > 0 ? 1 : -1, e);
