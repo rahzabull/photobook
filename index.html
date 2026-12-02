@@ -1825,7 +1825,7 @@ readingBook(document.querySelector('.offer .vis'), false);
         items.push({ t: 400, d: 1800, e: tE, f: function (q, e) { var sc = R * 1.7 * (.15 + .85 * e); disc(q, tg, c[0], c[1], 0, sc, sc, e); } });
         /* the ripples (Rahul 2 Dec: the wavy white lines from his reference): hand-drawn-looking rings round the book,
            each a little lumpy in its own way, that open outwards one after another with the glow and fade as it settles */
-        var base = Math.max(r.width, r.height) * .42, sw = Math.max(6, Math.min(W, H) * .012), rE = bez(.37, 0, .2, 1);
+        var base = Math.max(r.width, r.height) * .42, sw = Math.max(3, Math.min(W, H) * .006), rE = bez(.37, 0, .2, 1);
         /* fainter toward the corners (Rahul 2 Dec: "reduce the opacity of the stripes more on corners"): a soft round
            fade over the ring canvas, strong round the book and gone by the corners */
         hi.style.webkitMaskImage = hi.style.maskImage = 'radial-gradient(' + (R * 1.05).toFixed(0) + 'px ' + (R * .82).toFixed(0) + 'px at ' + c[0].toFixed(0) + 'px ' + c[1].toFixed(0) + 'px, #000 28%, rgba(0,0,0,.45) 62%, transparent 100%)';
