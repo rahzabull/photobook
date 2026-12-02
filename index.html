@@ -766,6 +766,20 @@ nav .btn:hover, .closing .btn:hover, .faq-intro .btn:hover { background: #fff8e6
    has melted; it leaves at once if the prints lift off again */
 .anim .opener .colophon { opacity: 0; translate: 0 10px; transition: opacity .2s ease, translate .2s ease; }
 .anim .opener .bookstage.full ~ .colophon { opacity: 1; translate: 0 0; transition: opacity .8s var(--out) 1s, translate .8s var(--out) 1s; }
+/* Off-white until the book is complete, then a green splash (Rahul 2 Dec: "when the last photo settles in, I want wow
+   effect in bg ... energy splash of green colors, until then ... slightly off whitish"). Only with the scroll animation on;
+   phones and reduced motion start on the green. The splash runs once; the page stays green after it. */
+.anim body:not(.greened) { background: radial-gradient(circle, rgba(19, 34, 26, .06) 1px, transparent 1.6px) 50% 50% / 24px 24px fixed, #f6f4ee; }
+.opener .hero h1, .bookw, .linkbtn, nav .brand img, nav .brand span, nav .btn, .album { transition: color .9s var(--out), filter .9s var(--out), background-color .9s var(--out), box-shadow .9s var(--out), text-decoration-color .9s var(--out); }
+.anim body:not(.splashed) .opener .hero h1, .anim body:not(.splashed) .bookw { color: #17130F; }
+.anim body:not(.splashed) .linkbtn { color: #17130F; text-decoration-color: rgba(23, 19, 15, .35); }
+.anim body:not(.splashed) .album { box-shadow: 0 0 0 1px rgba(19, 34, 26, .1), 0 6px 20px rgba(19, 34, 26, .06); }
+.anim body:not(.splashed) nav, .anim body:not(.splashed) nav.on-white { background: transparent; }
+.anim body:not(.splashed) nav .brand img { filter: none; }
+.anim body:not(.splashed) nav .brand span { color: #17b02f; }
+.anim body:not(.splashed) nav .btn { background: #17b02f; color: #fff; }
+.splash { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.splash i { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform, opacity; }
 </style>
 </head>
 <body>
@@ -1496,6 +1510,54 @@ readingBook(document.querySelector('.offer .vis'), false);
 (function () {
     var all = [].slice.call(document.querySelectorAll('.faq details'));
     all.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) all.forEach(function (o) { if (o !== d && o.open) o.open = false; }); }); });
+})();
+</script>
+<script>
+/* The green splash: when the last print settles, layered blobs of green burst out from the middle of the book and
+   flood the screen, with a spray of droplets thrown ahead of them. Every move is a plain ease-out, no bounce.
+   The last blob is the page green itself, so the background swaps to green underneath it without a seam. */
+(function () {
+    var stage = document.querySelector('.opener .bookstage'), html = document.documentElement;
+    if (!stage || !html.classList.contains('anim') || !document.body.animate) { document.body.classList.add('splashed', 'greened'); return; }
+    var done = false;
+    function splash() {
+        if (done) return; done = true;
+        var r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .45,
+            W = innerWidth, H = innerHeight,
+            R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.15,
+            box = document.createElement('div'); box.className = 'splash'; box.setAttribute('aria-hidden', 'true');
+        document.body.prepend(box);
+        var out = 'cubic-bezier(.3, .75, .25, 1)', last;
+        function dot(size, color, x, y, extra) {
+            var e = document.createElement('i'); e.style.width = e.style.height = size + 'px'; e.style.background = color;
+            e.style.marginLeft = (x - size / 2) + 'px'; e.style.marginTop = (y - size / 2) + 'px';
+            if (extra) e.style.borderRadius = extra; box.appendChild(e); return e;
+        }
+        /* the waves: bright lime first, then mid, then the page green; slightly lumpy edges so it reads as liquid */
+        [['#b8f5a8', 0, 1500, '47% 53% 51% 49% / 52% 46% 54% 48%'], ['#5fd96c', 200, 1600, '52% 48% 46% 54% / 47% 55% 45% 53%'],
+         ['#2fc244', 400, 1650, '49% 51% 53% 47% / 54% 48% 52% 46%'], ['#17b02f', 620, 1700, '50%']].forEach(function (w) {
+            var e = dot(R * 2, w[0], cx, cy, w[3]);
+            last = e.animate([{ transform: 'scale(0) rotate(0deg)' }, { transform: 'scale(1) rotate(' + (40 + Math.random() * 40) + 'deg)' }],
+                { duration: w[2], delay: w[1], easing: out, fill: 'both' });
+        });
+        /* the spray: droplets of all the greens flung outwards, ahead of the waves, fading as they fly */
+        var greens = ['#b8f5a8', '#7be37f', '#3fcc52', '#17b02f', '#0f8f27', '#d6fbc9'];
+        for (var i = 0; i < 26; i++) {
+            var a = (i / 26) * Math.PI * 2 + Math.random() * .4, d = R * (.35 + Math.random() * .55), s = 10 + Math.random() * 34,
+                e = dot(s, greens[i % greens.length], cx, cy);
+            e.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: 1, offset: .12 },
+                { transform: 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d + 'px) scale(1)', opacity: 0 }],
+                { duration: 900 + Math.random() * 500, delay: Math.random() * 160, easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
+        }
+        /* a soft light ring that runs out just ahead of the first wave */
+        var ring = dot(R * 2, 'transparent', cx, cy); ring.style.boxShadow = 'inset 0 0 0 ' + Math.max(6, R * .02) + 'px rgba(255, 255, 255, .55)';
+        ring.animate([{ transform: 'scale(0)', opacity: 1 }, { transform: 'scale(1)', opacity: 0 }], { duration: 1400, easing: out, fill: 'both' });
+        /* the words and the nav turn white as the green reaches them */
+        setTimeout(function () { document.body.classList.add('splashed'); }, 650);
+        last.onfinish = function () { document.body.classList.add('greened'); box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = function () { box.remove(); }; };
+    }
+    function check() { if (stage.classList.contains('full')) splash(); }
+    new MutationObserver(check).observe(stage, { attributes: true, attributeFilter: ['class'] }); check();
 })();
 </script>
 </body>
