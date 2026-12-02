@@ -997,6 +997,36 @@ nav .wrap > .btn { margin-top: -9px; }
     mask-image: radial-gradient(var(--lr, 170px) circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0, 0, 0, .35) 45%, transparent 100%); }
 .dotlamp.on { opacity: .5; } /* half as strong (Rahul 2 Dec) */
 body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23, 176, 47, .55) 1.5px, transparent 2.3px); }
+
+/* Footer, as on the new Ente landing (Rahul 2 Dec): dark, the headline and the link grid on top, the community call
+   on the left and the crowd of ducks rising from the foot on the right. */
+.efoot { position: relative; margin-top: 96px; overflow: hidden; color: #fff; background: #2c2c2c; border-radius: min(54px, 3.73vw) min(54px, 3.73vw) 0 0; }
+.efoot::before { content: ""; position: absolute; inset: 0; background: url(img/footer/footer-bg.webp) 50% / cover no-repeat; opacity: .5; pointer-events: none; }
+.efoot-in { position: relative; width: min(1200px, calc(100% - 48px)); margin: 0 auto; min-height: min(100vh, 900px); box-sizing: border-box; padding: clamp(96px, 14vh, 160px) 0 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); gap: clamp(72px, 10vh, 120px) clamp(32px, 4vw, 72px); font-family: Outfit, sans-serif; }
+.efoot-head { grid-area: 1 / 1; margin: 0; max-width: 14ch; font-size: clamp(32px, 3.2vw, 46px); font-weight: 700; line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
+.emoji-pop { display: inline-block; font-size: 1.15em; line-height: 1; vertical-align: -.08em; transition: rotate .4s var(--out), scale .4s var(--out); }
+.efoot-head:hover .emoji-pop { rotate: -12deg; scale: 1.15; }
+.efoot-nav { grid-area: 1 / 2 / 3 / 3; display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column; align-content: start; gap: 14px 44px; font-size: clamp(18px, 1.4vw, 21px); font-weight: 500; line-height: 1.05; }
+.efoot-nav a { color: rgba(255, 255, 255, .72); transition: color .3s; }
+.efoot-nav a:hover { color: #fff; }
+.efoot-comm { grid-area: 2 / 1; align-self: start; position: relative; z-index: 2; }
+.efoot-comm h2 { margin: 0; font-size: clamp(48px, 5vw, 74px); font-weight: 700; line-height: .9; letter-spacing: -.06em; color: #fff; }
+.efoot-comm p { margin: 16px 0 0; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.2; letter-spacing: -.04em; color: #fff; }
+.efoot-comm strong { display: block; margin-top: 8px; font-size: clamp(18px, 1.4vw, 22px); font-weight: 600; color: rgba(255, 255, 255, .6); }
+.efoot-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 205px; min-height: 54px; margin-top: 24px; padding: 0 24px; border-radius: 999px; background: #5865f2; color: #fff; font-size: 18px; font-weight: 500; transition: background-color .3s, translate .18s; }
+.efoot-btn:hover { background: #4a56e0; translate: 0 -2px; }
+.efoot-art { grid-area: 2 / 1 / 4 / 3; place-self: end; position: relative; z-index: 1; width: auto; max-width: 78%; height: min(52vh, 560px); margin: 0 2% -1px 0; object-fit: contain; transform-origin: 50% 100%; transition: transform .5s var(--out); }
+@media (hover: hover) and (pointer: fine) { .efoot-art:hover { transform: scale(1.02, .985); } }
+@media (max-width: 900px) {
+    .efoot { margin-top: 64px; }
+    .efoot-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; padding-top: 72px; gap: 40px; }
+    .efoot-head { grid-area: auto; max-width: 18ch; font-size: 30px; line-height: 1.1; }
+    .efoot-nav { grid-area: auto; grid-template-columns: 133px auto; grid-template-rows: repeat(5, auto); gap: 15px 0; font-size: 20px; }
+    .efoot-nav a { color: #fff; }
+    .efoot-comm { grid-area: auto; }
+    .efoot-art { grid-area: auto; width: calc(100% + 24px); max-width: none; height: auto; margin: 24px -12px 0; justify-self: center; }
+}
 </style>
 </head>
 <body>
@@ -1172,15 +1202,13 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
             </div>
         </div>
     </div>
-    <div class="foot">
-        <div class="foot-in">
-            <img class="f-blobs" src="img/footer/blobs.svg" width="1666" height="1070" alt="">
-            <a class="f-logo" href="https://ente.com/"><img src="img/footer/ente.svg" width="151" height="47" alt="ente"></a>
-            <p class="f-line">Build with love,<br>so much love.</p>
-            <p class="f-us">with 20 of us.</p>
-            <div class="f-links" role="navigation" aria-label="Footer"><ul><li><a href="https://ente.com/">Products</a></li><li><a href="https://ente.com/features/">Features</a></li><li><a href="https://ente.com/architecture/">Technology</a></li><li><a href="https://ente.com/compare/">Compare</a></li><li><a href="https://ente.com/articles/">Articles</a></li><li><a href="https://shop.ente.com/">Shops</a></li></ul><ul><li><a href="https://ente.com/help">FAQ</a></li><li><a href="https://ente.com/contact/">Contact</a></li><li><a href="https://ente.com/#pricing">Pricing</a></li><li><a href="https://ente.com/blog/">Blog</a></li></ul></div>
-            <div class="f-social"><a href="https://twitter.com/enteio" aria-label="Ente on X"><img src="img/footer/x.svg" width="29" height="29" alt=""></a><a href="https://github.com/ente" aria-label="Ente on GitHub"><img src="img/footer/github.svg" width="39" height="39" alt=""></a><a href="https://reddit.com/r/enteio" aria-label="Ente on Reddit"><img src="img/footer/reddit.svg" width="39" height="39" alt=""></a><a href="https://discord.gg/z2YVKkycX3" aria-label="Ente on Discord"><img src="img/footer/discord.svg" width="39" height="39" alt=""></a></div>
-            <img class="f-ducks" src="img/footer/ducks.svg" width="1026" height="461" loading="lazy" alt="">
+    <!-- the footer from the new Ente landing (Rahul 2 Dec: "pull ente-new-landing and only get the footer, replace with ours") -->
+    <div class="efoot" id="footer">
+        <div class="efoot-in">
+            <p class="efoot-head">Privacy looks good on you. <span class="emoji-pop" aria-hidden="true">😉</span></p>
+            <div class="efoot-nav" role="navigation" aria-label="Footer"><a href="https://ente.com/">Products</a><a href="https://ente.com/features/">Features</a><a href="https://ente.com/architecture/">Technology</a><a href="https://ente.com/compare/">Compare</a><a href="https://ente.com/articles/">Articles</a><a href="https://shop.ente.com/">Shops</a><a href="https://ente.com/help">FAQ</a><a href="https://ente.com/contact/">Contact</a><a href="https://ente.com/#pricing">Pricing</a><a href="https://ente.com/blog/">Blog</a></div>
+            <div class="efoot-comm"><h2>community.</h2><p>Turns out privacy people<br>are pretty social.</p><strong>6k members</strong><a class="efoot-btn" href="https://discord.gg/z2YVKkycX3">Join Discord</a></div>
+            <img class="efoot-art" src="img/footer/ducky-and-team.svg" alt="Ente community ducks" width="1026" height="628" loading="lazy" decoding="async">
         </div>
     </div>
 </footer>
@@ -2047,15 +2075,18 @@ readingBook(document.querySelector('.offer .vis'), false);
     function tick() { if (!raf) raf = requestAnimationFrame(draw); }
     addEventListener('scroll', tick, { passive: true }); addEventListener('resize', size); size();
     /* it plays on by itself (Rahul 2 Dec: "let this animate automatically after 3sec"): once the story is on screen
-       and the reader has not scrolled for 3 s, the page glides on through the rest of it at an easy pace (about 12 s
+       and the reader is not scrolling, the page glides on through the rest of it at an easy pace (about 12 s
        for the whole story). Any wheel, touch, key or drag hands control straight back, and the wait starts again. */
     var idle = 0, auto = 0, autoT = 0;
     function span() { var r = J.getBoundingClientRect(); return { top: r.top + scrollY, len: r.height - innerHeight }; }
     function inStory() { var r = J.getBoundingClientRect(); return r.top <= 2 && r.bottom > innerHeight + 4; }
     function stopAuto() { if (auto) { cancelAnimationFrame(auto); auto = 0; } }
-    function arm() { clearTimeout(idle); idle = setTimeout(go, 3000); }
+    /* now it starts the moment the story is on screen (Rahul 2 Dec: "animate immediately automatic, but user can
+       control in scroll also"); a reader's own scroll pauses it, and it carries on 1.5 s after they let go */
+    var lastUser = 0;
+    function arm() { clearTimeout(idle); idle = setTimeout(go, Math.max(0, 1500 - (performance.now() - lastUser))); }
     function go() {
-        if (!inStory() || document.hidden) return arm();
+        if (!inStory() || document.hidden) return;
         var sp = span(), last = performance.now(), pos = scrollY;
         (function glide(now) {
             var dt = Math.min(50, now - last); last = now;
@@ -2064,9 +2095,9 @@ readingBook(document.querySelector('.offer .vis'), false);
             scrollTo({ top: pos, behavior: 'instant' }); auto = requestAnimationFrame(glide);
         })(last);
     }
-    function user() { stopAuto(); arm(); }
+    function user() { lastUser = performance.now(); stopAuto(); arm(); }
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { addEventListener(t, user, { passive: true }); });
-    addEventListener('scroll', function () { if (!auto) arm(); }, { passive: true });
+    addEventListener('scroll', function () { if (!auto && inStory()) arm(); }, { passive: true });
     arm();
 })();
 </script>
