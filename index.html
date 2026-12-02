@@ -713,8 +713,6 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
     html:not(.anim) .opener { --pg: calc((100vw - 64px) * 1.17); --tilt: 0; }
     html:not(.anim) .opener .hero { padding: 40px 0 0; }
     html:not(.anim) .opener .hero h1 { font-size: 15vw; line-height: .9; letter-spacing: -.03em; }
-    html:not(.anim) .opener .hero h1 .ln:first-child > .w:last-child,
-    html:not(.anim) .opener .hero h1 .ln:last-child > .w:first-child { display: block; } /* "memories" and "deserve" each on their own line */
     html:not(.anim) .opener .chip { width: 1.36em; height: .96em; border-radius: 10px; rotate: 3deg; vertical-align: -.12em; margin-left: .06em; }
     html:not(.anim) .opener .hero .start { width: calc(100% - 24px); margin: 44px auto 0; gap: 0; }
     html:not(.anim) .opener .hero .album .btn { height: 40px; } /* the input text stays 16 px so iPhones don't zoom in on it */
@@ -765,7 +763,7 @@ nav .btn:hover, .closing .btn:hover, .faq-intro .btn:hover { background: #fff8e6
 /* the size line comes in once the book is complete (Rahul 2 Dec): a soft fade and rise after the last print's white edge
    has melted; it leaves at once if the prints lift off again */
 .anim .opener .colophon { opacity: 0; translate: 0 10px; transition: opacity .2s ease, translate .2s ease; }
-.anim .opener .bookstage.full ~ .colophon { opacity: 1; translate: 0 0; transition: opacity .8s var(--out) 1.8s, translate .8s var(--out) 1.8s; } /* after the green is behind it */
+.anim .opener .bookstage.full ~ .colophon { opacity: 1; translate: 0 0; transition: opacity .8s var(--out) 1.3s, translate .8s var(--out) 1.3s; } /* after the green is behind it */
 /* Off-white until the book is complete, then a green splash (Rahul 2 Dec: "when the last photo settles in, I want wow
    effect in bg ... energy splash of green colors, until then ... slightly off whitish"). Only with the scroll animation on;
    phones and reduced motion start on the green. The splash plays each time the book completes and draws back in when a print lifts off again. */
@@ -781,6 +779,47 @@ nav .btn:hover, .closing .btn:hover, .faq-intro .btn:hover { background: #fff8e6
 .anim body:not(.splashed) nav .btn { background: #17b02f; color: #fff; }
 .splash { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .splash i { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform, opacity; }
+/* ── Figma pass (Rahul 2 Dec, "implement the design from figma", the For My Ai buddy frame) ──────────────────
+   Nav: "photobook" sits under the ente logo, in lime. Hero: four lines, "Your" and "book" hand-lettered, "book" big.
+   What you get: no card; a hand-lettered heading with "you" underlined, the open book tipped and bleeding off the left
+   edge, the facts on the right (dark green title, a big white price). How it works: one light panel, three centred columns. */
+.brand { flex-direction: column; align-items: flex-start; gap: 0; }
+.brand span { transform: none; margin: -1px 0 0 3px; }
+nav .brand span, nav.on-green .brand span { color: #e6ff79; }
+.anim body:not(.splashed) nav .brand span { color: #17b02f; } /* lime is unreadable on the off-white */
+nav .wrap { align-items: flex-start; padding-top: 25px; }
+nav .wrap > .btn { margin-top: -9px; }
+.opener .hero h1 { line-height: .89; }
+.opener .hero h1 .yourw { font: 400 1.162em/1 "Gochi Hand", cursive; letter-spacing: 0; margin-bottom: -.15em; }
+.opener .hero h1 .bookw { font-size: 1.9em; line-height: 1; rotate: -4.6deg; margin: -.08em 0 0; }
+.opener .hero h1 .bookw svg { left: 22%; width: 62%; bottom: -.05em; height: .2em; }
+.youw { position: relative; display: inline-block; }
+.youw svg { position: absolute; left: 2%; width: 96%; bottom: -.04em; height: .16em; overflow: visible; }
+.youw path { fill: none; stroke: var(--yellow); stroke-width: 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+@media (min-width: 901px) {
+    .pricing { overflow: visible; }
+    .pricing > .wrap { position: relative; container-type: inline-size; height: 61.75cqw; }
+    .pricing > .wrap > h2 { position: absolute; left: 19.5cqw; top: 18.5cqw; margin: 0; white-space: nowrap; rotate: -5.7deg;
+        font: 400 5.95cqw/1 "Gochi Hand", cursive; letter-spacing: 0; z-index: 2; }
+    .pricing .offer { position: static; display: block; margin: 0; padding: 0; background: none; border-radius: 0; }
+    .pricing .offer .vis { position: absolute; left: -16.25cqw; top: 30.9cqw; width: 80.3cqw; rotate: -11.1deg; }
+    .pricing .odet { position: absolute; left: 68.17cqw; top: 24cqw; width: 31.8cqw; gap: 0; }
+    .pricing .odet h3 { font: 700 3.33cqw/1.05 Outfit, sans-serif; letter-spacing: -.02em; color: #0e4420; }
+    .pricing .odet .price { margin-top: .4cqw; font: 700 9.17cqw/1 Outfit, sans-serif; letter-spacing: -.02em; color: #fff; }
+    .pricing .odet .price small { margin-left: .3cqw; font: 500 3.27cqw/1 Outfit, sans-serif; letter-spacing: -.02em; color: #0feb31; }
+    .pricing .odet ul { margin-top: 2.6cqw; }
+    .pricing .odet li { position: relative; padding: 2px 0 2px 15px; border: 0; font: 500 16px/25px Outfit, sans-serif; color: #1d1d1f; }
+    .pricing .odet li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: #0e4420; }
+    .pricing .odet .btn { margin-top: 2cqw; background: #0e4420; color: #fff; }
+    .pricing .odet .btn:hover { background: #0a3318; }
+    .voices { padding-bottom: 104px; }
+    .steps { padding-top: 0; }
+}
+.sgrid { gap: 16px; background: #f5f5f7; border-radius: 28px; }
+.step { background: none; border-radius: 0; padding-top: 70px; }
+.step .lead { padding: 0 31px; text-align: center; }
+@media (min-width: 1101px) { .step .lead { font-size: 19.5px; line-height: 24px; } }
+@media (max-width: 900px) { .sgrid { gap: 0; } .step { padding-top: 40px; } }
 </style>
 </head>
 <body>
@@ -797,8 +836,10 @@ nav .btn:hover, .closing .btn:hover, .faq-intro .btn:hover { background: #fff8e6
 <header class="hero" id="start">
     <div class="copy">
         <h1>
-            <span class="ln"><span class="w">Your</span> <span class="w">memories</span></span>
-            <span class="ln"><span class="w">deserve</span> <span class="w">a</span> <span class="w bookw">book<svg viewBox="0 0 160 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 6, 96 3, 156 9"/></svg></span></span>
+            <span class="ln"><span class="w yourw">Your</span></span>
+            <span class="ln"><span class="w">memories</span></span>
+            <span class="ln"><span class="w">deserve</span> <span class="w">a</span></span>
+            <span class="ln"><span class="w bookw">book<svg viewBox="0 0 160 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 6, 96 3, 156 9"/></svg></span></span>
         </h1>
         <div class="start">
             <form class="album" onsubmit="return false"><input placeholder="Paste an Ente album link" aria-label="Ente album link"><button class="btn">Import</button></form>
@@ -838,7 +879,7 @@ nav .btn:hover, .closing .btn:hover, .faq-intro .btn:hover { background: #fff8e6
 <!-- Pricing -->
 <section class="pricing" id="pricing">
     <div class="wrap">
-        <h2>What you get</h2>
+        <h2>What <span class="youw">you<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span> get</h2>
         <div class="offer">
             <div class="vis flipbook"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt="" loading="lazy"></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-selfie.jpg" alt="" loading="lazy"></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt="" loading="lazy"></div><div class="lcap">Paris, day three</div></div></div></div>
             <div class="odet">
@@ -1549,7 +1590,7 @@ readingBook(document.querySelector('.offer .vis'), false);
                 { transform: 'translate(0,0) rotate(' + rot + 'deg) scale(.08)', opacity: 0 },
                 { opacity: rnd(.85, 1), offset: .3 },
                 { transform: 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d + 'px) rotate(' + (rot + rnd(-25, 25)) + 'deg) scale(1)', opacity: rnd(.7, .95) }
-            ], { duration: rnd(1800, 3000), delay: rnd(0, 700), easing: 'cubic-bezier(.22, .9, .3, 1)', fill: 'both' });
+            ], { duration: rnd(1300, 2100), delay: rnd(0, 500), easing: 'cubic-bezier(.22, .9, .3, 1)', fill: 'both' });
         }
         /* the mist: small glowing specks flung far, in all the greens and a little white light, fading as they go */
         for (var j = 0; j < 22; j++) {
@@ -1557,7 +1598,7 @@ readingBook(document.querySelector('.offer .vis'), false);
                 f = cloud(bx, sz, sz, j % 5 ? greens[j % greens.length] : '#f4ffe9', c[0] + rnd(-.3, .3) * r.width, c[1] + rnd(-.25, .25) * r.height, .1);
             f.animate([{ transform: 'translate(0,0) scale(.3)', opacity: 0 }, { opacity: .9, offset: .15 },
                 { transform: 'translate(' + Math.cos(aa) * dd + 'px,' + Math.sin(aa) * dd + 'px) scale(1.4)', opacity: 0 }],
-                { duration: rnd(1600, 2800), delay: rnd(0, 500), easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
+                { duration: rnd(1100, 2000), delay: rnd(0, 350), easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
         }
         /* the stars (Rahul 2 Dec: "add few stars along with the animation"): four-point sparkles round the book, each
            grows in with a slow turn, glows, and shrinks away, one after another; never on the book itself */
@@ -1574,14 +1615,14 @@ readingBook(document.querySelector('.offer .vis'), false);
             var rr = rnd(-30, 30);
             st.animate([{ transform: 'rotate(' + rr + 'deg) scale(0)', opacity: 0 }, { transform: 'rotate(' + (rr + 45) + 'deg) scale(1)', opacity: 1, offset: .4 },
                 { transform: 'rotate(' + (rr + 90) + 'deg) scale(0)', opacity: 0 }],
-                { duration: rnd(1100, 1600), delay: 450 + q * 110 + rnd(0, 250), easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'both' });
+                { duration: rnd(800, 1150), delay: 320 + q * 80 + rnd(0, 180), easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'both' });
         }
         /* the tide: the page green rises softly through everything and settles; its solid core reaches every corner */
         var t = cloud(bx, R * 3.4, R * 3.4, PAGE, c[0], c[1], .62); t.style.zIndex = 1;
         var settle = t.animate([{ transform: 'scale(.15)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
-            { duration: 2600, delay: 600, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'both' });
+            { duration: 1800, delay: 400, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'both' });
         /* the words and the nav turn white once the colour is behind them */
-        timer = setTimeout(function () { B.classList.add('splashed'); }, 1200);
+        timer = setTimeout(function () { B.classList.add('splashed'); }, 850);
         settle.onfinish = function () { B.classList.add('greened'); bx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = function () { if (box === bx) box = null; bx.remove(); }; };
     }
     /* scrolling back up (Rahul 2 Dec: "on scroll back make it white again"): the green draws back into the book the
