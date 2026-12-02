@@ -337,7 +337,7 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
 /* Footer (boss 1 Dec, from the Marketing Figma frame): the green panel with the duck crowd. On wide screens
    every part sits where it does in the 1440 frame and scales with the panel (--u is one Figma pixel); on
    phones and tablets it stacks. Gilroy has no web licence here, so Outfit stands in. */
-.foot { position: relative; margin-top: 96px; overflow: hidden; background: #08c225; border-radius: min(54px, 3.73vw) min(54px, 3.73vw) 0 0; }
+.foot { position: relative; margin-top: 96px; overflow: hidden; background: #08c225; border-radius: 0; /* square top corners (Rahul 2 Dec: "i dont want this getting curved") */ }
 .foot-in { position: relative; width: min(1440px, 100%); aspect-ratio: 1440.47 / 1067.66; margin: 0 auto; container-type: inline-size; --u: calc(100cqw / 1440.47); }
 .foot-in > * { position: absolute; }
 .f-blobs { left: calc(-110 * var(--u)); top: calc(-86 * var(--u)); width: calc(1666 * var(--u)); max-width: none; height: auto; pointer-events: none; }
@@ -1010,7 +1010,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 /* Curtain up, as on the new Ente landing (Rahul 2 Dec): the footer sticks to the foot of the screen while the shelf
    block slides up off it. The page above is see-through green, so instead of covering the footer it is clipped to
    start at the shelf block's bottom edge (script "Footer curtain"). */
-.efoot { position: sticky; bottom: 0; margin-top: 0; overflow: hidden; color: #fff; background: #2c2c2c; border-radius: min(54px, 3.73vw) min(54px, 3.73vw) 0 0; }
+.efoot { position: sticky; bottom: 0; margin-top: 0; overflow: hidden; color: #fff; background: #2c2c2c; border-radius: 0; /* square top corners (Rahul 2 Dec: "i dont want this getting curved") */ }
 .efoot::before { content: ""; position: absolute; inset: -32px 0; background: url(img/footer/footer-bg.webp) 50% calc(50% + var(--pby, 0px)) / cover no-repeat; opacity: .5; pointer-events: none; }
 .efoot-in { position: relative; transform: translateY(var(--fsh, 0px)); width: min(1200px, calc(100% - 48px)); margin: 0 auto; min-height: min(100vh, 900px); box-sizing: border-box; padding: clamp(96px, 14vh, 160px) 0 0;
     display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); gap: clamp(72px, 10vh, 120px) clamp(32px, 4vw, 72px); font-family: Outfit, sans-serif; }
@@ -1121,20 +1121,6 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
     </div>
 </section>
 
-<!-- Testimonials -->
-<section class="voices" id="stories">
-    <div class="wrap vbox">
-        <h2 class="hand" data-rv>Books <span class="youw">people<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span> made</h2>
-        <div class="vgrid">
-            <div class="vt big" data-rv style="--d:.05s"><img src="img/reviews/r2.jpg" width="1600" height="1000" loading="lazy" alt="An open layflat book: a trekking group on a Himalayan summit at sunrise, holding up a DONE! Deoriatal Chandrashila sign"></div>
-            <figure class="vq" data-rv style="--d:.15s"><blockquote>“Quote from a customer about their book goes here, in their own words.”</blockquote><figcaption><b>Customer name</b>Their book, layflat</figcaption></figure>
-            <div class="vt a" data-rv style="--d:.25s"><img src="img/reviews/r3.jpg" width="1600" height="1000" loading="lazy" alt="An open book: a man on a red tractor on the left page, the Taj Mahal from a rooftop and two people raising a glass on the right"></div>
-            <figure class="vt pq" data-rv style="--d:.35s"><img src="img/reviews/r1.jpg" width="1600" height="1000" loading="lazy" alt="Two photobooks stacked on a wooden table, the top one with a mountain range on its cover"><figcaption><blockquote>“Another customer’s words about their book go here.”</blockquote><p class="who"><b>Customer name</b> · Their book, layflat</p></figcaption></figure>
-        </div>
-    </div>
-</section>
-
-<!-- How it works: the album, the pages the app lays out, the finished spread. -->
 <section class="steps" id="how">
     <div class="wrap">
         <h2 data-rv>How it works</h2>
@@ -1192,6 +1178,21 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
         </div></div>
     </div>
 </section>
+
+<!-- Testimonials -->
+<section class="voices" id="stories">
+    <div class="wrap vbox">
+        <h2 class="hand" data-rv>Books <span class="youw">people<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span> made</h2>
+        <div class="vgrid">
+            <div class="vt big" data-rv style="--d:.05s"><img src="img/reviews/r2.jpg" width="1600" height="1000" loading="lazy" alt="An open layflat book: a trekking group on a Himalayan summit at sunrise, holding up a DONE! Deoriatal Chandrashila sign"></div>
+            <figure class="vq" data-rv style="--d:.15s"><blockquote>“Quote from a customer about their book goes here, in their own words.”</blockquote><figcaption><b>Customer name</b>Their book, layflat</figcaption></figure>
+            <div class="vt a" data-rv style="--d:.25s"><img src="img/reviews/r3.jpg" width="1600" height="1000" loading="lazy" alt="An open book: a man on a red tractor on the left page, the Taj Mahal from a rooftop and two people raising a glass on the right"></div>
+            <figure class="vt pq" data-rv style="--d:.35s"><img src="img/reviews/r1.jpg" width="1600" height="1000" loading="lazy" alt="Two photobooks stacked on a wooden table, the top one with a mountain range on its cover"><figcaption><blockquote>“Another customer’s words about their book go here.”</blockquote><p class="who"><b>Customer name</b> · Their book, layflat</p></figcaption></figure>
+        </div>
+    </div>
+</section>
+
+<!-- How it works: the album, the pages the app lays out, the finished spread. -->
 
 <section class="faq" id="faq">
     <div class="wrap">
@@ -1652,6 +1653,7 @@ readingBook(document.querySelector('.offer .vis'), false);
        (Rahul 2 Dec: "dont let scroll until this animation finishes"). Only scrolling down is held; up always works. */
     if (anim) {
         var lockAt = function () { return (from + span) * (window.ZF || 1); }; /* where the scroll progress reaches 1 */
+        window.heroEnd = lockAt; /* the fold scroller (script "One scroll, one fold") stops here on the way up */
         var settled = function () {
             var now = performance.now();
             return data.length > 0 && data.every(function (d) { return d.in && (!d.hit || now - d.hit > 1200); }) &&
@@ -1673,8 +1675,7 @@ readingBook(document.querySelector('.offer .vis'), false);
            calm move, instead of a long empty stretch of green to scroll through. Scrolling up stays the reader's own. */
         var next = document.getElementById('pricing'), gliding = false;
         var glideTo = function () {
-            var w = next.querySelector('.wrap').getBoundingClientRect();
-            return Math.max(0, scrollY + w.top + w.height / 2 - innerHeight / 2 + 36 * (window.ZF || 1) / 2);
+            return Math.max(0, scrollY + next.getBoundingClientRect().top); /* What you get is one screen tall and centres itself, so its top is the stop */
         };
         var glide = function () {
             gliding = true;
@@ -2220,6 +2221,83 @@ readingBook(document.querySelector('.offer .vis'), false);
         mvx = clamp((e.clientX - lx) / d, -2.4, 2.4); mvy = clamp((e.clientY - ly) / d, -2.4, 2.4); lx = e.clientX; ly = e.clientY; lt = t; where(e); go();
     });
     art.addEventListener('pointerleave', function () { on = false; side = 0; st.vy -= .012; st.vx += .006; go(); });
+})();
+</script>
+<script>
+/* One scroll, one fold (Rahul 2 Dec: "I want the scroll to be on point, each scroll should take you to next fold").
+   On a laptop with motion on, a wheel flick or Page Down / Space glides the page to the next stop in one calm move
+   and the rest of that flick is swallowed, so one flick is one fold. Stops are the top of each section, plus the
+   bottom of any section taller than the screen, plus the very end. Two stretches are left to the wheel because they
+   are scroll animations: the hero's runway (its own hold and glide into What you get) and the How it works story. */
+(function () {
+    var de = document.documentElement;
+    if (!de.classList.contains('anim')) return;
+    var busy = false, draining = false, lastWheel = 0;
+    function vh() { return innerHeight; }
+    function top(el) { return el.getBoundingClientRect().top + scrollY; }
+    function zones() {
+        var z = [], j = de.classList.contains('jon') && document.querySelector('.journey');
+        if (window.heroEnd) z.push([0, window.heroEnd()]);
+        if (j) { var t = top(j); z.push([t, t + j.getBoundingClientRect().height - vh()]); }
+        return z;
+    }
+    function stops() {
+        var max = de.scrollHeight - vh(), list = [], z = zones();
+        if (window.heroEnd) list.push(window.heroEnd());
+        ['#pricing', '#stories', '#how', '#faq', '.closing'].forEach(function (q) { var e = document.querySelector(q); if (e) list.push(top(e)); });
+        z.forEach(function (r) { list.push(r[0], r[1]); });
+        list.push(max);
+        list = list.map(function (y) { return Math.round(Math.min(max, Math.max(0, y))); }).sort(function (a, b) { return a - b; });
+        var out = [];
+        list.forEach(function (y) {
+            var p = out[out.length - 1];
+            if (p !== undefined && y - p < 40) return;
+            /* a section taller than the screen: stop again where its end comes into view, unless that is a story stretch */
+            if (p !== undefined && y - p > vh() * 1.1 && !z.some(function (r) { return p >= r[0] - 2 && y <= r[1] + 2; })) {
+                for (var k = p + vh() * .9; k < y - vh() * .35; k += vh() * .9) out.push(Math.round(Math.min(k, y - vh() * .35)));
+            }
+            out.push(y);
+        });
+        return out;
+    }
+    function inZone(y, dir) {
+        return zones().some(function (r) { return dir > 0 ? y >= r[0] - 2 && y < r[1] - 2 : y > r[0] + 2 && y <= r[1] + 2; });
+    }
+    function glide(to) {
+        busy = true;
+        var y0 = scrollY, d = to - y0, t0 = performance.now(), D = Math.min(1100, Math.max(700, 500 + Math.abs(d) / vh() * 400));
+        (function step(now) {
+            var k = Math.min(1, (now - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+            scrollTo({ top: y0 + d * e, behavior: 'instant' });
+            if (k < 1) requestAnimationFrame(step); else { busy = false; draining = true; }
+        })(t0);
+    }
+    function move(dir, e) {
+        var y = scrollY;
+        if (inZone(y, dir)) return false;
+        var list = stops(), to;
+        if (dir > 0) to = list.filter(function (s) { return s > y + 40; })[0];
+        else to = list.filter(function (s) { return s < y - 40; }).pop();
+        if (to === undefined) return false;
+        e.preventDefault(); glide(to); return true;
+    }
+    addEventListener('wheel', function (e) {
+        if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+        var now = performance.now(), gap = now - lastWheel; lastWheel = now;
+        if (busy) { e.preventDefault(); return; }
+        /* the tail of a flick (a trackpad keeps sending smaller and smaller deltas for a second or more) is swallowed
+           until the wheel goes quiet for a moment; the next flick after that is a new one */
+        if (draining && gap < 300) { e.preventDefault(); return; }
+        draining = false;
+        move(e.deltaY > 0 ? 1 : -1, e);
+    }, { passive: false });
+    addEventListener('keydown', function (e) {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') || (e.target && e.target.isContentEditable)) return;
+        var dir = e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'PageUp' || (e.key === ' ' && e.shiftKey) ? -1 : 0;
+        if (!dir) return;
+        if (busy) { e.preventDefault(); return; }
+        move(dir, e);
+    });
 })();
 </script>
 </body>
