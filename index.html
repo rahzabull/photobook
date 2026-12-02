@@ -1226,6 +1226,9 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 
 <!-- How it works: the album, the pages the app lays out, the finished spread. -->
 
+<!-- the FAQ and the footer share a box so the footer can stick under the FAQ and be uncovered as it slides up
+     (the shelf section that sat between them is gone, Rahul 2 Dec: "lets remove this section") -->
+<div class="curtain">
 <section class="faq" id="faq">
     <div class="wrap">
         <div class="faq-row">
@@ -1245,28 +1248,14 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
     </div>
 </section>
 
-<footer class="closing">
-    <div class="wrap">
-        <div class="closing-row">
-            <div class="closing-copy" data-rv>
-                <h2>Something to look back on together</h2>
-                <p class="sub">Choose your favorite photos and make a book to share with the people you love.</p>
-                <a class="btn" href="#start">Make your photobook</a>
-            </div>
-            <div class="closing-art" data-rv style="--d:.12s">
-                <svg class="shelf-shadow" viewBox="0 0 902 597" aria-hidden="true"><defs><filter id="shs" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="12.5"/></filter><linearGradient id="shg" x1="0" y1="528" x2="0" y2="416" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#15972a" stop-opacity="0"/><stop offset="1" stop-color="#07310d"/></linearGradient></defs><path d="M84 514 126 457.5 772 460.5 825.5 514Z" fill="url(#shg)" filter="url(#shs)"/></svg><img class="shelf" src="img/book/shelf-cut.webp" width="1232" height="816" loading="lazy" decoding="async" alt="Finished photobooks on a wall shelf: Paris '26 and Delhi '25 standing spine out, and one leaning beside them with its photo cover facing out"><div class="nextbook" aria-hidden="true"><span class="nb-l">Goa ’24</span></div>
-            </div>
-        </div>
-    </div>
-    <!-- the footer from the new Ente landing (Rahul 2 Dec: "pull ente-new-landing and only get the footer, replace with ours") -->
-    <div class="efoot" id="footer">
-        <div class="efoot-in">
-            <a class="efoot-logo" href="https://ente.com/"><img src="img/ente-branding.svg" alt="Ente"></a>
-            <div class="efoot-nav" role="navigation" aria-label="Footer"><a href="https://ente.com/contact/">Contact</a><a href="https://ente.com/privacy">Privacy</a><a href="https://ente.com/terms">Terms</a></div>
-            <img class="efoot-art" src="img/footer/ducky-and-team.svg" alt="Ente community ducks" width="1026" height="628" loading="lazy" decoding="async">
-        </div>
+<footer class="efoot" id="footer">
+    <div class="efoot-in">
+        <a class="efoot-logo" href="https://ente.com/"><img src="img/ente-branding.svg" alt="Ente"></a>
+        <div class="efoot-nav" role="navigation" aria-label="Footer"><a href="https://ente.com/contact/">Contact</a><a href="https://ente.com/privacy">Privacy</a><a href="https://ente.com/terms">Terms</a></div>
+        <img class="efoot-art" src="img/footer/ducky-and-team.svg" alt="Ente community ducks" width="1026" height="628" loading="lazy" decoding="async">
     </div>
 </footer>
+</div>
 <div class="sky" aria-hidden="true"><canvas class="lvc"></canvas></div>
 
 <script>
@@ -1754,7 +1743,7 @@ readingBook(document.querySelector('.offer .vis'), false);
    layers are blurred more than near ones (a wider penumbra). It draws at about a third of screen resolution,
    only until the footer reaches the top of the screen and while the tab is visible; reduced motion keeps one still frame. */
 (function () {
-    var cv = document.querySelector('.sky .lvc'), sky = document.querySelector('.sky'), foot = document.querySelector('.closing'), green = document.querySelector('.opener');
+    var cv = document.querySelector('.sky .lvc'), sky = document.querySelector('.sky'), foot = document.getElementById('faq'), green = document.querySelector('.opener');
     if (!cv || !cv.getContext) return;
     var ctx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seed = 7;
@@ -1866,7 +1855,7 @@ readingBook(document.querySelector('.offer .vis'), false);
     addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); kick(); }, 120); });
     /* the light stops where the footer starts: cut the layer off at the footer's top edge */
     function clip() {
-        var z = window.ZF || 1, f = foot ? foot.getBoundingClientRect().top : innerHeight;
+        var z = window.ZF || 1, f = foot ? foot.getBoundingClientRect().bottom : innerHeight; /* the footer starts where the FAQ ends */
         onScreen = f > 0;
         sky.style.clipPath = f >= innerHeight ? '' : 'inset(0 0 ' + Math.ceil((innerHeight - Math.max(0, f)) / z) + 'px 0)';
         /* full strength on the green; past the green it drops to 65% so it reads as light on the
@@ -2209,7 +2198,7 @@ readingBook(document.querySelector('.offer .vis'), false);
    taller than the screen (phones) is shifted down so its top shows first and it settles as the page ends. The
    background drifts a little, and the ducks wobble under the mouse with a small spring. */
 (function () {
-    var f = document.querySelector('.efoot'), inner = f && f.querySelector('.efoot-in'), lid = document.querySelector('.closing > .wrap');
+    var f = document.querySelector('.efoot'), inner = f && f.querySelector('.efoot-in'), lid = document.getElementById('faq');
     if (!f || !inner || !lid) return;
     var de = document.documentElement, raf = 0;
     function draw() {
@@ -2278,7 +2267,7 @@ readingBook(document.querySelector('.offer .vis'), false);
     function stops() {
         var max = de.scrollHeight - vh(), list = [], z = zones();
         if (window.heroEnd) list.push(window.heroEnd());
-        ['#pricing', '#stories', '#how', '#faq', '.closing'].forEach(function (q) { var e = document.querySelector(q); if (e) list.push(top(e)); });
+        ['#pricing', '#stories', '#how', '#faq'].forEach(function (q) { var e = document.querySelector(q); if (e) list.push(top(e)); });
         z.forEach(function (r) { list.push(r[0], r[1]); });
         list.push(max);
         list = list.map(function (y) { return Math.round(Math.min(max, Math.max(0, y))); }).sort(function (a, b) { return a - b; });
@@ -2364,21 +2353,6 @@ readingBook(document.querySelector('.offer .vis'), false);
         if (busy) { e.preventDefault(); return; }
         move(dir, e);
     });
-})();
-</script>
-<script>
-/* the next book's label keeps changing: the old name rises out, the next one rises in */
-(function () {
-    var l = document.querySelector('.nb-l');
-    if (!l || matchMedia('(prefers-reduced-motion: reduce)').matches || !l.animate) return;
-    var names = ['Goa ’24', 'Mom’s 60th', 'Our first year', 'Ladakh ’25', 'Grandpa’s stories', 'Baby’s first', 'Yours next'], k = 0;
-    setInterval(function () {
-        if (document.hidden || l.getBoundingClientRect().bottom < 0 || l.getBoundingClientRect().top > innerHeight) return;
-        l.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-30%)' }], { duration: 380, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }).onfinish = function () {
-            k = (k + 1) % names.length; l.textContent = names[k];
-            l.animate([{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 520, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
-        };
-    }, 2600);
 })();
 </script>
 </body>
