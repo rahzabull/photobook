@@ -942,8 +942,10 @@ nav .wrap > .btn { margin-top: -9px; }
 .jface.b { transform: rotateY(180deg); }
 .jface.b { left: -3.2%; top: -2.4%; bottom: -3.6%; right: 0; border-radius: 3px 5px 5px 3px; background: radial-gradient(120% 90% at 30% 20%, #145c2b, #0c3d1b 70%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset -6px 0 8px -4px rgba(0, 0, 0, .35), 0 3cqw 4cqw -2.4cqw rgba(0, 30, 8, .5); }
-.jtitle { position: absolute; left: 0; right: 9%; top: 34%; text-align: center; font: 400 6.6cqw/1 "Gochi Hand", cursive; color: #e6ff79; rotate: -4deg; }
-.jmark { position: absolute; left: 0; right: 9%; bottom: 9%; text-align: center; font: 800 1.9cqw/.95 Outfit, sans-serif; color: #fff; }
+/* the cover, centred, with a photo inset (Rahul 2 Dec: "center align the text also add a image") */
+.jcov { position: absolute; left: 50%; top: 12%; width: 48%; aspect-ratio: 1; object-fit: cover; translate: -50% 0; rotate: -2deg; border: .7cqw solid #fff; box-shadow: 0 1cqw 2cqw -1cqw rgba(0, 0, 0, .5); }
+.jtitle { position: absolute; left: 0; right: 0; top: 66%; text-align: center; font: 400 6.6cqw/1 "Gochi Hand", cursive; color: #e6ff79; rotate: -4deg; }
+.jmark { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; font: 800 1.9cqw/.95 Outfit, sans-serif; color: #fff; }
 .jmark em { font: 400 2.1cqw/1 "Gochi Hand", cursive; color: #e6ff79; }
 .jph { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; opacity: 0; z-index: 3; background: #fff; }
 .jph img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -1078,7 +1080,7 @@ nav .wrap > .btn { margin-top: -9px; }
                         <div class="jface f"><div class="jpage"><img class="q1" src="img/s/path.jpg" alt="" loading="lazy"></div></div>
                         <!-- the page that turns: the first right page on its back, the next left page on its front -->
                         <div class="jturn"><div class="tf"><div class="jpage"><img class="q6" src="img/s/pizza.jpg" alt="" loading="lazy"></div></div><div class="tb"><div class="jpage"><img class="q2" src="img/s/pond.jpg" alt="" loading="lazy"><img class="q3" src="img/s/ducks.jpg" alt="" loading="lazy"><img class="q4" src="img/s/cat-window.jpg" alt="" loading="lazy"><img class="q5" src="img/s/lake.jpg" alt="" loading="lazy"></div></div></div>
-                        <div class="jface b"><span class="jtitle">Paris trip</span><span class="jmark">ente<br><em>photobook</em></span></div>
+                        <div class="jface b"><img class="jcov" src="img/s/lake.jpg" alt="" loading="lazy"><span class="jtitle">Paris trip</span><span class="jmark">ente<br><em>photobook</em></span></div>
                     </div>
                 </div>
                 <div class="jph" style="--i:0"><img src="img/s/path.jpg" alt="" loading="lazy"></div>
