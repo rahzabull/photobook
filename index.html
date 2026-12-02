@@ -768,7 +768,7 @@ nav .btn:hover, .closing .btn:hover, .faq-intro .btn:hover { background: #fff8e6
 .anim .opener .bookstage.full ~ .colophon { opacity: 1; translate: 0 0; transition: opacity .8s var(--out) 1s, translate .8s var(--out) 1s; }
 /* Off-white until the book is complete, then a green splash (Rahul 2 Dec: "when the last photo settles in, I want wow
    effect in bg ... energy splash of green colors, until then ... slightly off whitish"). Only with the scroll animation on;
-   phones and reduced motion start on the green. The splash runs once; the page stays green after it. */
+   phones and reduced motion start on the green. The splash plays each time the book completes and draws back in when a print lifts off again. */
 .anim body:not(.greened) { background: radial-gradient(circle, rgba(19, 34, 26, .06) 1px, transparent 1.6px) 50% 50% / 24px 24px fixed, #f6f4ee; }
 .opener .hero h1, .bookw, .linkbtn, nav .brand img, nav .brand span, nav .btn, .album { transition: color .9s var(--out), filter .9s var(--out), background-color .9s var(--out), box-shadow .9s var(--out), text-decoration-color .9s var(--out); }
 .anim body:not(.splashed) .opener .hero h1, .anim body:not(.splashed) .bookw { color: #17130F; }
@@ -1519,19 +1519,21 @@ readingBook(document.querySelector('.offer .vis'), false);
 (function () {
     var stage = document.querySelector('.opener .bookstage'), html = document.documentElement;
     if (!stage || !html.classList.contains('anim') || !document.body.animate) { document.body.classList.add('splashed', 'greened'); return; }
-    var done = false;
+    var green = false, box = null, timer = 0, B = document.body;
+    function clear() { clearTimeout(timer); if (box) { box.getAnimations({ subtree: true }).forEach(function (a) { a.onfinish = null; a.cancel(); }); box.remove(); box = null; } }
+    function centre() { var r = stage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .45]; }
     function splash() {
-        if (done) return; done = true;
+        if (green) return; green = true; clear();
         var r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .45,
             W = innerWidth, H = innerHeight,
             R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.15,
-            box = document.createElement('div'); box.className = 'splash'; box.setAttribute('aria-hidden', 'true');
-        document.body.prepend(box);
+            bx = document.createElement('div'); bx.className = 'splash'; bx.setAttribute('aria-hidden', 'true');
+        B.prepend(bx); box = bx;
         var out = 'cubic-bezier(.3, .75, .25, 1)', last;
         function dot(size, color, x, y, extra) {
             var e = document.createElement('i'); e.style.width = e.style.height = size + 'px'; e.style.background = color;
             e.style.marginLeft = (x - size / 2) + 'px'; e.style.marginTop = (y - size / 2) + 'px';
-            if (extra) e.style.borderRadius = extra; box.appendChild(e); return e;
+            if (extra) e.style.borderRadius = extra; bx.appendChild(e); return e;
         }
         /* the waves: bright lime first, then mid, then the page green; slightly lumpy edges so it reads as liquid */
         [['#b8f5a8', 0, 1500, '47% 53% 51% 49% / 52% 46% 54% 48%'], ['#5fd96c', 200, 1600, '52% 48% 46% 54% / 47% 55% 45% 53%'],
@@ -1553,10 +1555,22 @@ readingBook(document.querySelector('.offer .vis'), false);
         var ring = dot(R * 2, 'transparent', cx, cy); ring.style.boxShadow = 'inset 0 0 0 ' + Math.max(6, R * .02) + 'px rgba(255, 255, 255, .55)';
         ring.animate([{ transform: 'scale(0)', opacity: 1 }, { transform: 'scale(1)', opacity: 0 }], { duration: 1400, easing: out, fill: 'both' });
         /* the words and the nav turn white as the green reaches them */
-        setTimeout(function () { document.body.classList.add('splashed'); }, 650);
-        last.onfinish = function () { document.body.classList.add('greened'); box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = function () { box.remove(); }; };
+        timer = setTimeout(function () { B.classList.add('splashed'); }, 650);
+        last.onfinish = function () { B.classList.add('greened'); bx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = function () { if (box === bx) box = null; bx.remove(); }; };
     }
-    function check() { if (stage.classList.contains('full')) splash(); }
+    /* scrolling back up (Rahul 2 Dec: "on scroll back make it white again"): the green draws back into the book the
+       moment a print lifts off, the page underneath is off-white again, and the words turn dark as it goes */
+    function unsplash() {
+        if (!green) return; green = false; clear();
+        var c = centre(), W = innerWidth, H = innerHeight, R = Math.hypot(Math.max(c[0], W - c[0]), Math.max(c[1], H - c[1])) * 1.15,
+            bx = document.createElement('div'); bx.className = 'splash'; bx.setAttribute('aria-hidden', 'true'); B.prepend(bx); box = bx;
+        var e = document.createElement('i'); e.style.width = e.style.height = R * 2 + 'px'; e.style.background = '#17b02f';
+        e.style.marginLeft = (c[0] - R) + 'px'; e.style.marginTop = (c[1] - R) + 'px'; bx.appendChild(e);
+        B.classList.remove('greened'); timer = setTimeout(function () { B.classList.remove('splashed'); }, 300);
+        e.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'both' })
+            .onfinish = function () { if (box === bx) box = null; bx.remove(); };
+    }
+    function check() { if (stage.classList.contains('full')) splash(); else unsplash(); }
     new MutationObserver(check).observe(stage, { attributes: true, attributeFilter: ['class'] }); check();
 })();
 </script>
