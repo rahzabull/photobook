@@ -818,7 +818,13 @@ nav .wrap > .btn { margin-top: -9px; }
     .pricing .odet .btn { margin-top: 2cqw; background: #0e4420; color: #fff; }
     .pricing .odet .btn:hover { background: #0a3318; }
     .voices { padding-top: 88px; padding-bottom: 104px; }
-    .pricing { padding-bottom: 0; } /* less green between the tipped book and the reviews (Rahul 2 Dec: "reduce the spacing") */
+    /* The whole group, heading + tipped book + facts, sits in the middle of one screen (Rahul 2 Dec: "center this also").
+       The layout is drawn in the wrap's cqw. Its drawn box runs from -21.95 to 99.97 across and 15.6 to 76.46 down
+       (measured), so --u, the size of one of those units, is picked to fit that box into the screen with room around it,
+       and the wrap is moved so the box's middle is the screen's middle. */
+    .pricing { container-type: inline-size; min-height: calc(100vh / var(--zf, 1)); padding: 0; display: flex; align-items: center; }
+    .pricing > .wrap { --u: min(calc((100cqw - 112px) / 121.92), calc(84vh / var(--zf, 1) / 60.86)); width: calc(var(--u) * 100); height: calc(var(--u) * 76.46);
+        margin: calc(var(--u) * -15.6) auto 0; left: calc(var(--u) * 10.99); }
     .steps { padding-top: 0; }
 }
 .sgrid { gap: 16px; background: #f5f5f7; border-radius: 28px; }
