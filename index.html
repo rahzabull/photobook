@@ -1030,6 +1030,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
     .anim .voices, .anim .faq { min-height: calc(100vh / var(--zf, 1)); box-sizing: border-box; padding: 72px 0; display: flex; flex-direction: column; justify-content: center; }
     .anim .faq > .wrap { width: min(1200px, calc(100% - 48px)); }
     .anim .voices > .wrap { width: min(1200px, calc(100% - 48px), calc((100vh / var(--zf, 1) - 290px) / .63)); } /* the reviews (and the line under the heading) are about .63 as tall as wide: narrower on short screens so they keep room above and below */
+    .anim .voices > .wrap { translate: 0 calc(7vh / var(--zf, 1)); } /* the whole section sits 7% of a screen lower in its fold (Rahul 2 Dec) */
     .anim .closing { padding-top: 0; }
     .anim .closing > .wrap { min-height: calc(100vh / var(--zf, 1)); box-sizing: border-box; padding: 72px 0; display: flex; flex-direction: column; justify-content: center; }
 }
