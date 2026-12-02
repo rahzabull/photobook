@@ -1122,6 +1122,21 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
     .steps > .wrap > h2 + .sgrid { margin-top: 32px; }
     .voices .vsub { font-size: 16px; }
 }
+
+/* Try-out (Rahul 2 Dec: "try a version where we pull the book up by 10% and give button - make your book, after the
+   copy"): once the book is full it rises a tenth of a screen, and a Make your book button comes in under the size line */
+@media (min-width: 901px) {
+    .anim .opener .bookstage { transition: translate 1s var(--out); }
+    .anim .opener .bookstage.full { translate: 0 calc(var(--pg) * .2 - 10vh / var(--zf, 1)); }
+    .anim .opener .bookstage.full ~ .colophon { top: calc(-10vh / var(--zf, 1)); }
+}
+.opener .colophon.hcta { margin-top: 22px; }
+.anim .opener .colophon.hcta { margin-top: 22px; }
+.anim .opener .bookstage.full ~ .colophon.hcta { transition-delay: 1.5s; }
+.opener .hcta .btn { height: 56px; padding: 0 30px; font-size: 18px; background: #fff; color: #0e4420; }
+.opener .hcta .btn:hover { background: #fff8e6; }
+.opener .hcta .heart { width: 18px; height: 18px; margin-left: 9px; fill: var(--yellow); }
+html:not(.anim) .opener .colophon.hcta { display: none; }
 </style>
 </head>
 <body>
@@ -1172,6 +1187,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
         </div>
         <div class="hflip flipbook" aria-hidden="true"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt=""></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:37.870"><img src="img/delhi-trip.jpg" alt=""></div><div class="ph" style="--x:50.226;--y:50.226;--w:37.870;--h:37.870"><img src="img/delhi-selfie.jpg" alt=""></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt=""></div><div class="lcap">Paris, day three</div></div></div></div>
         <p class="colophon">210 × 210 mm · Layflat hardcover · Up to 100 pages</p>
+        <p class="colophon hcta"><a class="btn" href="#start">Make your book<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></a></p>
     </div>
 </div>
 </div>
