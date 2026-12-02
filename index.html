@@ -638,6 +638,7 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
 .pp.f::after { left: 0; background: linear-gradient(270deg, rgba(30, 24, 16, 0), rgba(30, 24, 16, .03) 55%, rgba(30, 24, 16, .09) 88%, rgba(30, 24, 16, .16)); box-shadow: inset 1px 0 0 rgba(255, 255, 255, .28); }
 .sh { position: absolute; top: 0; bottom: 0; left: 1px; right: 2px; z-index: 3; pointer-events: none; opacity: 0; background: rgba(20, 20, 20, .2); }
 .sb .sh { left: 2px; right: 1px; }
+.offer .sh { background: rgba(20, 20, 20, .28); } /* a little more shading across the deeper bend */
 /* closed, the front board is the cover: as big as the board under it, so nothing of the back board peeks out */
 .flipbook .turn .face.cover { top: -4px; bottom: calc(-1px * 7 - 5px); right: calc(-1px * 7 - 5px); }
 .odet { display: grid; gap: 16px; align-content: center; }
@@ -798,6 +799,8 @@ nav .brand span, nav.on-green .brand span { color: #e6ff79; }
 .anim body:not(.splashed) nav .brand span { color: #17b02f; } /* lime is unreadable on the off-white */
 nav .wrap { align-items: flex-start; padding-top: 25px; }
 nav .wrap > .btn { margin-top: -9px; }
+nav .brand { transform-origin: 0 0; transition: transform .3s var(--out); }
+nav.on-foot .brand { transform: translateY(-9px) scale(.72); } /* the stacked logo runs past the 72px bar; over the dark footer it was cut off */
 .youw { position: relative; display: inline-block; }
 .youw svg { position: absolute; left: 2%; width: 96%; bottom: -.04em; height: .16em; overflow: visible; }
 .youw path { fill: none; stroke: var(--yellow); stroke-width: 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -1205,7 +1208,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
                 <div class="jph" style="--i:5"><img src="img/s/pizza.jpg" alt="" loading="lazy"></div>
                 <div class="jph" style="--i:6"><img src="img/s/coffee.jpg" alt="" loading="lazy"></div>
                 <div class="jph" style="--i:7"><img src="img/s/park.jpg" alt="" loading="lazy"></div>
-                <svg class="jdim" viewBox="0 0 100 75"><path pathLength="1" d="M28.5 69.2H78.2"/><path pathLength="1" d="M81.4 15.25V66"/><path pathLength="1" d="M28.5 67.8V70.6M78.2 67.8V70.6M80 15.25H82.8M80 66H82.8"/><path pathLength="1" d="M17 10C20 13.2 23.2 15 27 15.4"/><path pathLength="1" d="M25.64 14.22 27 15.4 25.43 16.27"/></svg>
+                <svg class="jdim" viewBox="0 0 100 75"><path pathLength="1" d="M28.5 69.2H78.2"/><path pathLength="1" d="M81.4 15.25V66"/><path pathLength="1" d="M28.5 67.8V70.6M78.2 67.8V70.6M80 15.25H82.8M80 66H82.8"/><path pathLength="1" d="M17 10C20 13.2 23.2 15 27 15.4"/><path pathLength="1" d="M25.19 13.83 27 15.4 24.9 16.56"/></svg>
                 <span class="jlab l1">21 cm</span><span class="jlab l2">21 cm</span><span class="jlab l3">hardcover, lies flat</span>
             </div>
         </div></div>
@@ -1282,14 +1285,14 @@ function paperLeaf(host, front, back) {
     host.innerHTML = h + end;
     return [].slice.call(host.querySelectorAll('.sk'));
 }
-function bendTurn(strips, from, to, D, E, P) {
-    var K = 30, dir = to > from ? 1 : -1, last;
-    function at(p, k) { var d = dir * BEND * Math.sin(2 * Math.PI * p) / NS; return { th: from + (to - from) * p, d: d, phi: from + (to - from) * p + (k + 1) * d }; }
+function bendTurn(strips, from, to, D, E, P, B) {
+    var K = 30, dir = to > from ? 1 : -1, last; B = B || BEND; /* B: how deep this book's pages bend */
+    function at(p, k) { var d = dir * B * Math.sin(2 * Math.PI * p) / NS; return { th: from + (to - from) * p, d: d, phi: from + (to - from) * p + (k + 1) * d }; }
     strips.forEach(function (s, k) {
         var tf = [], sf = [], sb = [];
         for (var i = 0; i <= K; i++) {
             var p = i / K, a = at(p, k);
-            tf.push({ offset: p, transform: k ? 'rotateY(' + a.d.toFixed(3) + 'deg)' : P + 'rotateY(' + (a.th + a.d).toFixed(3) + 'deg) translateZ(' + (2 * Math.sin(Math.PI * p)).toFixed(2) + 'px)' });
+            tf.push({ offset: p, transform: k ? 'rotateY(' + a.d.toFixed(3) + 'deg)' : P + 'rotateY(' + (a.th + a.d).toFixed(3) + 'deg) translateZ(' + (2 * B / BEND * Math.sin(Math.PI * p)).toFixed(2) + 'px)' });
             sf.push({ offset: p, opacity: Math.min(1, Math.max(0, -a.phi / 90)) });
             sb.push({ offset: p, opacity: Math.min(1, Math.max(0, (180 + a.phi) / 90)) });
         }
@@ -1436,7 +1439,7 @@ function readingBook(vis, atLoad) {
        the hero's book is on screen from the start and opens a moment after the page loads */
     /* (the hero's also waits for its photos, at most 3 s, so a slow connection never opens on empty frames) */
     var first = atLoad ? Promise.all([pause(700), Promise.race([pause(3000), Promise.all([].map.call(vis.querySelectorAll('img'), function (i) { return i.decode ? i.decode().catch(function () {}) : 0; }))])]) : new Promise(function (r) {
-        var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); r(); } }, { threshold: .9 });
+        var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); r(); } }, { threshold: .55 }); /* was .9: the Pricing book bleeds off the left edge, so on a 1440 screen it never reached .9 and stayed shut */
         io.observe(vis);
     });
 
@@ -1478,7 +1481,7 @@ function readingBook(vis, atLoad) {
         /* decode the photos on the hidden side now, while it is still hidden, so it never shows up blank */
         t.querySelectorAll('img').forEach(function (i) { if (i.decode) i.decode().catch(function () {}); });
         if (fwd) R.innerHTML = S[to].r; else L.innerHTML = S[to].l;
-        var a = { finished: bendTurn(strips, fwd ? 0 : -180, fwd ? -180 : 0, D, E, P) }; /* each strip darkens as it tips up away from the light */
+        var a = { finished: bendTurn(strips, fwd ? 0 : -180, fwd ? -180 : 0, D, E, P, 58) }; /* a deeper bend here, more like paper (Rahul 2 Dec: "more paper flip effect") */ /* each strip darkens as it tips up away from the light */
         /* the shadow it throws: on the page it leaves while it lifts, on the page it lands on as it comes down */
         var off = fwd ? castR : castL, on = fwd ? castL : castR;
         off.animate([{ opacity: 0 }, { opacity: 1, offset: .18 }, { opacity: 0, offset: .5 }, { opacity: 0 }], { duration: D, easing: 'linear' });
@@ -1734,6 +1737,7 @@ readingBook(document.querySelector('.offer .vis'), false);
         n.classList.toggle('on-green', green);
         var white = ['how', 'pricing'].some(function (id) { var e = document.getElementById(id), r = e && e.getBoundingClientRect(); return !!r && r.top / z <= n.offsetHeight && r.bottom / z > n.offsetHeight; });
         n.classList.toggle('on-white', white); /* both white sections; What you get sits on its own right after the hero now */
+        var fq = document.getElementById('faq'); n.classList.toggle('on-foot', !!fq && fq.getBoundingClientRect().bottom / z < n.offsetHeight + 8); /* the footer is coming up under the nav: the logo shrinks to fit inside the bar (Rahul 2 Dec) */
         if (Math.abs(y - last) > 4) { n.classList.toggle('away', green && y > last && y > n.offsetHeight); last = y; }
     } f(); addEventListener('scroll', f, { passive: true }); })();
 </script>
@@ -2138,7 +2142,7 @@ readingBook(document.querySelector('.offer .vis'), false);
         leaf.style.transform = 'translateZ(1px) rotateY(' + (180 * sh) + 'deg)';
         book.style.opacity = bi;
         book.style.transform = 'translate(' + (-21.5 * u * mv) + 'px,' + ((1 - bi) * 4 * u) + 'px) scale(' + (mix(.94, 1, bi) * mix(1, 1.12, mv)) + ')';
-        var d = io(seg(q, .9, .98)); dims.forEach(function (e, i) { e.style.setProperty('--dd', (1 - io(seg(q, .91 + i * .015, .97 + i * .015))).toFixed(3)); });
+        var d = io(seg(q, .9, .98)); dims.forEach(function (e, i) { e.style.setProperty('--dd', (1 - io(seg(q, .9 + i * .012, .945 + i * .012))) /* all drawn by .993: the arrow head used to be only half drawn when the story ended */.toFixed(3)); });
         labs.forEach(function (e, i) { e.style.setProperty('--lo', out(seg(q, .94 + i * .015, .985 + i * .005)).toFixed(3)); });
     }
     function tick() { if (!raf) raf = requestAnimationFrame(draw); }
