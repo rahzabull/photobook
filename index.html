@@ -812,7 +812,7 @@ nav .wrap > .btn { margin-top: -9px; }
     .pricing .odet h3 { font: 700 3.33cqw/1.05 Outfit, sans-serif; letter-spacing: -.02em; color: #0e4420; }
     .pricing .odet .price { margin-top: .4cqw; font: 700 9.17cqw/1 Outfit, sans-serif; letter-spacing: -.02em; color: #fff; }
     .pricing .odet .price { white-space: nowrap; }
-    .pricing .odet .price small { margin-left: .6cqw; font: 400 3.3cqw/1 "Gochi Hand", cursive; letter-spacing: 0; display: inline-block; rotate: -3deg; /* Gochi Hand (Rahul 2 Dec) */ color: #0feb31; }
+    .pricing .odet .price small { margin-left: .6cqw; font: 400 3.3cqw/1 "Gochi Hand", cursive; letter-spacing: 0; display: inline-block; rotate: -3deg; /* Gochi Hand (Rahul 2 Dec) */ color: #e6ff79; /* logo "photobook" yellow (Rahul 2 Dec) */ }
     .pricing .odet ul { margin-top: 2.6cqw; }
     .pricing .odet li { position: relative; padding: 2px 0 2px 15px; border: 0; font: 500 16px/25px Outfit, sans-serif; color: #1d1d1f; }
     .pricing .odet li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: #0e4420; }
@@ -2095,7 +2095,7 @@ readingBook(document.querySelector('.offer .vis'), false);
     function size() { u = stage.offsetWidth / 100; ph.forEach(function (e, i) { e.style.width = slot[i][2] * u + 'px'; e.style.height = slot[i][3] * u + 'px'; }); p = -1; draw(); }
     function draw() {
         raf = 0;
-        var r = J.getBoundingClientRect(), span = r.height - innerHeight, q = cl(-r.top / (span || 1));
+        var r = J.getBoundingClientRect(), span = r.height - innerHeight, q = window.storyAtStart ? 0 : cl(-r.top / (span || 1)); /* held at the start while the page comes up into it from below */
         if (Math.abs(q - p) < .0004) return; p = q;
         J.style.setProperty('--jp', q.toFixed(4));
         var st = q < .4 ? 0 : q < .8 ? 1 : 2;
@@ -2297,18 +2297,15 @@ readingBook(document.querySelector('.offer .vis'), false);
             if (k < 1) requestAnimationFrame(step); else if (done) done(); else { busy = false; draining = true; endedAt = performance.now(); dispatchEvent(new Event('foldstop')); }
         })(t0);
     }
+    /* coming up into the story from below, it shows its first frame the whole way (Rahul 2 Dec: "everytime I scroll
+       up I can still see last state, later it fades and resets"): the story is drawn at its start while the page glides
+       up one fold onto it, then the page is put at the story's start, which looks the same, and it plays from there */
     function jump(to, last) {
-        var stage = document.querySelector('.jstick');
-        if (!stage || !stage.animate) { glide(to); return; }
-        glide(Math.round(last), function () { /* one fold up onto the finished book, as usual, then the swap */
-        window.foldQuiet = performance.now() + 1200;
-        stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }).onfinish = function () {
+        window.storyAtStart = true; dispatchEvent(new Event('scroll'));
+        glide(Math.round(last), function () {
             scrollTo({ top: to, behavior: 'instant' });
-            requestAnimationFrame(function () {
-                stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
-                busy = false; draining = true; endedAt = performance.now(); dispatchEvent(new Event('foldstop'));
-            });
-        };
+            window.storyAtStart = false; dispatchEvent(new Event('scroll'));
+            busy = false; draining = true; endedAt = performance.now(); window.foldQuiet = endedAt + 500; dispatchEvent(new Event('foldstop'));
         });
     }
     function move(dir, e) {
