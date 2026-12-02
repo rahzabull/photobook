@@ -815,7 +815,7 @@ nav .wrap > .btn { margin-top: -9px; }
     .pricing .odet ul { margin-top: 2.6cqw; }
     .pricing .odet li { position: relative; padding: 2px 0 2px 15px; border: 0; font: 500 16px/25px Outfit, sans-serif; color: #1d1d1f; }
     .pricing .odet li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: #0e4420; }
-    .pricing .odet .btn { margin-top: 2cqw; background: #0e4420; color: #fff; }
+    .pricing .odet .btn { margin-top: 2.4cqw; height: 60px; padding: 0 36px; font-size: 19px; background: #0e4420; color: #fff; } /* bigger (Rahul 2 Dec) */
     .pricing .odet .btn:hover { background: #0a3318; }
     .voices { padding-top: 88px; padding-bottom: 104px; }
     /* The group, heading + tipped book + facts, sits in the middle of one screen, top to bottom (Rahul 2 Dec: "center
@@ -1020,6 +1020,15 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 .efoot-nav { grid-area: 1 / 2 / 3 / 3; display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column; align-content: start; gap: 14px 44px; font-size: clamp(18px, 1.4vw, 21px); font-weight: 500; line-height: 1.05; }
 .efoot-nav a { color: rgba(255, 255, 255, .72); transition: color .3s; }
 .efoot-nav a:hover { color: #fff; }
+/* Every fold is one screen tall with its content in the middle, so each scroll stop lands centred (Rahul 2 Dec:
+   "this is not centerd, same with following folds"). Laptop with motion only, where the page moves fold by fold. */
+@media (min-width: 901px) {
+    .anim .voices, .anim .faq { min-height: calc(100vh / var(--zf, 1)); box-sizing: border-box; padding: 72px 0; display: flex; flex-direction: column; justify-content: center; }
+    .anim .faq > .wrap { width: min(1200px, calc(100% - 48px)); }
+    .anim .voices > .wrap { width: min(1200px, calc(100% - 48px), calc((100vh / var(--zf, 1) - 220px) / .63)); } /* the reviews are about .63 as tall as wide: narrower on short screens so they keep room above and below */
+    .anim .closing { padding-top: 0; }
+    .anim .closing > .wrap { min-height: calc(100vh / var(--zf, 1)); box-sizing: border-box; padding: 72px 0; display: flex; flex-direction: column; justify-content: center; }
+}
 .efoot-comm { grid-area: 2 / 1; align-self: start; position: relative; z-index: 2; }
 .efoot-comm h2 { margin: 0; font-size: clamp(48px, 5vw, 74px); font-weight: 700; line-height: .9; letter-spacing: -.06em; color: #fff; }
 .efoot-comm p { margin: 16px 0 0; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.2; letter-spacing: -.04em; color: #fff; }
