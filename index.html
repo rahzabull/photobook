@@ -28,7 +28,7 @@ function z(){var q=(devicePixelRatio||1)/r0,f=ok?Math.max(1,Math.min(innerWidth*
     --sv: calc(100svh / var(--zf, 1)); /* one screen height, the same under the big-screen zoom */
     --green: #08c225;
     --green-hover: #07ad21;
-    --yellow: #f2c14e;
+    --yellow: #e6ff79; /* the logo's "photobook" lime, for every yellow on the page (Rahul 2 Dec; was #f2c14e) */
     --paper: #fbf8f2;
     --paper-2: #f3eee4;
     --ink: #13221a;
@@ -436,7 +436,7 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
 .step .cur .ink { fill: var(--c); stroke: var(--c); }
 .step .cur svg { display: block; width: 100%; height: auto; }
 .step .cur b { position: absolute; left: 80%; top: 95%; padding: .5em .8em; border-radius: 999px; background: var(--c); color: #fff; font: 600 clamp(10px, 3.2cqw, 13px)/1 Inter, sans-serif; white-space: nowrap; }
-.s1 .cur { --c: #ffc21a; animation: s1cur 7s cubic-bezier(.77, 0, .175, 1) infinite; }
+.s1 .cur { --c: var(--yellow); animation: s1cur 7s cubic-bezier(.77, 0, .175, 1) infinite; }
 .s1 .cur b { color: #1d1d1f; }
 .s2 .cur { --c: #ff4f9a; }
 @keyframes s1cur {
@@ -817,7 +817,7 @@ nav .wrap > .btn { margin-top: -9px; }
     .pricing .odet li::before { content: ""; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: #0e4420; }
     .pricing .odet .btn { margin-top: 2.4cqw; height: 60px; padding: 0 36px; font-size: 19px; background: #0e4420; color: #fff; } /* bigger (Rahul 2 Dec) */
     .pricing .odet .btn:hover { background: #0a3318; }
-    .pricing .odet .btn .heart { width: 20px; height: 20px; margin-left: 10px; fill: var(--yellow); transition: transform .3s var(--out); } /* a heart at the end, in the underline yellow (Rahul 2 Dec) */
+    .pricing .odet .btn .heart { width: 20px; height: 20px; margin-left: 10px; fill: var(--yellow); transition: transform .3s var(--out); } /* a heart at the end, in the logo lime (Rahul 2 Dec) */
     .pricing .odet .btn:hover .heart { transform: scale(1.18); }
     .voices { padding-top: 88px; padding-bottom: 104px; }
     /* The group, heading + tipped book + facts, sits in the middle of one screen, top to bottom (Rahul 2 Dec: "center
