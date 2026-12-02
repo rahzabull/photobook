@@ -818,13 +818,13 @@ nav .wrap > .btn { margin-top: -9px; }
     .pricing .odet .btn { margin-top: 2cqw; background: #0e4420; color: #fff; }
     .pricing .odet .btn:hover { background: #0a3318; }
     .voices { padding-top: 88px; padding-bottom: 104px; }
-    /* The whole group, heading + tipped book + facts, sits in the middle of one screen (Rahul 2 Dec: "center this also").
-       The layout is drawn in the wrap's cqw. Its drawn box runs from -21.95 to 99.97 across and 15.6 to 76.46 down
-       (measured), so --u, the size of one of those units, is picked to fit that box into the screen with room around it,
-       and the wrap is moved so the box's middle is the screen's middle. */
+    /* The group, heading + tipped book + facts, sits in the middle of one screen, top to bottom (Rahul 2 Dec: "center
+       this also"), but keeps its place side to side with the book running off the left ("I dont want this to move to
+       right"). The layout is drawn in the wrap's cqw and its drawn box runs from 15.6 to 76.46 down (measured), so the
+       wrap is that tall, pulled up by the empty top, and only shrinks when the screen is too short for it. */
     .pricing { container-type: inline-size; min-height: calc(100vh / var(--zf, 1)); padding: 0; display: flex; align-items: center; }
-    .pricing > .wrap { --u: min(calc((100cqw - 112px) / 121.92), calc(84vh / var(--zf, 1) / 60.86)); width: calc(var(--u) * 100); height: calc(var(--u) * 76.46);
-        margin: calc(var(--u) * -15.6) auto 0; left: calc(var(--u) * 10.99); }
+    .pricing > .wrap { --u: min(calc(min(1200px, 100cqw - 48px) / 100), calc(88vh / var(--zf, 1) / 60.86)); width: calc(var(--u) * 100); height: calc(var(--u) * 76.46);
+        margin: calc(var(--u) * -15.6) auto 0; }
     .steps { padding-top: 0; }
 }
 .sgrid { gap: 16px; background: #f5f5f7; border-radius: 28px; }
@@ -1006,9 +1006,13 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 
 /* Footer, as on the new Ente landing (Rahul 2 Dec): dark, the headline and the link grid on top, the community call
    on the left and the crowd of ducks rising from the foot on the right. */
-.efoot { position: relative; margin-top: 96px; overflow: hidden; color: #fff; background: #2c2c2c; border-radius: min(54px, 3.73vw) min(54px, 3.73vw) 0 0; }
-.efoot::before { content: ""; position: absolute; inset: 0; background: url(img/footer/footer-bg.webp) 50% / cover no-repeat; opacity: .5; pointer-events: none; }
-.efoot-in { position: relative; width: min(1200px, calc(100% - 48px)); margin: 0 auto; min-height: min(100vh, 900px); box-sizing: border-box; padding: clamp(96px, 14vh, 160px) 0 0;
+.closing > .wrap { padding-bottom: 96px; } /* the room above the footer lives in the shelf block, so its bottom is the curtain's edge */
+/* Curtain up, as on the new Ente landing (Rahul 2 Dec): the footer sticks to the foot of the screen while the shelf
+   block slides up off it. The page above is see-through green, so instead of covering the footer it is clipped to
+   start at the shelf block's bottom edge (script "Footer curtain"). */
+.efoot { position: sticky; bottom: 0; margin-top: 0; overflow: hidden; color: #fff; background: #2c2c2c; border-radius: min(54px, 3.73vw) min(54px, 3.73vw) 0 0; }
+.efoot::before { content: ""; position: absolute; inset: -32px 0; background: url(img/footer/footer-bg.webp) 50% calc(50% + var(--pby, 0px)) / cover no-repeat; opacity: .5; pointer-events: none; }
+.efoot-in { position: relative; transform: translateY(var(--fsh, 0px)); width: min(1200px, calc(100% - 48px)); margin: 0 auto; min-height: min(100vh, 900px); box-sizing: border-box; padding: clamp(96px, 14vh, 160px) 0 0;
     display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); gap: clamp(72px, 10vh, 120px) clamp(32px, 4vw, 72px); font-family: Outfit, sans-serif; }
 .efoot-head { grid-area: 1 / 1; margin: 0; max-width: 14ch; font-size: clamp(32px, 3.2vw, 46px); font-weight: 700; line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
 .emoji-pop { display: inline-block; font-size: 1.15em; line-height: 1; vertical-align: -.08em; transition: rotate .4s var(--out), scale .4s var(--out); }
@@ -1022,10 +1026,10 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 .efoot-comm strong { display: block; margin-top: 8px; font-size: clamp(18px, 1.4vw, 22px); font-weight: 600; color: rgba(255, 255, 255, .6); }
 .efoot-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 205px; min-height: 54px; margin-top: 24px; padding: 0 24px; border-radius: 999px; background: #5865f2; color: #fff; font-size: 18px; font-weight: 500; transition: background-color .3s, translate .18s; }
 .efoot-btn:hover { background: #4a56e0; translate: 0 -2px; }
-.efoot-art { grid-area: 2 / 1 / 4 / 3; place-self: end; position: relative; z-index: 1; width: auto; max-width: 78%; height: min(52vh, 560px); margin: 0 2% -1px 0; object-fit: contain; transform-origin: 50% 100%; transition: transform .5s var(--out); }
-@media (hover: hover) and (pointer: fine) { .efoot-art:hover { transform: scale(1.02, .985); } }
+.efoot-art { grid-area: 2 / 1 / 4 / 3; place-self: end; position: relative; z-index: 1; width: auto; max-width: 78%; height: min(52vh, 560px); margin: 0 2% -1px 0; object-fit: contain; transform-origin: 50% 100%;
+    transform: translateY(var(--es, 0px)) rotate(var(--er, 0deg)) scale(var(--ex, 1), var(--ey, 1)); } /* the ducks stretch like jelly under the mouse (script "Footer curtain") */
 @media (max-width: 900px) {
-    .efoot { margin-top: 64px; }
+    .closing > .wrap { padding-bottom: 64px; }
     .efoot-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; padding-top: 72px; gap: 40px; }
     .efoot-head { grid-area: auto; max-width: 18ch; font-size: 30px; line-height: 1.1; }
     .efoot-nav { grid-area: auto; grid-template-columns: 133px auto; grid-template-rows: repeat(5, auto); gap: 15px 0; font-size: 20px; }
@@ -2162,6 +2166,60 @@ readingBook(document.querySelector('.offer .vis'), false);
         L.classList.add('on'); if (!raf) raf = requestAnimationFrame(step);
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', function () { L.classList.remove('on'); });
+})();
+</script>
+<script>
+/* Footer curtain, ported from the new Ente landing. The footer is sticky at the foot of the screen (CSS); here it is
+   clipped so it only shows below the shelf block's bottom edge, which reads as the page lifting off it. A footer
+   taller than the screen (phones) is shifted down so its top shows first and it settles as the page ends. The
+   background drifts a little, and the ducks wobble under the mouse with a small spring. */
+(function () {
+    var f = document.querySelector('.efoot'), inner = f && f.querySelector('.efoot-in'), lid = document.querySelector('.closing > .wrap');
+    if (!f || !inner || !lid) return;
+    var de = document.documentElement, raf = 0;
+    function draw() {
+        raf = 0;
+        var z = window.ZF || 1, r = f.getBoundingClientRect(), cut = (lid.getBoundingClientRect().bottom - r.top) / z;
+        f.style.clipPath = cut > 0.5 ? 'inset(' + Math.ceil(cut) + 'px 0 0 0)' : '';
+        var over = Math.max(0, f.offsetHeight - de.clientHeight / z), left = (de.scrollHeight - de.clientHeight - scrollY) / z;
+        inner.style.setProperty('--fsh', Math.round(Math.min(Math.max(left, 0), over)) + 'px');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var mid = (r.top + r.height / 2) / z, vh = innerHeight / z;
+            f.style.setProperty('--pby', Math.max(-30, Math.min(30, (vh / 2 - mid) * .02)).toFixed(2) + 'px');
+        }
+    }
+    function ask() { raf = raf || requestAnimationFrame(draw); }
+    draw();
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(ask).observe(document.body);
+
+    var art = f.querySelector('.efoot-art');
+    if (!art || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var st = { ex: 1, ey: 1, es: 0, er: 0, vx: 0, vy: 0, vs: 0, vr: 0 }, on = false, side = 0, mvx = 0, mvy = 0, lx = 0, ly = 0, lt = 0, last = 0, loop = 0;
+    function clamp(v, a, b) { return Math.min(Math.max(v, a), b); }
+    function spring(k, v, to, n) { st[v] += (to - st[k]) * .105 * n; st[v] *= Math.pow(.79, n); st[k] += st[v] * n; }
+    function tick(t) {
+        var n = last ? clamp((t - last) / 16.667, .5, 2) : 1; last = t;
+        mvx *= Math.pow(.8, n); mvy *= Math.pow(.8, n);
+        var y = clamp(mvy / 1.35, -1, 1), x = clamp(mvx / 1.35, -1, 1), up = Math.max(y, 0), dn = Math.min(y, 0);
+        var ty = on ? 1.055 + up * .065 + dn * .04 : 1, tx = on ? .97 - up * .03 - dn * .02 : 1, ts = on ? -4 + y * 7 : 0, tr = on ? side * .72 + x * .42 : 0;
+        spring('ey', 'vy', ty, n); spring('ex', 'vx', tx, n); spring('es', 'vs', ts, n); spring('er', 'vr', tr, n);
+        var done = Math.abs(mvx) < .002 && Math.abs(mvy) < .002 && Math.abs(st.ex - tx) < 4e-4 && Math.abs(st.ey - ty) < 4e-4 && Math.abs(st.es - ts) < .04 && Math.abs(st.er - tr) < .004;
+        if (done) { st.ex = tx; st.ey = ty; st.es = ts; st.er = tr; }
+        art.style.setProperty('--ex', st.ex.toFixed(4)); art.style.setProperty('--ey', st.ey.toFixed(4));
+        art.style.setProperty('--es', st.es.toFixed(2) + 'px'); art.style.setProperty('--er', st.er.toFixed(3) + 'deg');
+        if (done) { loop = 0; last = 0; return; }
+        loop = requestAnimationFrame(tick);
+    }
+    function go() { loop = loop || requestAnimationFrame(tick); }
+    function where(e) { var b = art.getBoundingClientRect(); side = clamp((e.clientX - b.left) / Math.max(b.width, 1) * 2 - 1, -1, 1); }
+    art.addEventListener('pointerenter', function (e) { on = true; where(e); lx = e.clientX; ly = e.clientY; lt = performance.now(); st.vy += .018; st.vx -= .009; go(); });
+    art.addEventListener('pointermove', function (e) {
+        var t = performance.now(), d = Math.max(t - lt, 8);
+        mvx = clamp((e.clientX - lx) / d, -2.4, 2.4); mvy = clamp((e.clientY - ly) / d, -2.4, 2.4); lx = e.clientX; ly = e.clientY; lt = t; where(e); go();
+    });
+    art.addEventListener('pointerleave', function () { on = false; side = 0; st.vy -= .012; st.vx += .006; go(); });
 })();
 </script>
 </body>
