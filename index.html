@@ -1126,10 +1126,15 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 /* Try-out (Rahul 2 Dec: "try a version where we pull the book up by 10% and give button - make your book, after the
    copy"): once the book is full it rises a tenth of a screen, and a Make your book button comes in under the size line */
 @media (min-width: 901px) {
-    .anim .opener .bookstage { transition: translate 1s var(--out); }
-    .anim .opener .bookstage.full { translate: 0 calc(var(--pg) * .2 - 10vh / var(--zf, 1)); }
-    .anim .opener .bookstage.full ~ .colophon { top: calc(-10vh / var(--zf, 1)); }
+    .anim .opener .bookstage { transition: translate 1s var(--out), scale 1s var(--out); transform-origin: 50% 0; }
+    .anim .opener .bookstage.full { translate: 0 calc(var(--pg) * .2 - 10vh / var(--zf, 1)); scale: var(--fs, 1); }
+    .anim .opener .bookstage.full ~ .colophon { top: calc(-10vh / var(--zf, 1) - var(--fit, 0px)); }
 }
+/* the size line, price and button must sit on screen and read clearly on the bright green (Rahul 2 Dec: "in my monitor
+   the button and text are hard to see"): when the button would run off the bottom, --fit lifts the lines and --fs
+   shrinks the finished book from its top edge by the same amount (set by the script after the hero), and a soft dark glow lifts the white type off the green */
+.anim .opener .colophon { text-shadow: 0 1px 14px rgba(5, 60, 18, .45); }
+.anim .opener .colophon .btn { box-shadow: 0 8px 24px rgba(5, 60, 18, .28); text-shadow: none; }
 .opener .colophon.hcta { margin-top: 22px; }
 /* the price beside the button (Rahul 2 Dec: "can we mention this also here"): the same white $99 and yellow hand-lettered
    "free shipping!" as Pricing, on one line with the button, so the book keeps its size and place */
@@ -1730,6 +1735,7 @@ readingBook(document.querySelector('.offer .vis'), false);
             var es = anim ? ease(Math.min(1, Math.max(0, (p - d.order * .14) / .5))) : 1;
             stickTick(d, es, now, dt); if (d.moving) moving = true; all = all && !!d.in;
         });
+        if (all && !stage.classList.contains('full')) requestAnimationFrame(fitEnd);
         stage.classList.toggle('full', all);
         armed = true;
         if (p !== target || moving) raf = requestAnimationFrame(tick); else tick.last = 0;
@@ -1801,6 +1807,21 @@ readingBook(document.querySelector('.offer .vis'), false);
         if (e.isIntersecting) s.classList.add('in'); else if (e.boundingClientRect.top > 0) s.classList.remove('in');
     }); }, { threshold: .12 }).observe(s);
 })();
+</script>
+<script>
+/* Keep the finished hero on screen: if the Make your book row would end within 40px of the bottom of the window
+   (tall books on wide but short screens), lift the lines by the difference and shrink the book from its top edge to match, so nothing runs off either edge. */
+function fitEnd() {
+    var o = document.querySelector('.opener'), c = document.querySelector('.opener .hcta');
+    if (!o || !c || !matchMedia('(min-width: 901px)').matches) return;
+    var z = window.ZF || 1, old = parseFloat(getComputedStyle(o).getPropertyValue('--fit')) || 0;
+    var ty = parseFloat((getComputedStyle(c).translate || '0 0').split(' ')[1]) || 0;  /* still sliding in: use where it ends */
+    var bottom = c.getBoundingClientRect().bottom / z - ty + old, room = innerHeight / z - 40;
+    var st = document.querySelector('.opener .bookstage'), h = st.getBoundingClientRect().height / z / (parseFloat(getComputedStyle(o).getPropertyValue('--fs')) || 1);
+    var fit = Math.max(0, Math.min(bottom - room, .25 * h));  /* the book shrinks at most a quarter */
+    o.style.setProperty('--fit', Math.round(fit) + 'px'); o.style.setProperty('--fs', ((h - fit) / h).toFixed(3));
+}
+addEventListener('resize', function () { requestAnimationFrame(fitEnd); });
 </script>
 <script>
 /* The nav is clear over the green opener and gets its paper back on the cream sections below.
