@@ -636,6 +636,8 @@ details p { padding: 0 24px 24px; color: var(--muted); max-width: calc(36em + 48
 .sf, .sb { position: absolute; top: 0; bottom: 0; left: -1px; width: calc(100% + 3px); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .sb { transform: rotateY(180deg); visibility: hidden; } /* a still page shows its front; WebKit drew the back over it (each turn sets this itself) */
 .pp, .pa { position: absolute; top: 0; height: 100%; width: calc((100% - 3px) * var(--ns, 6)); }
+.offer .flipbook .spread { will-change: transform; } /* the book stays on one draw path all the time, so it does not shift a fraction of a pixel when a turned page lands (Rahul 2 Dec: "jitter everytime the page settles in") */
+.offer .flipbook .leaf { transform: translateZ(0); transition: box-shadow .5s ease; } /* still pages drawn like the turning ones; the page block edge eases to its new thickness */
 .offer .flipbook { --ns: 12; } /* twice the strips here, so the deeper bend is a smooth curve, not facets (Rahul 2 Dec: "make this smooth") */ /* (100% - 3px) is one strip */
 .pp { container-type: inline-size; }
 .flipbook .pa { background: linear-gradient(155deg, #fff 38%, #fbfaf6 75%, #f6f4ef); }
@@ -819,7 +821,7 @@ nav.on-foot .brand { transform: translateY(-9px) scale(.72); } /* the stacked lo
     .pricing .offer .vis { position: absolute; left: -19cqw; top: 31.5cqw; width: 76cqw; rotate: -11.1deg; } /* a clear gap to the facts (Rahul 2 Dec: "more spacing here") */
     .pricing .odet { position: absolute; left: 68.17cqw; top: 30cqw; /* lower, the button level with the book's bottom corner (Rahul 2 Dec) */ width: 31.8cqw; gap: 0; }
     .pricing .odet h3 { font: 700 3.33cqw/1.05 Outfit, sans-serif; letter-spacing: -.02em; color: #0e4420; }
-    .pricing .odet .price { margin-top: .4cqw; font: 700 9.17cqw/1 Outfit, sans-serif; letter-spacing: -.02em; color: #fff; }
+    .pricing .odet .price { margin-top: 1.5cqw; /* more room under the title (Rahul 2 Dec) */ font: 700 9.17cqw/1 Outfit, sans-serif; letter-spacing: -.02em; color: #fff; }
     .pricing .odet .price { white-space: nowrap; }
     .pricing .odet .price small { margin-left: .6cqw; font: 400 3.3cqw/1 "Gochi Hand", cursive; letter-spacing: 0; display: inline-block; rotate: -3deg; /* Gochi Hand (Rahul 2 Dec) */ color: #e6ff79; /* logo "photobook" yellow (Rahul 2 Dec) */ }
     .pricing .odet ul { margin-top: 2.6cqw; }
@@ -1108,7 +1110,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
     .pricing .offer .vis { width: calc(100% + 40px); margin: 0 -20px 0 -36px; rotate: -6deg; }
     .pricing .odet { gap: 0; }
     .pricing .odet h3 { font: 700 30px/1.05 Outfit, sans-serif; letter-spacing: -.02em; color: #0e4420; }
-    .pricing .odet .price { margin-top: 6px; font: 700 64px/1 Outfit, sans-serif; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
+    .pricing .odet .price { margin-top: 16px; font: 700 64px/1 Outfit, sans-serif; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
     .pricing .odet .price small { margin-left: 10px; font: 400 26px/1 "Gochi Hand", cursive; letter-spacing: 0; display: inline-block; rotate: -3deg; color: #e6ff79; }
     .pricing .odet ul { margin-top: 16px; }
     .pricing .odet li { position: relative; padding: 3px 0 3px 16px; border: 0; font: 500 16px/24px Outfit, sans-serif; color: #1d1d1f; }
