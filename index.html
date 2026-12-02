@@ -1126,7 +1126,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 /* Try-out (Rahul 2 Dec: "try a version where we pull the book up by 10% and give button - make your book, after the
    copy"): once the book is full it rises a tenth of a screen, and a Make your book button comes in under the size line */
 @media (min-width: 901px) {
-    .anim .opener .bookstage { transition: translate 1s var(--out), scale 1s var(--out); transform-origin: 50% 0; }
+    .anim .opener .bookstage { transition: translate 1.4s cubic-bezier(.25, .1, .25, 1), scale 1.6s cubic-bezier(.25, .1, .25, 1); transform-origin: 50% 0; } /* the thump runs on transform, so it never cuts across this slow shrink (Rahul 2 Dec: "make it smooth") */
     .anim .opener .bookstage.full { translate: 0 calc(var(--pg) * .2 - 10vh / var(--zf, 1)); scale: var(--fs, 1); }
     .anim .opener .bookstage.full ~ .colophon { top: calc(-10vh / var(--zf, 1) - var(--fit, 0px)); }
 }
@@ -2133,7 +2133,7 @@ addEventListener('resize', function () { requestAnimationFrame(fitEnd); });
         /* the impact: a quick flash of light out of the book and a small thump of the book itself as the last print lands */
         var fl = hx.createRadialGradient(0, 0, 0, 0, 0, 1); fl.addColorStop(0, 'rgba(255,255,235,.9)'); fl.addColorStop(.35, 'rgba(240,255,200,.45)'); fl.addColorStop(1, 'rgba(240,255,200,0)');
         items.push({ t: 0, d: 420, e: bez(.1, .8, .3, 1), hi: true, f: function (q, e) { var sc = Math.max(r.width, r.height) * (.35 + .9 * e); q.save(); q.globalAlpha = 1 - e; q.translate(c[0], c[1]); q.scale(sc * 1.2, sc * .8); q.fillStyle = fl; q.beginPath(); q.arc(0, 0, 1, 0, 6.2832); q.fill(); q.restore(); } });
-        stage.animate([{ scale: '1' }, { scale: '1.018', offset: .25 }, { scale: '1' }], { duration: 420, easing: 'cubic-bezier(.2, .7, .3, 1)' });
+        stage.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.018)', offset: .25 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.2, .7, .3, 1)' });
         run(bx, items, lo, hi, function () { clearTimeout(swap); B.classList.add('greened'); if (box === bx) box = null; bx.remove(); });
     }
     /* scrolling back up (Rahul 2 Dec: "on scroll back make it white again"): the green draws back into the book the
