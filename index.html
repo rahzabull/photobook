@@ -740,6 +740,28 @@ body, nav:not(.on-green), .steps, .pricing { background-image: url(img/paper-lin
     html:not(.anim) .opener { --pg: min(calc((100vw - 32px) / 2.32), 300px); --tilt: 0; }
     html:not(.anim) .opener .hflip ~ .colophon, html:not(.anim) .opener .colophon { margin-top: calc(24px + var(--pg) * .23); }
 }
+/* One green, top to bottom (Rahul 2 Dec: "make it same green across website"): the hero green and its fixed dots
+   carry on behind every section and the nav, the brand green is the same green, and the paper texture is off.
+   Words that sit straight on the green turn white; cards keep their own light backgrounds and dark text. */
+:root { --green: #17b02f; --green-hover: #139a28; --g-dots: radial-gradient(circle, rgba(255, 255, 255, .12) 1px, transparent 1.6px) 50% 50% / 24px 24px fixed; }
+body { background: var(--g-dots), #17b02f; background-blend-mode: normal; }
+.opener, .steps, .pricing, nav, nav:not(.on-green), nav.on-white { background: transparent; background-image: none; }
+nav:not(.on-green), nav.on-white { background: #17b02f; }
+nav.on-green { background: transparent; }
+.mat { display: none; }
+.opener .glow { box-shadow: none; } /* its edge shading stopped at the foot of the hero as a dark band once the green ran on below */
+nav .brand img { filter: brightness(0) invert(1); }
+nav .brand span { color: var(--yellow); }
+nav .btn, .closing .btn, .faq-intro .btn { background: #fff; color: #17130F; }
+nav .btn:hover, .closing .btn:hover, .faq-intro .btn:hover { background: #fff8e6; }
+.voices > .wrap > h2, .steps > .wrap > h2, .pricing > .wrap > h2, .faq-intro, .faq-intro *, .closing-copy, .closing-copy * { color: #fff; }
+.faq-intro a { color: #fff; text-decoration: underline; }
+.faq summary { color: #fff; }
+.faq details { border-bottom-color: rgba(255, 255, 255, .28); }
+.faq details[open] summary { color: var(--ink); }
+.closing { border-top-color: rgba(255, 255, 255, .28); }
+.closing-art .shelf { mix-blend-mode: normal; border-radius: 16px; }
+.foot { background: #17b02f; }
 </style>
 </head>
 <body>
