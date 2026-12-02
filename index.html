@@ -762,6 +762,10 @@ nav .btn:hover, .closing .btn:hover, .faq-intro .btn:hover { background: #fff8e6
 .closing { border-top-color: rgba(255, 255, 255, .28); }
 .closing-art .shelf { mix-blend-mode: normal; border-radius: 16px; }
 .foot { background: #17b02f; }
+/* the size line comes in once the book is complete (Rahul 2 Dec): a soft fade and rise after the last print's white edge
+   has melted; it leaves at once if the prints lift off again */
+.anim .opener .colophon { opacity: 0; translate: 0 10px; transition: opacity .2s ease, translate .2s ease; }
+.anim .opener .bookstage.full ~ .colophon { opacity: 1; translate: 0 0; transition: opacity .8s var(--out) 1s, translate .8s var(--out) 1s; }
 </style>
 </head>
 <body>
