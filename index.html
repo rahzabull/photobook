@@ -1559,8 +1559,25 @@ readingBook(document.querySelector('.offer .vis'), false);
                 { transform: 'translate(' + Math.cos(aa) * dd + 'px,' + Math.sin(aa) * dd + 'px) scale(1.4)', opacity: 0 }],
                 { duration: rnd(1600, 2800), delay: rnd(0, 500), easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
         }
+        /* the stars (Rahul 2 Dec: "add few stars along with the animation"): four-point sparkles round the book, each
+           grows in with a slow turn, glows, and shrinks away, one after another; never on the book itself */
+        var svg = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#fffdf2" d="M20 0C21.2 12.4 27.6 18.8 40 20 27.6 21.2 21.2 27.6 20 40 18.8 27.6 12.4 21.2 0 20 12.4 18.8 18.8 12.4 20 0Z"/></svg>') + "\")";
+        for (var q = 0; q < 14; q++) {
+            var side = q % 4, sx, sy, m = Math.min(W, H) * .06;
+            if (side === 0) { sx = rnd(r.left - m * 2, r.right + m * 2); sy = rnd(Math.max(m, r.top - m * 3), r.top - m * .5); }
+            else if (side === 1) { sx = rnd(r.right + m * .6, Math.min(W - m, r.right + m * 4)); sy = rnd(r.top, r.bottom); }
+            else if (side === 2) { sx = rnd(Math.max(m, r.left - m * 4), r.left - m * .6); sy = rnd(r.top, r.bottom); }
+            else { sx = Math.random() < .5 ? rnd(r.left - m * 2, r.left + r.width * .25) : rnd(r.right - r.width * .25, r.right + m * 2); sy = rnd(r.bottom + m * 1.4, Math.min(H - m * .5, r.bottom + m * 3.5)); } /* not under the middle, where the size line comes in */
+            var ss = rnd(22, 52), st = document.createElement('i');
+            st.style.cssText = 'width:' + ss + 'px;height:' + ss + 'px;margin-left:' + (sx - ss / 2) + 'px;margin-top:' + (sy - ss / 2) + 'px;border-radius:0;background:' + svg + ' center/contain no-repeat;filter:drop-shadow(0 0 ' + ss * .35 + 'px rgba(255,255,220,.9));z-index:2';
+            bx.appendChild(st);
+            var rr = rnd(-30, 30);
+            st.animate([{ transform: 'rotate(' + rr + 'deg) scale(0)', opacity: 0 }, { transform: 'rotate(' + (rr + 45) + 'deg) scale(1)', opacity: 1, offset: .4 },
+                { transform: 'rotate(' + (rr + 90) + 'deg) scale(0)', opacity: 0 }],
+                { duration: rnd(1100, 1600), delay: 450 + q * 110 + rnd(0, 250), easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'both' });
+        }
         /* the tide: the page green rises softly through everything and settles; its solid core reaches every corner */
-        var t = cloud(bx, R * 3.4, R * 3.4, PAGE, c[0], c[1], .62);
+        var t = cloud(bx, R * 3.4, R * 3.4, PAGE, c[0], c[1], .62); t.style.zIndex = 1;
         var settle = t.animate([{ transform: 'scale(.15)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
             { duration: 2600, delay: 600, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'both' });
         /* the words and the nav turn white once the colour is behind them */
