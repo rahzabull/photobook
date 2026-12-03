@@ -1076,8 +1076,8 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 .efoot-nav a { color: rgba(255, 255, 255, .62); transition: color .3s; }
 .efoot-nav a:hover { color: #fff; }
 .efoot-side { position: relative; align-self: end; display: flex; flex-direction: column; align-items: flex-end; }
-.efoot-btn { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 40px; margin: 0 0 -6px; padding: 0 18px; border-radius: 999px; background: #5865f2; color: #fff; font-size: 15px; font-weight: 500; transition: background-color .3s, translate .18s; }
-.efoot-btn small { font-size: 13px; color: rgba(255, 255, 255, .7); }
+.efoot-btn { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; height: 30px; margin: 0 0 14px; padding: 0 13px; border-radius: 999px; background: #5865f2; color: #fff; font-size: 13px; font-weight: 500; transition: background-color .3s, translate .18s; }
+.efoot-btn small { font-size: 11.5px; color: rgba(255, 255, 255, .7); }
 .efoot-btn:hover { background: #4a56e0; translate: 0 -2px; }
 .efoot-art { position: relative; z-index: 1; display: block; height: 190px; width: auto; margin: 0 0 -1px; transform-origin: 50% 100%;
     transform: translateY(var(--es, 0px)) rotate(var(--er, 0deg)) scale(var(--ex, 1), var(--ey, 1)); } /* the ducks stretch like jelly under the mouse (script "Footer curtain") */
@@ -1091,6 +1091,20 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
     .efoot-art { height: 150px; }
     .efoot-base { flex-direction: column; gap: 4px; }
 }
+
+
+/* a soft bobbing arrow at the foot of the finished hero, so people know the page goes on (Rahul 3 Dec: "bouncing arrow
+   representing there's more"). It sits at the bottom of the screen: the pin's top is (screen - nav - pin) / 2 down. */
+.hmore { display: none; }
+@media (min-width: 901px) {
+    .anim .opener .hmore { display: grid; place-items: center; position: absolute; left: 50%; top: calc((var(--sv) - var(--nav) + var(--pinh)) / 2 - 46px); width: 36px; height: 36px; margin-left: -18px; border-radius: 50%;
+        color: #fff; opacity: 0; translate: 0 10px; transition: opacity .8s var(--out), translate .8s var(--out); pointer-events: none; z-index: 7; }
+    .anim .opener .hmore svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 8px rgba(5, 60, 18, .45)); animation: hbob 1.8s cubic-bezier(.45, 0, .55, 1) infinite; }
+    .anim .opener .bookstage.full ~ .hmore { opacity: .9; translate: 0 0; pointer-events: auto; transition-delay: 2.4s; }
+    .anim .opener .hmore:hover { opacity: 1; }
+}
+@keyframes hbob { 0%, 100% { translate: 0 -4px; } 50% { translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) { .hmore svg { animation: none; } }
 
 /* closing a card: the answer fades out as the card folds and the question eases from ink back to white, together
    with the card going from white to glass, so nothing snaps (Rahul 2 Dec: "the copy fading very abruptly") */
@@ -1217,6 +1231,7 @@ html:not(.anim) .opener .colophon.hcta { display: none; }
         </div>
         <div class="hflip flipbook" aria-hidden="true"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt=""></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:37.870"><img src="img/delhi-trip.jpg" alt=""></div><div class="ph" style="--x:50.226;--y:50.226;--w:37.870;--h:37.870"><img src="img/delhi-selfie.jpg" alt=""></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt=""></div><div class="lcap">New Delhi</div></div></div></div>
         <p class="colophon hcta"><span class="hprice">$99<small>free shipping!</small></span><a class="btn" href="#start">Make your book<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></a></p>
+        <a class="hmore" href="#how" aria-label="Scroll to How it works"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></a>
     </div>
 </div>
 </div>
