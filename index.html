@@ -1841,14 +1841,14 @@ readingBook(document.querySelector('.offer .vis'), false);
     function rect(b) { var r = b.el.getBoundingClientRect(), z = window.ZF || 1; return { l: r.left / z, t: r.top / z, w: r.width / z, h: r.height / z }; }
     function hit() {
         var sp = Math.hypot(mvx, mvy);
-        if (sp < 6) return;  /* a slow cursor just passes over; a swipe hits */
+        if (sp < 3) return;  /* a slow cursor just passes over; a normal swipe hits */
         var now = performance.now(), woke = false;
         B.forEach(function (b) {
             if (now < b.cool) return;
             var r = rect(b);
             if (mx < r.l || mx > r.l + r.w || my < r.t || my > r.t + r.h) return;
             var f = Math.min(sp, 30) / sp, cx = r.l + r.w / 2, cy = r.t + r.h / 2;
-            b.vx += mvx * f * .25; b.vy += mvy * f * .25;
+            b.vx += mvx * f * .35; b.vy += mvy * f * .35;
             b.va += ((mx - cx) * mvy - (my - cy) * mvx) * f / (r.w * r.h) * 7;  /* torque: the lever arm crossed with the push */
             b.va = Math.max(-.3, Math.min(.3, b.va)); b.cool = now + 250; woke = true;
         });
