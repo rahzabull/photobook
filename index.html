@@ -161,7 +161,7 @@ html:not(.anim) .bookpin { position: relative; top: 0; height: auto; }
     background: linear-gradient(90deg, rgba(255, 251, 242, 0) 6%, rgba(255, 251, 242, .05) 16%, rgba(255, 251, 242, .85) 28%, rgba(255, 251, 242, .85) 31%,
         rgba(255, 251, 242, .05) 42%, rgba(255, 251, 242, 0) 52%, rgba(255, 251, 242, 0) 64%, rgba(255, 251, 242, .45) 68%, rgba(255, 251, 242, 0) 72%); }
 .opener .print { --b: 0px; --ir: 0px; }
-.opener .stk { position: absolute; inset: 0; background: #fff; border-radius: inherit;
+.opener .stk { transform-origin: 50% 50%; position: absolute; inset: 0; background: #fff; border-radius: inherit;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
 .opener .stk img { position: absolute; left: var(--b); top: var(--b); width: calc(100% - 2 * var(--b)); height: calc(100% - 2 * var(--b)); border-radius: var(--ir); }
 .anim .opener .pg .cap { opacity: 0; translate: 0 4px; transition: opacity .6s var(--out), translate .6s var(--out); }
@@ -1820,6 +1820,73 @@ readingBook(document.querySelector('.offer .vis'), false);
 })();
 </script>
 <script>
+/* Swat the photos (Rahul 3 Dec: "if I go hit the photos, them moving with real physics"). While the prints lie on the
+   desk at the top of the page, a fast cursor that runs into one shoves it: it takes the cursor's speed, spins by where
+   it was struck (off-centre hits turn it), slides with friction, bounces off the screen edges and other prints, then
+   drifts back to its spot so the scroll story still lands it in the book. The shove rides on the print's CSS
+   translate and its sticker's rotate, so the scroll script's own transform is never touched. */
+(function () {
+    var html = document.documentElement;
+    if (!html.classList.contains('anim') || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var prints = [].slice.call(document.querySelectorAll('.opener .print'));
+    if (!prints.length) return;
+    var B = prints.map(function (el) { return { el: el, x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, cool: 0 }; });
+    var mx = -1e4, my = -1e4, mvx = 0, mvy = 0, lt = 0, loop = 0, last = 0;
+    function live() { return scrollY / (window.ZF || 1) < 30; }  /* only while the prints are still on the desk */
+    addEventListener('mousemove', function (e) {
+        var z = window.ZF || 1, t = performance.now(), x = e.clientX / z, y = e.clientY / z;
+        if (lt) { var dt = Math.max(8, t - lt); mvx = mvx * .4 + (x - mx) / dt * 16.7 * .6; mvy = mvy * .4 + (y - my) / dt * 16.7 * .6; }
+        mx = x; my = y; lt = t;
+        if (live()) hit();
+    }, { passive: true });
+    function rect(b) { var r = b.el.getBoundingClientRect(), z = window.ZF || 1; return { l: r.left / z, t: r.top / z, w: r.width / z, h: r.height / z }; }
+    function hit() {
+        var sp = Math.hypot(mvx, mvy);
+        if (sp < 6) return;  /* a slow cursor just passes over; a swipe hits */
+        var now = performance.now(), woke = false;
+        B.forEach(function (b) {
+            if (now < b.cool) return;
+            var r = rect(b);
+            if (mx < r.l || mx > r.l + r.w || my < r.t || my > r.t + r.h) return;
+            var f = Math.min(sp, 60) / sp, cx = r.l + r.w / 2, cy = r.t + r.h / 2;
+            b.vx += mvx * f * .85; b.vy += mvy * f * .85;
+            b.va += ((mx - cx) * mvy - (my - cy) * mvx) * f / (r.w * r.h) * 60;  /* torque: the lever arm crossed with the push */
+            b.cool = now + 120; woke = true;
+        });
+        if (woke && !loop) { last = 0; loop = requestAnimationFrame(tick); }
+    }
+    function tick(t) {
+        var n = last ? Math.min(2.5, (t - last) / 16.7) : 1; last = t;
+        var W = innerWidth / (window.ZF || 1), H = innerHeight / (window.ZF || 1), on = live(), busy = false;
+        B.forEach(function (b, i) {
+            var k = on ? .006 : .08, fr = Math.pow(on ? .955 : .8, n);
+            b.vx = (b.vx - b.x * k * n) * fr; b.vy = (b.vy - b.y * k * n) * fr;
+            b.va = (b.va - b.a * k * .7 * n) * Math.pow(on ? .95 : .8, n);
+            b.x += b.vx * n; b.y += b.vy * n; b.a += b.va * n;
+            /* the screen's edges are walls: bounce back with some of the speed lost */
+            var r = rect(b), bl = r.l, br = r.l + r.w, bt = r.t, bb = r.t + r.h;
+            var L = Math.min(4, bl - b.x), R = Math.max(W - 4, br - b.x), T = Math.min(4, bt - b.y), D = Math.max(H - 4, bb - b.y);  /* a print that already pokes past an edge at rest keeps that spot */
+            if (bl < L && b.vx < 0) { b.vx *= -.55; b.x += L - bl; }
+            if (br > R && b.vx > 0) { b.vx *= -.55; b.x -= br - R; }
+            if (bt < T && b.vy < 0) { b.vy *= -.55; b.y += T - bt; }
+            if (bb > D && b.vy > 0) { b.vy *= -.55; b.y -= bb - D; }
+            /* prints knock each other: a moving print passes some of its speed to one it runs into */
+            for (var j = i + 1; j < B.length; j++) {
+                var o = B[j], q = rect(o), ox = Math.min(br, q.l + q.w) - Math.max(bl, q.l), oy = Math.min(bb, q.t + q.h) - Math.max(bt, q.t);
+                if (ox <= 0 || oy <= 0) continue;
+                var rvx = b.vx - o.vx, rvy = b.vy - o.vy, dxc = (q.l + q.w / 2) - (bl + r.w / 2), dyc = (q.t + q.h / 2) - (bt + r.h / 2);
+                if (rvx * dxc + rvy * dyc <= 0) continue;  /* already moving apart */
+                if (ox < oy) { var ex = (rvx) * .5; b.vx -= ex; o.vx += ex; } else { var ey = (rvy) * .5; b.vy -= ey; o.vy += ey; }
+                o.va += (b.va - o.va) * .3;
+            }
+            b.el.style.translate = b.x.toFixed(1) + 'px ' + b.y.toFixed(1) + 'px';
+            var stk = b.el.querySelector('.stk'); if (stk) stk.style.rotate = b.a.toFixed(2) + 'deg';
+            if (Math.abs(b.x) + Math.abs(b.y) + Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.a) * 4 + Math.abs(b.va) * 4 > .05) busy = true;
+            else { b.x = b.y = b.vx = b.vy = b.a = b.va = 0; b.el.style.translate = ''; if (stk) stk.style.rotate = ''; }
+        });
+        loop = busy ? requestAnimationFrame(tick) : 0;
+    }
+})();
 /* Keep the finished hero on screen: if the Make your book row would end within 96px of the bottom of the window (room for the arrow)
    (tall books on wide but short screens), lift the lines by the difference and shrink the book from its top edge to match, so nothing runs off either edge. */
 function fitEnd() {
