@@ -1838,7 +1838,9 @@ addEventListener('resize', function () { requestAnimationFrame(fitEnd); });
 (function () {
     var m = document.querySelector('.opener .hmore'), pin = document.querySelector('.bookpin'), raf = 0;
     if (!m || !pin) return;
-    function place() { raf = 0; var z = window.ZF || 1; m.style.top = Math.round((innerHeight - pin.getBoundingClientRect().top) / z - 52) + 'px'; }
+    var op = document.querySelector('.opener');  /* the opener clips its children, and on some screens it ends above the window's foot */
+    function place() { raf = 0; var z = window.ZF || 1, foot = Math.min(innerHeight, op ? op.getBoundingClientRect().bottom : innerHeight);
+        m.style.top = Math.round((foot - pin.getBoundingClientRect().top) / z - 52) + 'px'; }
     function ask() { raf = raf || requestAnimationFrame(place); }
     place(); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
 })();
