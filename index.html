@@ -1029,14 +1029,7 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
    start at the shelf block's bottom edge (script "Footer curtain"). */
 .efoot { position: sticky; bottom: 0; margin-top: 0; overflow: hidden; color: #fff; background: #2c2c2c; border-radius: 0; /* square top corners (Rahul 2 Dec: "i dont want this getting curved") */ }
 .efoot::before { content: ""; position: absolute; inset: -32px 0; background: url(img/footer/footer-bg.webp) 50% calc(50% + var(--pby, 0px)) / cover no-repeat; opacity: .5; pointer-events: none; }
-.efoot-in { position: relative; transform: translateY(var(--fsh, 0px)); width: min(1200px, calc(100% - 48px)); margin: 0 auto; min-height: min(100vh, 900px); box-sizing: border-box; padding: clamp(96px, 14vh, 160px) 0 0;
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); gap: clamp(72px, 10vh, 120px) clamp(32px, 4vw, 72px); font-family: Outfit, sans-serif; }
-.efoot-head { grid-area: 1 / 1; margin: 0; max-width: 14ch; font-size: clamp(32px, 3.2vw, 46px); font-weight: 700; line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
 .emoji-pop { display: inline-block; font-size: 1.15em; line-height: 1; vertical-align: -.08em; transition: rotate .4s var(--out), scale .4s var(--out); }
-.efoot-head:hover .emoji-pop { rotate: -12deg; scale: 1.15; }
-.efoot-nav { grid-area: 1 / 2 / 3 / 3; display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column; align-content: start; gap: 14px 44px; font-size: clamp(18px, 1.4vw, 21px); font-weight: 500; line-height: 1.05; }
-.efoot-nav a { color: rgba(255, 255, 255, .72); transition: color .3s; }
-.efoot-nav a:hover { color: #fff; }
 /* Every fold is one screen tall with its content in the middle, so each scroll stop lands centred (Rahul 2 Dec:
    "this is not centerd, same with following folds"). Laptop with motion only, where the page moves fold by fold. */
 @media (min-width: 901px) {
@@ -1064,24 +1057,39 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
 .rv-js .closing-art .nextbook { transition: opacity .9s var(--out) .55s, translate 1.1s var(--out) .55s; }
 .rv-js .closing-art.in .nextbook:hover { transition: translate .6s var(--out); }
 .vsub { max-width: 52ch; margin: 16px 0 0; font: 500 clamp(15px, 1.1vw, 17px)/1.5 Outfit, sans-serif; color: rgba(255, 255, 255, .92); text-wrap: pretty; } /* Rahul's copy, 2 Dec */
-.efoot-logo { grid-area: 1 / 1; align-self: start; display: inline-block; width: fit-content; }
-.efoot-logo img { display: block; height: clamp(34px, 3vw, 46px); width: auto; filter: brightness(0) invert(1); }
-.efoot-comm { grid-area: 2 / 1; align-self: start; position: relative; z-index: 2; }
-.efoot-comm h2 { margin: 0; font-size: clamp(48px, 5vw, 74px); font-weight: 700; line-height: .9; letter-spacing: -.06em; color: #fff; }
-.efoot-comm p { margin: 16px 0 0; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.2; letter-spacing: -.04em; color: #fff; }
-.efoot-comm strong { display: block; margin-top: 8px; font-size: clamp(18px, 1.4vw, 22px); font-weight: 600; color: rgba(255, 255, 255, .6); }
-.efoot-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 205px; min-height: 54px; margin-top: 24px; padding: 0 24px; border-radius: 999px; background: #5865f2; color: #fff; font-size: 18px; font-weight: 500; transition: background-color .3s, translate .18s; }
-.efoot-btn:hover { background: #4a56e0; translate: 0 -2px; }
-.efoot-art { grid-area: 2 / 1 / 4 / 3; place-self: end; position: relative; z-index: 1; width: auto; max-width: 78%; height: min(52vh, 560px); margin: 0 2% -1px 0; object-fit: contain; transform-origin: 50% 100%;
-    transform: translateY(var(--es, 0px)) rotate(var(--er, 0deg)) scale(var(--ex, 1), var(--ey, 1)); } /* the ducks stretch like jelly under the mouse (script "Footer curtain") */
 @media (max-width: 900px) {
     .closing > .wrap { padding-bottom: 64px; }
-    .efoot-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; padding-top: 72px; gap: 40px; }
-    .efoot-head { grid-area: auto; max-width: 18ch; font-size: 30px; line-height: 1.1; }
-    .efoot-nav { grid-area: auto; grid-template-columns: 133px auto; grid-template-rows: repeat(5, auto); gap: 15px 0; font-size: 20px; }
-    .efoot-nav a { color: #fff; }
-    .efoot-comm { grid-area: auto; }
-    .efoot-art { grid-area: auto; width: calc(100% + 24px); max-width: none; height: auto; margin: 24px -12px 0; justify-self: center; }
+}
+
+/* Footer, small (Rahul 3 Dec: "undo the footer, can think of something better, and smaller"): one dark band
+   about a third of a screen tall. The photobook logo and the privacy line on the left with Ente's links in one row
+   under them, the ducks peeking up from the bottom right with a small Discord pill, and a thin bottom line. */
+.efoot-in { position: relative; transform: translateY(var(--fsh, 0px)); width: min(1200px, calc(100% - 48px)); margin: 0 auto; box-sizing: border-box; padding: 64px 0 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; font-family: Outfit, sans-serif; }
+.efoot-main { align-self: start; padding-bottom: 48px; }
+.efoot-logo { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+.efoot-logo img { height: 26px; width: auto; filter: brightness(0) invert(1); }
+.efoot-logo span { margin: 0 0 0 3px; font: 400 32px/1 "Gochi Hand", cursive; color: #e6ff79; }
+.efoot-head { margin: 22px 0 0; font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -.03em; }
+.efoot-head:hover .emoji-pop { rotate: -12deg; scale: 1.15; }
+.efoot-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; max-width: 560px; font-size: 15px; font-weight: 500; }
+.efoot-nav a { color: rgba(255, 255, 255, .62); transition: color .3s; }
+.efoot-nav a:hover { color: #fff; }
+.efoot-side { position: relative; align-self: end; display: flex; flex-direction: column; align-items: flex-end; }
+.efoot-btn { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 40px; margin: 0 0 -6px; padding: 0 18px; border-radius: 999px; background: #5865f2; color: #fff; font-size: 15px; font-weight: 500; transition: background-color .3s, translate .18s; }
+.efoot-btn small { font-size: 13px; color: rgba(255, 255, 255, .7); }
+.efoot-btn:hover { background: #4a56e0; translate: 0 -2px; }
+.efoot-art { position: relative; z-index: 1; display: block; height: 190px; width: auto; margin: 0 0 -1px; transform-origin: 50% 100%;
+    transform: translateY(var(--es, 0px)) rotate(var(--er, 0deg)) scale(var(--ex, 1), var(--ey, 1)); } /* the ducks stretch like jelly under the mouse (script "Footer curtain") */
+.efoot-base { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0 20px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 13px; color: rgba(255, 255, 255, .45); }
+@media (max-width: 900px) {
+    .efoot-in { grid-template-columns: minmax(0, 1fr); padding-top: 48px; }
+    .efoot-main { padding-bottom: 32px; }
+    .efoot-head { font-size: 22px; }
+    .efoot-nav { gap: 10px 18px; }
+    .efoot-side { align-items: center; }
+    .efoot-art { height: 150px; }
+    .efoot-base { flex-direction: column; gap: 4px; }
 }
 
 /* closing a card: the answer fades out as the card folds and the question eases from ink back to white, together
@@ -1312,10 +1320,16 @@ html:not(.anim) .opener .colophon.hcta { display: none; }
 
 <footer class="efoot" id="footer">
     <div class="efoot-in">
-        <p class="efoot-head">Privacy looks good on you. <span class="emoji-pop" aria-hidden="true">😉</span></p>
-        <div class="efoot-nav" role="navigation" aria-label="Footer"><a href="https://ente.com/">Products</a><a href="https://ente.com/features/">Features</a><a href="https://ente.com/architecture/">Technology</a><a href="https://ente.com/compare/">Compare</a><a href="https://ente.com/articles/">Articles</a><a href="https://shop.ente.com/">Shops</a><a href="https://ente.com/help">FAQ</a><a href="https://ente.com/contact/">Contact</a><a href="https://ente.com/#pricing">Pricing</a><a href="https://ente.com/blog/">Blog</a></div>
-        <div class="efoot-comm"><h2>community.</h2><p>Turns out privacy people<br>are pretty social.</p><strong>6k members</strong><a class="efoot-btn" href="https://discord.gg/z2YVKkycX3">Join Discord</a></div>
-        <img class="efoot-art" src="img/footer/ducky-and-team.svg" alt="Ente community ducks" width="1026" height="628" loading="lazy" decoding="async">
+        <div class="efoot-main">
+            <a class="efoot-logo" href="#start"><img src="img/ente-branding.svg" alt="ente"><span>photobook</span></a>
+            <p class="efoot-head">Privacy looks good on you. <span class="emoji-pop" aria-hidden="true">😉</span></p>
+            <div class="efoot-nav" role="navigation" aria-label="Footer"><a href="https://ente.com/">Products</a><a href="https://ente.com/features/">Features</a><a href="https://ente.com/architecture/">Technology</a><a href="https://ente.com/compare/">Compare</a><a href="https://ente.com/articles/">Articles</a><a href="https://shop.ente.com/">Shops</a><a href="https://ente.com/help">FAQ</a><a href="https://ente.com/contact/">Contact</a><a href="https://ente.com/#pricing">Pricing</a><a href="https://ente.com/blog/">Blog</a></div>
+        </div>
+        <div class="efoot-side">
+            <a class="efoot-btn" href="https://discord.gg/z2YVKkycX3">Join our Discord <small>6k members</small></a>
+            <img class="efoot-art" src="img/footer/ducky-and-team.svg" alt="Ente community ducks" width="1026" height="628" loading="lazy" decoding="async">
+        </div>
+        <div class="efoot-base"><span>© 2026 Ente</span><a href="https://ente.com/" style="color:inherit">ente.com</a></div>
     </div>
 </footer>
 </div>
