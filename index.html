@@ -892,17 +892,17 @@ nav.on-foot .brand { transform: translateY(-9px) scale(.72); } /* the stacked lo
 @media (max-width: 600px) { .vgrid { gap: 20px; } .vt.big { --r: -1.2deg; } .vq { --r: 1.2deg; } .vt.a { --r: -1deg; } .vt.pq { --r: 1.4deg; } }
 /* the hand-lettered headings write themselves in (Rahul 2 Dec: "can we animate this text in reveal"): the words are
    uncovered left to right like a pen moving along, then the yellow stroke under the key word is drawn */
-.rv-js .voices > .wrap > h2.hand[data-rv], .pricing.rv-on > .wrap > h2 { opacity: 1; translate: 0 0;
+.rv-js .voices > .wrap > h2.hand[data-rv] { opacity: 1; translate: 0 0;
     clip-path: inset(-30% 101% -30% -4%); transition: clip-path 1.2s cubic-bezier(.55, .1, .35, 1) .1s; }
-.rv-js .voices > .wrap > h2.hand[data-rv].in, .pricing.rv-on.in > .wrap > h2 { clip-path: inset(-30% -4% -30% -4%); }
+.rv-js .voices > .wrap > h2.hand[data-rv].in { clip-path: inset(-30% -4% -30% -4%); }
 .rv-js .voices > .wrap > h2.hand[data-rv]:not(.in) { rotate: -3deg; }
 /* every yellow underline draws the same way (Rahul 2 Dec: "make sure all the strokes are behaving same way"): the whole
    stroke is there, and a wipe uncovers it left to right. A dash trick on these stretched lines drew only part of them. */
 .youw svg { clip-path: inset(-200% -6% -200% -6%); }
 .rv-js .voices h2.hand .youw svg, .pricing.rv-on h2 .youw svg, .rv-js .faq-intro .youw svg { transition: clip-path .6s var(--out); }
 .rv-js .voices h2.hand:not(.in) .youw svg, .pricing.rv-on:not(.in) h2 .youw svg, .rv-js .faq-intro:not(.in) .youw svg { clip-path: inset(-200% 106% -200% -6%); }
-.rv-js .voices h2.hand.in .youw svg, .pricing.rv-on.in h2 .youw svg { transition: clip-path .7s var(--out) 1.15s; }
-.rv-js .faq-intro.in .youw svg { transition: clip-path .7s var(--out) .5s; }
+.rv-js .voices h2.hand.in .youw svg { transition: clip-path .7s var(--out) 1.15s; }
+.rv-js .faq-intro.in .youw svg, .pricing.rv-on.in h2 .youw svg { transition: clip-path .7s var(--out) .5s; }
 .jh .youw svg { clip-path: inset(-200% calc(var(--uw, 1) * 112% - 6%) -200% -6%); }
 .opener .album .btn { background: #17b02f; color: #fff; } /* green Import (Rahul 2 Dec) */
 .opener .album .btn:hover { background: #139a28; }
@@ -1820,19 +1820,28 @@ readingBook(document.querySelector('.offer .vis'), false);
 })();
 </script>
 <script>
-/* Keep the finished hero on screen: if the Make your book row would end within 40px of the bottom of the window
+/* Keep the finished hero on screen: if the Make your book row would end within 96px of the bottom of the window (room for the arrow)
    (tall books on wide but short screens), lift the lines by the difference and shrink the book from its top edge to match, so nothing runs off either edge. */
 function fitEnd() {
     var o = document.querySelector('.opener'), c = document.querySelector('.opener .hcta');
     if (!o || !c || !matchMedia('(min-width: 901px)').matches) return;
     var z = window.ZF || 1, old = parseFloat(getComputedStyle(o).getPropertyValue('--fit')) || 0;
     var ty = parseFloat((getComputedStyle(c).translate || '0 0').split(' ')[1]) || 0;  /* still sliding in: use where it ends */
-    var bottom = c.getBoundingClientRect().bottom / z - ty + old, room = innerHeight / z - 40;
+    var bottom = c.getBoundingClientRect().bottom / z - ty + old, room = innerHeight / z - 96;
     var st = document.querySelector('.opener .bookstage'), h = st.getBoundingClientRect().height / z / (parseFloat(getComputedStyle(o).getPropertyValue('--fs')) || 1);
     var fit = Math.max(0, Math.min(bottom - room, .25 * h));  /* the book shrinks at most a quarter */
     o.style.setProperty('--fit', Math.round(fit) + 'px'); o.style.setProperty('--fs', ((h - fit) / h).toFixed(3));
 }
 addEventListener('resize', function () { requestAnimationFrame(fitEnd); });
+/* the arrow sits 52px above the bottom of the window whatever the screen: measured off the pin, not guessed in CSS
+   (Rahul 3 Dec: the arrow was "getting cut" on his monitor) */
+(function () {
+    var m = document.querySelector('.opener .hmore'), pin = document.querySelector('.bookpin'), raf = 0;
+    if (!m || !pin) return;
+    function place() { raf = 0; var z = window.ZF || 1; m.style.top = Math.round((innerHeight - pin.getBoundingClientRect().top) / z - 52) + 'px'; }
+    function ask() { raf = raf || requestAnimationFrame(place); }
+    place(); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+})();
 </script>
 <script>
 /* The nav is clear over the green opener and gets its paper back on the cream sections below.
