@@ -1848,9 +1848,9 @@ readingBook(document.querySelector('.offer .vis'), false);
             var r = rect(b);
             if (mx < r.l || mx > r.l + r.w || my < r.t || my > r.t + r.h) return;
             var f = Math.min(sp, 30) / sp, cx = r.l + r.w / 2, cy = r.t + r.h / 2;
-            b.vx += mvx * f * .5; b.vy += mvy * f * .5;
-            b.va += ((mx - cx) * mvy - (my - cy) * mvx) * f / (r.w * r.h) * 15;  /* torque: the lever arm crossed with the push */
-            b.va = Math.max(-.6, Math.min(.6, b.va)); b.cool = now + 250; woke = true;
+            b.vx += mvx * f * .25; b.vy += mvy * f * .25;
+            b.va += ((mx - cx) * mvy - (my - cy) * mvx) * f / (r.w * r.h) * 7;  /* torque: the lever arm crossed with the push */
+            b.va = Math.max(-.3, Math.min(.3, b.va)); b.cool = now + 250; woke = true;
         });
         if (woke && !loop) { last = 0; loop = requestAnimationFrame(tick); }
     }
