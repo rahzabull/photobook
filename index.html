@@ -1135,13 +1135,11 @@ body:not(.greened) .dotlamp { background-image: radial-gradient(circle, rgba(23,
    shrinks the finished book from its top edge by the same amount (set by the script after the hero), and a soft dark glow lifts the white type off the green */
 .anim .opener .colophon { text-shadow: 0 1px 14px rgba(5, 60, 18, .45); }
 .anim .opener .colophon .btn { box-shadow: 0 8px 24px rgba(5, 60, 18, .28); text-shadow: none; }
-.opener .colophon.hcta { margin-top: 22px; }
 /* the price beside the button (Rahul 2 Dec: "can we mention this also here"): the same white $99 and yellow hand-lettered
    "free shipping!" as Pricing, on one line with the button, so the book keeps its size and place */
 .opener .hcta { display: flex; align-items: center; justify-content: center; gap: 28px; }
 .opener .hprice { display: inline-flex; align-items: baseline; font: 700 52px/1 Outfit, sans-serif; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
 .opener .hprice small { margin-left: 10px; font: 400 26px/1 "Gochi Hand", cursive; letter-spacing: 0; color: #e6ff79; display: inline-block; rotate: -3deg; }
-.anim .opener .colophon.hcta { margin-top: 22px; }
 .anim .opener .bookstage.full ~ .colophon.hcta { transition-delay: 1.5s; }
 .opener .hcta .btn { height: 56px; padding: 0 30px; font-size: 18px; background: #fff; color: #0e4420; }
 .opener .hcta .btn:hover { background: #fff8e6; }
@@ -1210,7 +1208,6 @@ html:not(.anim) .opener .colophon.hcta { display: none; }
             <figure class="print" data-order="3" style="--pp:1;--sx:.11905;--sy:.11905;--sw:.7619;--sh:.7619;--x:.8874;--y:.2553;--qx:.84;--qy:.87;--dw:clamp(182px,min(calc(18.9vw / var(--zf, 1)),calc(28.2svh / var(--zf, 1))),322px);--dwm:26vw;--r:8"><img src="img/delhi-momos.jpg" alt=""></figure>
         </div>
         <div class="hflip flipbook" aria-hidden="true"><div class="spread"><div class="leaf l"><div class="ph" style="--x:11.905;--y:11.905;--w:37.870;--h:76.190"><img src="img/delhi-minar.jpg" alt=""></div><div class="ph" style="--x:50.226;--y:11.905;--w:37.870;--h:37.870"><img src="img/delhi-trip.jpg" alt=""></div><div class="ph" style="--x:50.226;--y:50.226;--w:37.870;--h:37.870"><img src="img/delhi-selfie.jpg" alt=""></div></div><div class="leaf r"><div class="ph" style="--x:11.905;--y:11.905;--w:76.190;--h:76.190"><img src="img/delhi-momos.jpg" alt=""></div><div class="lcap">New Delhi</div></div></div></div>
-        <p class="colophon">210 × 210 mm · Layflat hardcover · Up to 100 pages</p>
         <p class="colophon hcta"><span class="hprice">$99<small>free shipping!</small></span><a class="btn" href="#start">Make your book<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></a></p>
     </div>
 </div>
@@ -1274,22 +1271,6 @@ html:not(.anim) .opener .colophon.hcta { display: none; }
         </div></div>
     </div>
 </section>
-
-<!-- Testimonials -->
-<section class="voices" id="stories">
-    <div class="wrap vbox">
-        <h2 class="hand" data-rv>Books <span class="youw">people<svg viewBox="0 0 103 11" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 10.8C38.8 -3.6 84.5 -.5 102.5 2.8"/></svg></span> made</h2>
-        <p class="vsub" data-rv style="--d:.05s">Because some memories, like that trip you still talk about, your wedding day, and your baby’s first year, deserve a book of their own.</p>
-        <div class="vgrid">
-            <div class="vt big" data-rv style="--d:.05s"><img src="img/reviews/r2.jpg" width="1600" height="1000" loading="lazy" alt="An open layflat book: a trekking group on a Himalayan summit at sunrise, holding up a DONE! Deoriatal Chandrashila sign"></div>
-            <figure class="vq" data-rv style="--d:.15s"><blockquote>“Quote from a customer about their book goes here, in their own words.”</blockquote><figcaption><b>Customer name</b>Their book, layflat</figcaption></figure>
-            <div class="vt a" data-rv style="--d:.25s"><img src="img/reviews/r3.jpg" width="1600" height="1000" loading="lazy" alt="An open book: a man on a red tractor on the left page, the Taj Mahal from a rooftop and two people raising a glass on the right"></div>
-            <figure class="vt pq" data-rv style="--d:.35s"><img src="img/reviews/r1.jpg" width="1600" height="1000" loading="lazy" alt="Two photobooks stacked on a wooden table, the top one with a mountain range on its cover"><figcaption><blockquote>“Another customer’s words about their book go here.”</blockquote><p class="who"><b>Customer name</b> · Their book, layflat</p></figcaption></figure>
-        </div>
-    </div>
-</section>
-
-<!-- How it works: the album, the pages the app lays out, the finished spread. -->
 
 <!-- the FAQ and the footer share a box so the footer can stick under the FAQ and be uncovered as it slides up
      (the shelf section that sat between them is gone, Rahul 2 Dec: "lets remove this section") -->
@@ -2378,7 +2359,7 @@ addEventListener('resize', function () { requestAnimationFrame(fitEnd); });
     function stops() {
         var max = de.scrollHeight - vh(), list = [], z = zones();
         if (window.heroEnd) list.push(window.heroEnd());
-        ['#pricing', '#stories', '#how', '#faq'].forEach(function (q) { var e = document.querySelector(q); if (e) list.push(top(e)); });
+        ['#pricing', '#how', '#faq'].forEach(function (q) { var e = document.querySelector(q); if (e) list.push(top(e)); });
         z.forEach(function (r) { list.push(r[0], r[1]); });
         list.push(max);
         list = list.map(function (y) { return Math.round(Math.min(max, Math.max(0, y))); }).sort(function (a, b) { return a - b; });
